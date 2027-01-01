@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f8f4">
+<meta name="theme-color" content="#f4f5fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한 문제씩">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>한 문제씩 · 한 번만 톡</title>
 <meta name="description" content="주사위를 뒤집고 선을 옮겨 봐. 한 장면씩 가볍게 시작하는 수학.">
 <meta name="robots" content="noindex,nofollow">
@@ -181,7 +187,7 @@ body.play{background:#f4f5fb;color:#27263f}
 #pocket .navicon{font-size:18px;line-height:1}
 #pocket .stage:focus-visible{outline:3px solid #cb6a21;outline-offset:3px}
 #pocket .eqbox span{padding:9px clamp(10px,3.5vw,16px)}
-body.play{padding-bottom:env(safe-area-inset-bottom)}
+body.play{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 #pocket .stage .clickdie[disabled]{opacity:1}
 #pocket .offer{color:#544d88;font-size:15px;margin-top:10px;text-align:center}
 #pocket .stage .stackpair b{font-size:16px}
@@ -226,9 +232,10 @@ body.play{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <dialog id="hmBook" aria-labelledby="hmTitle"><div id="hmContent"></div></dialog>
 <script>
+const hmPrefix=new URLSearchParams(location.search).get('preview')==='1'?'one-math.preview.':'';
 const HLog=(()=>{
  'use strict';
- const historyKey='one-math.log.v1',posKey='hanmoon.play.3',format='hanmoon-study-v1';
+ const historyKey=hmPrefix+'one-math.log.v1',posKey=hmPrefix+'hanmoon.play.3',format='hanmoon-study-v1';
  const topics=['확률과 통계','미적분Ⅰ'],qNames={start:'첫 문제',again:'다시 풀기',solo:'새 문제',day:'다음 날 복습',hard:'도전 문제'};
  const stages=[['뒤집기','6 찾기','두 번 다 6','포개기','겹친 칸','남은 칸 세기','딱 10이면?','노란 칸','확률로 쓰기','다른 주사위','마무리'],['선 올리기','겹친 점','선 움직이기','바닥의 점','높이 비교','사이의 수','식으로 쓰기','기울기','높이 계산','다른 곡선','마무리']];
  const tags={answer:'정답',miss:'한 번 더',hint:'힌트',show:'풀이 확인',reason:'이유 정답',think:'이유 다시 보기',scene:'그림 연습',yes:'그림 정답',try:'그림 다시 보기',guide:'그림 도움',finish:'정리'};
@@ -777,7 +784,7 @@ document.body.classList.add('ready');
 (function(){
 'use strict';
 const panel=document.getElementById('pocket'), old=document.getElementById('legacy'), back=document.getElementById('returnPark');
-const key='hanmoon.play.3', A=0, B=1;
+const key=hmPrefix+'hanmoon.play.3', A=0, B=1;
 const fresh=()=>({t:A,p:[0,0],level:2,help:[false,false],check:[null,null],pause:false});
 let st=fresh(),canStore=false,stageHint='',success='',lastFrame=0,going=false,clip=0;
 const codes=['주사위','선과 점'];
@@ -1034,6 +1041,11 @@ HLog.install({
 });
 restore();document.body.classList.add('play');render()
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))
+}
 </script>
 </body>
 </html>
