@@ -10,1786 +10,473 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>한 문제씩 · 주사위 두 번 던지기</title>
-<meta name="description" content="주사위 하나를 두 번 던져 보자. 한 번이라도 6이 나올까?">
+<title>한 문제씩 · 수능 수학</title>
+<meta name="description" content="단원별 개념 하나, 문제 세 개. 100점이면 다음 단계로.">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="한 문제씩 · 그림으로 같이 풀기">
-<meta property="og:description" content="그림을 움직이며 한 문제씩. 막히면 한 줄씩 같이 풀어 봐.">
-<meta property="og:type" content="website">
+<meta property="og:title" content="한 문제씩 · 수능 수학">
+<meta property="og:description" content="공부할 단원을 고르고, 예제 하나부터 같이 풀어 봐.">
 <style>
-:root{--paper:#f8f8f4;--text:#162d31;--muted:#5d7071;--edge:#dce4df;--teal:#006554;--mint:#e0f5ed;--rust:#99431f;--peach:#fff0df;--white:#fff}
-*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--paper);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
-main,header,footer{width:min(100% - 32px,660px);margin:auto}
-header,footer,.line,.spread,.brand,.actions,.modes,.field,.summary,.legend{display:flex;align-items:center;gap:10px}
-header,footer,.spread{justify-content:space-between}header{padding:26px 2px 22px}.brand{font-size:21px;font-weight:800;letter-spacing:-.055em;gap:8px}.brand svg{width:31px;height:31px}
-button,input{font:inherit;color:inherit;letter-spacing:inherit}
-button{border:1px solid #cfdbd6;border-radius:13px;min-height:48px;background:var(--white);padding:10px 16px;cursor:pointer;font-weight:650;line-height:1.4;touch-action:manipulation;transition:background .15s,transform .15s}
-button:active:not(:disabled){transform:translateY(1px)}button:hover:not(:disabled){background:#f1f7f4}
-button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #db7d41;outline-offset:3px}
-button.primary{background:var(--teal);border-color:var(--teal);color:#fff}button.primary:hover:not(:disabled){background:#004f43}
-button.bare{border:0;background:none;color:var(--muted);padding:6px;min-height:40px;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b3c3bf}
-button.small{padding:8px 12px;font-size:14px;min-height:44px}
-.modes{border-radius:15px;background:#e8eeea;padding:4px;gap:3px;margin-bottom:14px}
-.modes button{flex:1;min-height:42px;border:none;background:none;font-size:15px;color:var(--muted);padding:7px;border-radius:12px}
-.modes button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #14322c12;color:var(--teal)}
-.panel{padding:clamp(20px,5vw,38px);background:white;border-radius:24px;border:1px solid var(--edge);box-shadow:0 5px 16px #28413504}
-.kicker{color:var(--teal);font-size:14px;font-weight:750}.tiny,footer,.muted{font-size:14px;color:var(--muted)}
-h1,h2,p,figure{margin:0}h1,h2{font-size:clamp(22px,4.3vw,28px);font-weight:750;line-height:1.43;letter-spacing:-.045em;margin:13px 0 10px}
-h2{font-size:21px}.ask{font-size:clamp(18px,3.6vw,21px);line-height:1.72;margin:14px 0 0}
-.problem{position:relative;padding:21px 0 23px;border-bottom:1px solid var(--edge);margin-bottom:18px}.problem .ask{margin:0}.problem .ask+.ask{margin-top:8px}
-.mark{box-shadow:inset 0 -.37em var(--mint);font-weight:750}
-.math{font-family:Cambria,"Times New Roman",serif;font-style:italic;font-size:1.13em;letter-spacing:0;white-space:nowrap}
-.equation{font:italic clamp(24px,5.7vw,30px)/1.5 Cambria,"Times New Roman",serif;letter-spacing:.01em;text-align:center;margin:14px 0;color:#134c47;background:#f3f8f5;border-radius:14px;padding:14px 4px}
-.actions{margin-top:20px;flex-wrap:wrap}.actions>*{flex:1 1 auto}.actions .primary{flex-grow:1.5}
-.stack{display:grid;gap:10px;margin-top:20px}.stack button{text-align:left;padding:14px 18px}
-.field{justify-content:center;min-height:86px;margin:6px auto}.field input{border:1.5px solid #b9cfc6;border-radius:12px;text-align:center;font:600 24px/1.3 Cambria,Georgia,serif;width:84px;min-height:52px;color:var(--teal);background:#fcfefc}input::placeholder{color:#91a6a3;font-weight:400}
-.field .slash{font:32px Georgia;color:#768985}form{margin:0}.center{text-align:center}
-.msg{font-size:16px;background:var(--mint);padding:14px 17px;color:#124f43;border-radius:14px;margin-top:15px;line-height:1.7}
-.msg.warn{background:var(--peach);color:#803918}.msg:empty{display:none}.msg b{font-weight:750}.msg p+p{margin-top:8px}
-.progress{display:flex;gap:4px;width:108px}.progress i{flex:1;height:5px;border-radius:4px;background:#e6ede8}.progress i.on{background:var(--teal)}
-.options{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.options button{flex:1 1 20%;padding:12px 9px;font-size:18px}
-button.sel,button.sel:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:#fff}
-.worksheet{border-radius:18px;background:#f6f8f5;margin:18px 0 8px;padding:16px 12px}
-.board{width:min(100%,353px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:auto;gap:4px}
-.board>*{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(13px,3.7vw,17px);line-height:1;letter-spacing:0;padding:0;min-height:0;border-radius:8px;font-weight:600;border:1px solid transparent;font-variant-numeric:tabular-nums}
-.board .axis{color:#526961}.board .square{background:#e6ece7;color:#647970}.board .clear{color:#91a59a;background:#edf1ee}
-.board .hit,.dot.hit{background:#c9ede1;color:#005c4b}.board .win,.dot.win{background:#006554;color:#fff}.board .wrong{background:#ffe3ca;color:#853c1d;border:1px dashed #c65e24}.board .over,.dot.over{border:2px solid #c95424;color:#8e3614;background:#ffe7d2}
-.board button:not(:disabled):hover{box-shadow:0 0 0 2px #d3743f inset}.board .axisbtn{border:1px solid #99b9ae;background:white;color:var(--teal)}
-.legend{justify-content:center;font-size:13px;margin:8px 0 0;flex-wrap:wrap;color:var(--muted);gap:7px 13px}.legend span{display:flex;align-items:center;gap:5px}.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
-.graph{display:block;width:100%;max-width:480px;margin:0 auto}.graph text{font:14px "Segoe UI",sans-serif;fill:#526961;letter-spacing:0}.graph .orange{fill:#99431f;font-weight:700}
-.ruler{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%;max-width:460px;margin:0 auto}.ruler button{padding:5px 0;height:43px;min-height:36px;border-radius:10px;font-size:16px}
-.counter{font-size:18px;font-weight:700;color:var(--teal);text-align:center;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}
-td,th{padding:9px 2px;border-bottom:1px solid var(--edge)}th{font-weight:600;color:var(--muted)}.accent{color:var(--teal);font-weight:750}
-.summary{justify-content:space-between;border-bottom:1px solid var(--edge);padding:13px 0;gap:15px}.summary b{text-align:right;font-weight:650}.summary span{color:var(--muted);font-size:14px}
-#after{margin-top:12px}#after:empty{display:none}footer{padding:16px 4px 27px;flex-wrap:wrap;font-size:13px}
-details{margin-top:17px;color:#385754}summary{cursor:pointer;color:var(--teal);font-weight:650}details p{margin-top:9px}
-@media(max-width:475px){main,header,footer{width:calc(100% - 22px)}header{padding:14px 2px 13px}.brand{font-size:19px}.brand svg{width:28px;height:28px}.panel{border-radius:20px;padding:20px 17px}.worksheet{padding:12px 5px}.board{gap:3px}.actions{gap:8px}.actions button{padding:12px 9px;font-size:15px}.progress{width:77px}.modes button{font-size:14px}.ask{font-size:18px}.ruler{gap:3px}.summary{font-size:15px}h2{font-size:19px}.graph text{font-size:16px}}
+:root{--ink:#232241;--muted:#64627c;--purple:#5243ba;--light:#edeafd;--edge:#e4e3f1;--teal:#096954;--mint:#e3f7ee}
+*{box-sizing:border-box}
+body{background:#f5f5fb;color:var(--ink);margin:0;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em;-webkit-text-size-adjust:100%}
+button,input{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}
+button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{background:white;border:1px solid var(--edge);border-radius:14px;min-height:46px;padding:10px 15px;line-height:1.42;font-weight:700;transition:background .14s,transform .12s}
+button:enabled:active{transform:scale(.98)}
+button:disabled{cursor:default;color:#706f84}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ed9736;outline-offset:2px}
+h1:focus{outline:none}
+header,main,#notice{margin:auto;max-width:600px;padding-inline:19px}
+header,.row,.spread,nav,.brand,.steps,.meter,.line,.numrow{display:flex;align-items:center;gap:8px}
+header,.spread{justify-content:space-between}
+header{padding-block:calc(env(safe-area-inset-top) + 15px) 16px}
+nav{gap:3px}
+header button{font-size:14px;min-height:44px;padding:9px 12px;background:transparent;border-color:transparent}
+header .brand{padding:0;font-weight:850;letter-spacing:-.06em;font-size:19px;gap:6px}
+.brand svg{width:32px;height:32px}
+nav button[aria-pressed=true],header #indexBtn{background:#e9e6fb;color:#4738a4}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,4vw,29px);letter-spacing:-.05em;line-height:1.37;margin:10px 0 13px}
+h2{font-size:19px;line-height:1.45;margin:14px 0 8px;letter-spacing:-.04em}
+p{font-size:17px;line-height:1.66}
+small,.muted,.note,#notice{font-size:14px;color:var(--muted)}
+.note{margin-top:10px;text-align:center}
+#notice:empty{display:none}
+#notice{color:#853d1b;padding-bottom:10px}
+.path{font-size:14px;font-weight:700;color:#595475;margin:1px 2px 12px}
+.path b{color:var(--purple)}
+.path span{padding:0 7px;font-weight:500;color:#777290}
+.steps{margin:8px 0 15px;gap:6px}
+.steps button{flex:1;padding:8px 2px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;background:#efeff6;border:1px solid #e8e8f1}
+.steps svg{width:15px;height:15px;flex-shrink:0}
+.steps .passed{color:var(--teal);background:var(--mint);border-color:#c7e9dc}
+.steps button[aria-pressed=true]{background:white;color:var(--purple);border:1.7px solid var(--purple);box-shadow:0 2px 6px #2e21500b}
+.tile{background:white;padding:clamp(18px,4vw,27px);margin-top:12px;border-radius:24px;box-shadow:0 3px 8px #21224a04;border:1px solid var(--edge)}
+.tag{font-weight:800;font-size:14px;color:var(--purple)}
+.em{font-weight:800;letter-spacing:-.045em}
+.panel{padding:18px 14px;background:#f2f0ff;color:#403691;border-radius:17px;text-align:center;font-size:clamp(18px,4vw,22px);font-weight:750;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:-.015em;margin:17px 0 13px}
+.plot{display:block;width:100%;max-width:350px;margin:0 auto;height:auto}
+.hero{background:#292649;border-radius:18px;margin:16px 0 13px;padding:7px 10px}
+.primary,.secondary,.quiet,.goodbtn{display:block;width:100%;margin-top:12px;min-height:55px;font-size:17px;border-radius:16px}
+.primary{background:var(--purple);color:white;border:none;box-shadow:0 3px 0 #392e90}
+.secondary{background:var(--light);color:#483fa0;border-color:transparent}
+.quiet,.textbtn{background:transparent;min-height:44px;color:#5f5b80;font-size:15px;padding:9px 6px;border:none}
+.quiet{margin:6px 0}
+.textbtn{color:#4c40ad;font-size:14px}
+article details,.tile details{margin-top:14px;padding-top:6px;border-top:1px solid var(--edge)}
+summary{color:#49437b;font-weight:730;min-height:44px;padding:10px 0;font-size:15px}
+details p{margin:6px 0 9px;font-size:16px}
+.formula{font-size:18px;line-height:1.62;letter-spacing:0}
+.meter{height:7px;gap:6px;margin:12px 0}
+.meter i{height:7px;background:#e4e3ef;border-radius:10px;flex:1}
+.meter i.now{background:#9187e9}
+.meter i.yes{background:#23a784}
+.meter i.no{background:#e8a553}
+.numrow{margin-top:24px;background:#f8f8fe;border:1.5px solid #c7c3df;border-radius:16px;padding:7px;gap:3px}
+.numrow input{flex:1;width:100%;font-size:25px;background:none;border:none;text-align:center;font-weight:740;padding:6px 2px;font-variant-numeric:tabular-nums;outline:none}
+.numrow input::placeholder{font-weight:500;color:#7e7b96;font-size:17px}
+.numrow:focus-within{border-color:var(--purple);box-shadow:0 0 0 2px var(--light)}
+.numrow button{font-size:18px;min-width:48px;padding:6px 9px;color:#5145a3}
+.good,.redo,.tip{border-radius:16px;padding:15px 16px;margin-top:15px;line-height:1.6;background:#f0effa;color:#443b75}
+.good{color:#115f50;background:var(--mint)}
+.redo{color:#834017;background:#fff1e1}
+.good p,.redo p,.tip p{margin-top:6px;font-size:16px}
+.score{display:flex;align-items:center;justify-content:center;margin:16px auto 18px;position:relative;width:136px;height:136px}
+.score svg{position:absolute;inset:0}
+.score b{font-weight:850;font-size:30px;letter-spacing:-.06em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.grid button{font-size:15px;text-align:left;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:10px}
+.grid button[aria-pressed=true]{background:#5547b6;color:white;border-color:transparent}
+.grid span{font-size:13px;font-weight:500}
+.line{background:white;border-radius:15px;text-align:left;padding:13px;width:100%;gap:11px;margin:7px 0;min-height:62px}
+.line .n{background:#efedfd;color:#5347a6;min-width:32px;height:32px;display:grid;place-items:center;border-radius:11px;font-size:14px}
+.line .name{flex:1;font-size:16px}
+.line small{font-weight:550;display:block;line-height:1.45;margin-top:3px;font-size:13px}
+.line .n.done{background:var(--mint);color:var(--teal)}
+.line .arrow{color:#736e9c;font-size:22px}
+.line.active{border-color:#9389db}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}
+.metrics div{text-align:center;padding:12px 0;background:#efedfc;border-radius:14px;font-size:13px;color:#534c78}
+.metrics b{display:block;font-size:22px;color:var(--ink)}
+.tinyrow{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--edge)}
+.tinyrow small{flex-shrink:0}
+#backTop{display:block}
+@media(max-width:390px){header,main,#notice{padding-inline:13px}header{padding-block:calc(8px + env(safe-area-inset-top)) 10px}header .brand{font-size:17px;gap:4px}.brand svg{width:27px;height:27px}header button{padding:8px}.tile{padding:17px}.steps button{font-size:14px}p{font-size:16px}.grid button{padding:9px;font-size:14px}.grid span{font-size:12px}}
+@media(max-width:325px){header .brand{font-size:16px}header button{padding:6px}.steps button{gap:3px}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
-#review,.modes,#home{display:none}
-body.ready #review,body.ready #home{display:inline-block}
-body.ready .modes{display:flex}
-#app>details>summary{background:#e0f5ed;border:1px solid #badfd2;padding:14px;border-radius:12px;line-height:1.55}
-#app>details:first-of-type>summary{background:#006554;color:#fff}
-#app details details>summary{padding:9px 0;text-decoration:underline}
-#app details p{line-height:1.75}
-[hidden]{display:none!important}
-:root{--sky:#242541;--cream:#fcfaf5;--fog:#706f80;--field:#272946;--lime:#c6f09d;--light:#ffeba3;--indigo:#5147a7}
-body.play{background:#f4f5fb;color:#27263f}
-#pocket{max-width:566px;margin:auto;padding:0 18px 26px;letter-spacing:-.035em;line-height:1.52}
-#pocket button,#pocket summary,#returnPark{border-radius:17px;cursor:pointer;touch-action:manipulation;min-height:48px;line-height:1.36;font-weight:650}
-#pocket button{background:#fff;color:var(--sky);border:1px solid #e1ded4;padding:12px 17px;font-size:16px}
-#pocket button:focus-visible,#pocket summary:focus-visible{outline:3px solid #ee8c36;outline-offset:4px}
-#pocket .bar,#pocket .minibar,#pocket .flex,#pocket .little,#pocket .identity{display:flex;align-items:center;gap:10px}
-#pocket .bar,#pocket .minibar{justify-content:space-between}
-#pocket .bar{padding:18px 0 9px}
-#pocket .identity{font-size:19px;font-weight:850;gap:8px;letter-spacing:-.065em}
-#pocket .identity svg{width:31px;height:31px}
-#pocket .lite{background:transparent;border:none;font-size:14px;color:#59586d;padding:6px 9px;min-height:44px;white-space:nowrap}
-#pocket .lite:hover{background:#ebe9e1}
-#pocket .rest{font-size:14px;min-height:43px;padding:9px 16px;border:1px solid #d8d5cb;background:transparent;border-radius:99px}
-#pocket .label{font-weight:700;font-size:14px;color:#676579;display:flex;align-items:center;gap:9px}
-#pocket .label:before{content:"";display:inline-block;width:10px;height:10px;border-radius:4px;transform:rotate(18deg);background:#9485df}
-#pocket h1{margin:3px 0 0;font-size:clamp(23px,5.6vw,31px);line-height:1.38;font-weight:780;letter-spacing:-.057em;outline:none}
-#pocket h2{font-size:20px;margin:16px 0 10px}
-#pocket .titlebox{padding:13px 1px 19px}
-#pocket .sub{margin-top:7px;font-size:16px;color:#5e5e70;line-height:1.55}
-#pocket .stage,#pocket button.stage{width:100%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 48% 65%,#3b3d66,#282947 76%);color:#fff;border:0;border-radius:28px;padding:16px 14px;min-height:clamp(212px,37svh,302px);overflow:hidden;isolation:isolate}
-#pocket .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#eef0ff22 1px, transparent 1.2px);background-size:19px 19px;z-index:-1;pointer-events:none}
-#pocket .inside{width:100%;text-align:center}
-#pocket .stage .stagecap{color:#e0def3;font-size:15px;line-height:1.42;font-weight:500;margin:15px 0 0;letter-spacing:-.02em}
-#pocket .stage strong{color:var(--lime)}
-#pocket .stage .tag{display:inline-flex;background:#ffffff14;padding:7px 14px;border-radius:22px;color:#f8f5ff;align-items:center;gap:4px;font-weight:650;font-size:15px}
-#pocket .primary,#pocket .primary:hover{background:var(--indigo);border:1px solid var(--indigo);color:white;font-weight:720;min-height:56px;box-shadow:0 2px 0 #322884;font-size:18px}
-#pocket .primary:hover{background:#483e9a}
-#pocket .soft{background:#e8e4fa;color:#443b8d;border-color:#ddd8f6}
-#pocket .full{display:block;width:100%;margin-top:14px}
-#pocket .flex{margin-top:14px;align-items:stretch}
-#pocket .flex>*{flex:1 1 0;min-width:0}
-#pocket .flex button{font-size:17px;min-height:56px}
-#pocket .choice{box-shadow:0 2px 0 #e2dfd5}
-#pocket .choice:hover{border-color:#9188d6;background:#f5f3ff}
-#pocket .little{justify-content:center;flex-wrap:wrap;margin:8px 0 0;gap:1px 8px}
-#pocket .little:empty,#pocket .sub:empty{display:none}
-#pocket .note{display:block;text-align:center;margin:16px auto 0;font-size:14px;color:#636176}
-#pocket .note strong{color:#423b8b}
-#pocket .foot{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #dedbd0;margin:18px 0 0;padding-top:9px}
-#pocket .foot .lite{color:#5b5486}
-#pocket .foot .lite:first-child{padding-left:3px}
-#pocket .foot .lite:last-child{padding-right:3px}
-#pocket .nudge{background:#ebe8fc;color:#39316e;margin-top:13px;border-radius:17px;padding:14px 16px;line-height:1.55}
-#pocket .explain{margin-top:12px;font-size:17px;line-height:1.56}
-#pocket .dicepair{display:flex;justify-content:center;align-items:center;gap:clamp(14px,6vw,34px);padding:20px 1px}
-#pocket .cube{--d:clamp(74px,22vw,116px);width:var(--d);height:var(--d);border-radius:24%;background:linear-gradient(155deg,#fff,#fbf4df);display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);position:relative;place-items:center;padding:calc(var(--d)*.118);gap:3%;vertical-align:middle;box-shadow:0 calc(var(--d)*.079) #d4c8b9,0 calc(var(--d)*.18) calc(var(--d)*.19) #14142688;transform:rotate(var(--spin,0deg));flex:none}
-#pocket .cube i{display:block;width:74%;aspect-ratio:1;background:#373652;box-shadow:inset 1px 2px 2px #19102c44;border-radius:50%}
-#pocket .cube.gold{background:linear-gradient(140deg,#ffeda0,#ffd670);box-shadow:0 calc(var(--d)*.079) #d6a34d,0 calc(var(--d)*.18) calc(var(--d)*.19) #14142688}
-#pocket .cube.green{background:linear-gradient(140deg,#e0fec4,#a7e6a4);box-shadow:0 calc(var(--d)*.079) #79b99b,0 calc(var(--d)*.18) calc(var(--d)*.19) #14142688}
-#pocket .cube.mini{--d:clamp(27px,8.4vw,42px);box-shadow:0 2px #16192e33}
-#pocket .cube:has(.mystery){background:linear-gradient(150deg,#ddd6ff,#aca2f5);box-shadow:0 calc(var(--d)*.079) #8d81d0,0 calc(var(--d)*.18) calc(var(--d)*.19) #14142688}
-#pocket .mystery{grid-area:1/1/4/4;color:#353358;font:bold calc(var(--d)*.61)/1 Georgia}
-#pocket .clickdie{border:0;background:none!important;min-height:116px;padding:5px}
-#pocket .clickdie:hover .cube{outline:3px solid #ffde83;outline-offset:6px}
-#pocket .numeric{display:block;color:var(--light);margin-top:22px;font-size:22px}
-#pocket .answerPair{display:flex;align-items:center;justify-content:center;gap:6px;background:#f3f0fc;min-height:80px}
-#pocket .hitbox{position:relative;display:flex;align-items:center;justify-content:center;min-height:157px}
-#pocket .orbit{position:absolute;width:93%;height:82%;overflow:visible;pointer-events:none}
-#pocket .hitbox .dicepair{gap:clamp(13px,4.4vw,24px)}
-#pocket .throw .cube{animation:turnIn .42s ease-out both}
-#pocket .throw .cube:last-child{animation-delay:.08s}
-@keyframes turnIn{from{transform:translateY(-18px) rotate(-20deg) scale(.78)}to{transform:rotate(var(--spin,0deg))}}
-#pocket .squares{max-width:244px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:auto;gap:4px}
-#pocket .squares>span{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font:600 clamp(13px,3.5vw,16px)/1.1 sans-serif;letter-spacing:0}
-#pocket .sq{background:#ffffff12;color:#fff}#pocket .sq.marked{background:#b9b3f6;color:#2b2b4d}#pocket .sq.also{background:#b8efb6;color:#232846}
-#pocket .sq.overlap{background:#ffdf83;color:#2e2944;outline:2px solid #fff;outline-offset:1px}
-#pocket .sq.good{background:#ffdf83;color:#292444}#pocket .edge{color:#cecce6}
-#pocket .sq.dim{background:#494e6f;color:#e5e5ef}
-#pocket .stackpair{display:flex;gap:6px;align-items:center;justify-content:center;background:#ffffff10;border-radius:18px;padding:14px}
-#pocket .stackpair b{font-size:18px;font-weight:500;letter-spacing:.03em}
-#pocket .sumbig{font-weight:730;font-size:clamp(24px,7vw,36px);line-height:1.4;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-#pocket .dotset{display:flex;justify-content:center;gap:6px;margin:18px auto;max-width:370px}
-#pocket .dotset span{width:7%;aspect-ratio:1;background:#555879;border-radius:34%}
-#pocket .dotset .on{background:#ffe191}
-#pocket .plot{display:block;width:100%;max-width:389px;margin:auto;overflow:visible}
-#pocket .plot text{font-size:15px;font-family:inherit;letter-spacing:0;fill:#e6e5fa}
-#pocket .plot .level{font-weight:700;fill:#ffdd88}
-#pocket .control{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-#pocket .control button{background:#f9f8ff;padding:12px 7px;font-size:16px;min-height:50px}
-#pocket .control button:disabled{opacity:.48}
-#pocket .formula{font:italic clamp(21px,6vw,28px)/1.5 Cambria,Georgia,serif;color:#fff;letter-spacing:.005em}
-#pocket .rule{background:#ffffff1a;height:1px;width:76%;margin:14px auto}
-#pocket .eqbox{display:flex;justify-content:center;gap:8px;margin-top:12px}
-#pocket .eqbox span{background:#ffffff14;color:#eeeafc;padding:10px 14px;border-radius:12px;font-size:17px}
-#pocket .eqbox .lit{background:#c5f0ac;color:#25283c;font-weight:700}
-#pocket .pause{min-height:220px;display:grid;place-items:center;text-align:center}
-#pocket .pause svg{width:116px;display:block;margin:auto}
-#pocket details{background:#fff;border:1px solid #dfdcd0;border-radius:16px;padding:4px 15px;margin-top:12px}
-#pocket summary{padding:13px 2px;color:var(--indigo)}
-#pocket details p{margin:6px 0 14px;line-height:1.68}
-#pocket details details{background:#f5f3fc;border:none;margin:8px 0}
-#pocket .quiet{font-size:14px;color:#676478}
-#pocket .pausecard{margin-top:18px;background:#fff;padding:22px;border-radius:24px}
-#returnPark{background:#5147a7;color:#fff;border:0;font-size:15px;padding:10px 15px}
-#legacy .barback{max-width:660px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 32px)}
-@media(max-width:410px){#pocket{padding:0 13px 20px}#pocket .bar{padding:12px 0 4px}#pocket .titlebox{padding:12px 2px 16px}#pocket .stage,#pocket button.stage{padding:14px 11px;border-radius:23px}#pocket .little{gap:0 2px}#pocket button{padding:11px 12px}#pocket .foot .lite{font-size:14px;padding-left:5px;padding-right:5px}#pocket .stage .stagecap{font-size:14px}}
-@media(max-height:680px){#pocket .bar{padding:8px 0 2px}#pocket .stage,#pocket button.stage{min-height:180px}#pocket .titlebox{padding:9px 0 13px}#pocket .foot{margin-top:10px}#pocket .squares{max-width:202px}}
-@media(prefers-reduced-motion:reduce){#pocket *{animation:none!important;transition:none!important}}
-#pocket .levels{display:flex;gap:7px;margin-top:12px}
-#pocket .levels button{flex:1;min-width:0;padding:12px 5px}
-#pocket .levels button[aria-pressed=true]{background:#5147a7;color:#fff}
-#pocket .label{font-size:14px}
-#pocket .equiv{font-size:16px;margin-top:7px}
-#pocket .join .stackpair:first-child{animation:overRow .55s ease-in-out forwards}
-#pocket .join .stackpair:last-child{animation:overRow2 .55s ease-in-out forwards}
-@keyframes overRow{to{transform:translateY(calc(50% + 6px));opacity:0}}
-@keyframes overRow2{to{transform:translateY(calc(-50% - 6px))}}
-#pocket .fine{padding:12px 0;color:#57586a;text-align:center;font-size:14px}
-#pocket .nudge b{font-weight:720}
-#pocket .navicon{font-size:18px;line-height:1}
-#pocket .stage:focus-visible{outline:3px solid #cb6a21;outline-offset:3px}
-#pocket .eqbox span{padding:9px clamp(10px,3.5vw,16px)}
-body.play{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-#pocket .stage .clickdie[disabled]{opacity:1}
-#pocket .offer{color:#544d88;font-size:15px;margin-top:10px;text-align:center}
-#pocket .stage .stackpair b{font-size:16px}
-#pocket .footerline{display:flex;flex-wrap:wrap;justify-content:center;margin-top:12px}
-#pocket .footerline button{font-size:14px;color:#65637b}
-#pocket .stage span.hitbox{display:flex}
-@media(max-width:350px){#pocket .stackpair{padding:10px}#pocket .stage .stackpair b{font-size:15px}#pocket .flex button{padding:10px 8px;font-size:16px}#pocket .eqbox span{padding:9px 10px}#pocket .eqbox{gap:5px}}
-#hmBook{width:min(100% - 22px,540px);max-height:92vh;max-height:91dvh;overscroll-behavior:contain;overflow-y:auto;background:#fbfbff;color:#252540;border:none;padding:0;border-radius:24px;box-shadow:0 18px 80px #15153933;line-height:1.55}
-#hmBook::backdrop{background:#15153688;backdrop-filter:blur(3px)}
-#hmContent{padding:0 20px 22px}
-#hmBook .recordtop{display:flex;position:sticky;top:0;z-index:2;padding:14px 0;justify-content:space-between;align-items:center;background:#fbfbff}
-#hmBook h2{margin:0;letter-spacing:-.045em;font-size:23px}
-#hmBook button,#hmBook select{color:#453c86;min-height:44px;font-size:15px;border:1px solid #d9d8eb;border-radius:13px;background:white;padding:10px 13px}
-#hmBook button:focus-visible,#hmBook select:focus-visible{outline:3px solid #d68239}
-#hmBook .metrics{display:flex;text-align:center;border-radius:18px;background:#272947;padding:18px 3px;margin:0 auto 16px}
-#hmBook .metrics div{flex:1;min-width:0}
-#hmBook .metrics div+div{border-left:1px solid #ffffff30}
-#hmBook .metrics strong,#hmBook .metrics span{display:block;font-variant-numeric:tabular-nums}
-#hmBook .metrics strong{font-size:25px;color:#c6f09d}
-#hmBook .metrics span{font-size:14px;color:#eeefff}
-#hmBook .protect{border-radius:18px;background:#edebff;padding:16px;margin:12px 0 20px}
-#hmBook .protect p{font-size:15px;color:#555473;margin:5px 0 10px}
-#hmBook .bkbuttons{display:flex;gap:9px;margin-top:14px;margin-bottom:8px;align-items:stretch}
-#hmBook .bkbuttons>*{flex:1}
-#hmBook button.savebk{color:white;background:#5147a7;border-color:#5147a7}
-#hmBook details{font-size:14px;margin:9px 0 0}
-#hmBook details summary{font-weight:600;color:#443899;min-height:38px;padding:8px 0}
-#hmBook label{font-size:17px;font-weight:700;margin-right:10px}
-#hmBook select{font:inherit;margin:4px 0;max-width:100%}
-#hmBook .entry{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid #e4e4ee;font-size:15px}
-#hmBook time,#hmBook .dayinfo{color:#626379;font-size:14px;font-variant-numeric:tabular-nums}
-#hmBook .entry b{font-size:14px;color:#4d4787;max-width:115px;text-align:right}
-#hmBook .dayinfo{margin:12px 0}#hmBook .retry{margin:4px 6px 4px 0}
-#hmBook #hmMsg{color:#423992;font-size:15px}
-#pocket .recordbar{display:flex;align-items:center;gap:4px}
-#pocket .recordbar button{font-size:14px}
-#pocket .backupnote{display:block;width:100%;text-align:center;min-height:42px;background:#fcf2d8;color:#7d4825;font-size:14px;padding:9px 12px;border:0;margin-top:8px}
-#legacy .barback #hmLegacy{min-height:44px;padding:9px 13px;font-size:14px}
-@media(max-width:360px){#hmContent{padding:0 13px 18px}#hmBook .entry{font-size:14px;gap:6px}#hmBook .entry b{max-width:89px}#pocket .identity{font-size:16px;gap:5px}#pocket .recordbar{gap:2px}#pocket .recordbar button{padding:7px 9px}#pocket .identity svg{width:25px;height:25px}}
-</style>
-<style>
-/* 한 문제씩 · 포물선과 원 */
-#pocket .axlink{margin:11px 0 4px;display:flex;align-items:center;justify-content:space-between;width:100%;background:#ebe9fb;border-color:#e0dcf7;color:#473e94;padding:12px 16px;gap:6px;text-align:left}
-#pocket .axlink svg{width:34px;height:28px;flex-shrink:0}
-#pocket .axlink span{flex:1;font-size:15px}
-#pocket .axlink b{font-size:13px}
-#pocket.angles .titlebox{padding:10px 1px 14px}
-#pocket.angles .sub{margin-top:6px}
-#pocket.angles .bar{padding-bottom:5px}
-#pocket.angles .stage{padding:13px 10px;min-height:0;border-radius:24px}
-#pocket.angles .stage .inside{min-width:0}
-#pocket.angles .stage .stagecap{margin:8px auto 3px;color:#ecebf9;font-size:15px;line-height:1.5;padding:0 4px}
-#pocket.angles svg.axpic{display:block;width:100%;max-width:395px;height:auto;margin:auto;overflow:visible;font-family:inherit}
-#pocket.angles .axeq{font-size:clamp(19px,5.6vw,25px);font-family:Georgia,'Times New Roman',serif;letter-spacing:.005em;font-variant-numeric:lining-nums;line-height:1.46;word-break:keep-all}
-#pocket.angles .axeq em{font-style:normal;font-weight:700;color:#ffdf91}
-#pocket.angles .axeq b{font-weight:600;color:#cbf4ac}
-#pocket.angles .axeq .softink{color:#c6c1e9}
-#pocket.angles .eqpair{padding:10px 0 9px}
-#pocket.angles .axeq+.axeq{margin-top:6px}
-#pocket.angles .axdown{padding:4px 0;color:#c8c3f6;font-size:15px}
-#pocket.angles .axcut{width:44px;height:1px;background:#8380a5;margin:14px auto}
-#pocket.angles .axcaption{font-size:14px;color:#dbd7fa;line-height:1.4;margin-bottom:7px}
-#pocket.angles .axhead{display:flex;align-items:center;gap:8px;padding:6px 1px;color:#62607d;font-size:13px;font-weight:700}
-#pocket.angles .axhead .dash{display:flex;gap:4px;width:88px;margin-left:auto}
-#pocket.angles .axhead i{height:5px;border-radius:8px;flex:1;background:#dad9e8}
-#pocket.angles .axhead i.on{background:#7162c1}
-#pocket.angles .msg{padding:12px 15px;border-radius:16px;margin:11px 0 0;background:#e2f3e7;color:#205637;font-size:16px;line-height:1.5}
-#pocket.angles .assist{background:#fff0d9;color:#6a431a}
-#pocket.angles .msg b{font-weight:790}
-#pocket.angles .msg .axeq{font-size:19px;display:block;margin:6px 0;text-align:center}
-#pocket.angles .axactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
-#pocket.angles .axactions button{min-height:55px;padding:10px 6px;font-size:17px;letter-spacing:-.02em}
-#pocket.angles .axactions button.axmath{font-size:clamp(18px,5.2vw,22px);font-family:Georgia,'Times New Roman',serif}
-#pocket.angles .axactions button.retrying{border-color:#ca8d52;background:#fff6e6}
-#pocket.angles .axactions.axexam{display:flex;gap:7px;flex-wrap:wrap}
-#pocket.angles .axexam button{flex:1 1 29%;display:flex;gap:6px;align-items:center;justify-content:center}
-#pocket.angles .axexam small{font-size:16px;color:#716b92;font-family:sans-serif}
-#pocket.angles .axtool{background:transparent;border:0;color:#655d91;font-size:14px;min-height:44px;padding:8px}
-#pocket.angles .axnav{margin-top:10px;padding-top:6px;border-top:1px solid #dfdfed;display:flex;align-items:center;justify-content:space-between;gap:5px}
-#pocket.angles .axnav button{padding-inline:3px}
-#pocket.angles .axrange{accent-color:#f9da79;display:block;width:91%;height:33px;margin:2px auto 0;cursor:ew-resize}
-#pocket.angles .axbelow{display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;font-size:13px;color:#e2dff4}
-#pocket.angles .axstats{display:flex;align-items:center;justify-content:space-evenly;font-size:15px;margin:3px 0 1px;gap:5px}
-#pocket.angles .axstats b{color:#ffedb1}
-#pocket.angles .axpaper{background:white;border:1px solid #e3e3ef;border-radius:21px;text-align:left;font-size:16px;padding:17px 16px;line-height:1.62}
-#pocket.angles .axpaper .axeq{font-size:clamp(18px,5.25vw,23px);text-align:center;display:block;color:#3b337d;background:#f2effe;border-radius:12px;padding:10px 6px;margin:10px 0}
-#pocket.angles details{margin-top:10px;background:#fff;border-radius:15px;border:1px solid #e4e2f1;overflow:hidden}
-#pocket.angles summary{padding:12px 14px;font-size:15px;color:#514795}
-#pocket.angles details p{padding:0 15px 13px;line-height:1.6;font-size:15px}
-#pocket.angles details .axeq{font-size:18px}
-#pocket.angles details p b{color:#433c86}
-#pocket.angles .axmove{animation:axup .58s cubic-bezier(.23,.73,.27,1) both}
-#pocket.angles .axpop{animation:axpop .35s ease-out both}
-#pocket.angles .axtrace{stroke-dasharray:1;animation:axtrace 1s ease both}
-@keyframes axup{from{transform:translateY(36px)}to{transform:translateY(0)}}
-@keyframes axpop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@keyframes axtrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(max-width:359px){#pocket.angles .stage{padding:11px 7px}#pocket.angles .axactions button{font-size:15px}#pocket.angles .axstats{font-size:13px}#pocket.angles .axpaper{font-size:15px;padding:14px 11px}#pocket.angles .axnav button{font-size:13px}}
-@media(prefers-reduced-motion:reduce){#pocket.angles .axtrace{stroke-dasharray:none}}
-</style>
-<style>
-#pocket .dstep{font-size:14px;font-weight:670;color:#565171;display:flex;align-items:center;gap:9px;margin-top:6px}
-#pocket .dstep>span{border-radius:9px;background:#e7e3fb;color:#514398;font-size:13px;padding:4px 9px}
-#pocket.angles h1{font-size:clamp(22px,5.5vw,28px);line-height:1.4;text-wrap:balance}
-#pocket.angles .sub{font-size:16px;color:#47455f;line-height:1.55;text-wrap:pretty}
-#pocket .dboard{position:relative;background:radial-gradient(ellipse at 50% 28%,#3e406a,#262846);border-radius:24px;padding:18px 14px;color:#fff;text-align:center;margin-bottom:4px}
-#pocket .dtwo{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,24px)}
-#pocket .doneDie{display:grid;justify-items:center;gap:12px;min-width:85px}
-#pocket .doneDie>.cube{--d:clamp(67px,20vw,87px)}
-#pocket .doneDie>span:first-child{font-size:15px;color:#efedff}
-#pocket .doneDie>b{color:#ffedac;line-height:26px;font-size:18px;margin-top:3px}
-#pocket .darrow{font-size:25px;color:#cbc6f2}
-#pocket .dcap{font-size:14px;line-height:1.5;color:#edeafc;text-wrap:pretty;margin-top:12px;border-top:1px solid #ffffff26;padding:12px 0 0}
-#pocket .dmath{font-size:20px;font-weight:700;line-height:1.65;padding:6px 0}
-#pocket .dmath strong{color:var(--lime)}
-#pocket .dhelp{background:transparent;color:#534798;border:none;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:#a9a4d9;text-underline-offset:4px;padding:8px 6px}
-#pocket .dread,#pocket .dcount{font-size:14px;color:#575574;line-height:1.45}
-#pocket .dread{margin-bottom:11px}
-#pocket .dcount{text-align:center;margin-top:10px}
-#pocket .dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#pocket .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#pocket .dpair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;min-height:64px;position:relative;padding:11px 5px;background:#fff;border:2px solid #deddea;border-radius:15px}
-#pocket .dpair[aria-pressed=true]{border-color:#594ab4;background:#eae7ff;color:#342c79}
-#pocket .dpair:disabled{opacity:1}
-#pocket .dpair small{display:block;flex-basis:100%;color:#565471;line-height:1.15}
-#pocket .dcheck{display:inline-flex;justify-content:center;align-items:center;background:#f3f4fa;border:1px solid #bbb8d1;border-radius:6px;width:18px;height:18px;font-size:13px;flex:none}
-#pocket [aria-pressed=true] .dcheck{background:#5446a3;color:#fff;border-color:#5446a3}
-#pocket .dtag{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:19px;font-weight:730;font-variant-numeric:tabular-nums}
-#pocket .dtag span{color:#736c9e;font-weight:500}
-#pocket .dgrid .dpair{min-height:51px;border-radius:13px;padding:7px 2px}
-#pocket .dgrid .dtag{font-size:17px;gap:2px}
-#pocket .dticket{display:flex;align-items:center;justify-content:space-evenly;max-width:290px;margin:4px auto;background:#fcf8ea;border-radius:15px;color:#373654;padding:13px 4px;font-weight:640}
-#pocket .dticket b{display:block;font-size:30px}#pocket .dticket span{font-size:26px}
-#pocket .dband{background:#e7e5fa;padding:10px 11px 12px;border-radius:18px;color:#484085;font-size:15px}
-#pocket .dband+.dband{background:#daeee7;color:#245848;margin-top:10px}
-#pocket .dband>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
-#pocket .dband .dcell{background:#fff;display:grid;place-items:center;border-radius:11px;padding:3px;min-height:45px;border:1px solid #d6d4e6;color:#29274b}
-#pocket .dband span.dcell{min-height:37px}
-#pocket .dband .dpulse,#pocket .dband .ddouble{background:#fff0bc;border-color:#edb652}
-#pocket .dnotes{background:#e7e5f8;color:#35315b;padding:14px;border-radius:16px;margin:12px 0}
-#pocket .dnotes p+p{margin-top:8px}
-#pocket .dmenu{display:grid;gap:6px}
-#pocket .dmenu button{font-size:15px;text-align:left;padding:10px 14px;min-height:44px}
-#pocket.angles .dthree{grid-template-columns:repeat(3,minmax(0,1fr))}
-#pocket.angles .tryrow{display:flex;justify-content:center;gap:7px;margin:13px auto 4px}
-#pocket.angles .tryrow button{font-size:16px;min-width:42px;min-height:44px;background:#ffffff16;border-color:#ffffff65;border-radius:12px;color:white;padding:7px 11px}
-#pocket.angles .tryrow button[aria-pressed=true]{background:#ffdf8d;color:#363253}
-#pocket .numrow{max-width:295px;display:flex;align-items:center;justify-content:space-between;font-size:17px;gap:13px;margin:auto;padding:9px 4px}
-#pocket .numrow b{font-size:21px;min-width:65px;font-variant-numeric:tabular-nums}
-#pocket .numrow+.numrow{border-top:1px solid #ffffff20}
-#pocket.angles .blocks{padding:5px 0}
-#pocket.angles .axnav button{min-height:44px;padding:5px 2px;font-size:14px}
-#pocket .dboard .dotset{margin:8px auto}
-@media(max-width:360px){#pocket .doneDie>b{font-size:15px}#pocket .dtag{font-size:17px}#pocket .dgrid .dtag{font-size:16px;gap:1px}#pocket .dcheck{height:16px;width:16px}#pocket.angles .tryrow{gap:4px}#pocket.angles .tryrow button{padding:6px 7px}#pocket .dband{padding:9px}#pocket .dgrid{gap:4px}}
-</style>
-
-<style>
-.hm-unit{--u:#50439a;--p:#e9e5fb;--v:#58586f;line-height:1.45;font-size:14px;margin:2px 0}
-#app .hm-unit{--u:#006552;--p:#dff5ec;--v:#48605d;margin:-8px 0 6px}
-#pocket .hm-unit details,#app .hm-unit details{margin:0;border:0;border-radius:0;background:transparent;overflow:visible;color:var(--v)}
-#pocket .hm-unit summary,#app .hm-unit summary{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;cursor:pointer;min-height:44px;border-radius:9px;line-height:1.48;padding:7px 23px 7px 0;list-style:none;font-size:14px;color:var(--v);font-weight:550;letter-spacing:-.025em}
-.hm-unit summary::-webkit-details-marker{display:none}
-.hm-unit summary:after{content:"";position:absolute;top:calc(50% - 5px);right:7px;width:7px;height:7px;transform:rotate(45deg);border-right:1.8px solid var(--u);border-bottom:1.8px solid var(--u)}
-.hm-unit details[open] summary:after{transform:rotate(225deg);top:calc(50% - 1px)}
-.hm-unit .hm-path{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.hm-unit .hm-subject{font-size:13px;display:inline-block;white-space:nowrap;letter-spacing:-.015em;line-height:1.6;padding:2px 9px;border-radius:7px;color:var(--u);background:var(--p);font-weight:720}
-.hm-unit .hm-trail{word-spacing:2px}.hm-unit .hm-trail b{color:var(--u);font-weight:740}
-.hm-unit .hm-cross{font-size:13px;line-height:1.4;margin:5px 0 0 1px}
-#pocket .hm-unit details p,#app .hm-unit details p{margin:0 0 8px;padding:11px 14px;font-size:15px;line-height:1.62;color:var(--v);border-radius:12px;background:var(--p)}
-#pocket .hm-stage{display:flex;align-items:center;gap:8px;font-size:13px;color:#67627c;font-weight:620;margin:2px 0 1px}
-#pocket .hm-unit+.titlebox,#pocket .hm-stage+.titlebox{padding-top:6px}
-#pocket .hm-unit+.axhead{padding:1px 0 2px}
-#hmBook .hm-unit-name{display:block;font-size:13px;color:#5f5885;font-weight:630;line-height:1.45;margin:0 0 2px}
-#pocket .hm-cardtext{display:flex;flex-direction:column;text-align:left;gap:2px;min-width:0}
-#pocket .hm-cardtext small,#pocket .hm-menu-title{display:block;color:#625996;font-size:13px;font-weight:600;margin-bottom:2px;line-height:1.4}
-@media(max-width:350px){#pocket .hm-unit summary,#app .hm-unit summary{font-size:13px}.hm-unit .hm-subject{font-size:12px;padding:2px 6px}.hm-unit .hm-trail{word-spacing:0}.hm-unit .hm-cross{font-size:12px}}
+@media(hover:hover){button:enabled:hover{filter:brightness(.964)}}
 </style>
 </head>
 <body>
-<dialog id="hmBook" aria-labelledby="hmTitle"><div id="hmContent"></div></dialog>
-<script>
-const hmPrefix=new URLSearchParams(location.search).get('preview')==='1'?'one-math.preview.':'';
-const hmLessonNames=['각도의 차이','45도와 모든 x','90도와 제곱','0을 포함하는 이유','직접 판단','코사인 읽기','괄호와 숫자','괄호 만들기','제곱이 0인 순간','최솟값','부호','원 위에서 찾기','시작 각도','끝 각도','처음 문제','새 문제','복습 문제'];
-const hmValidAngle=s=>s&&Number.isInteger(s.n)&&s.n>=0&&s.n<=(s.v===2?16:11)&&Number.isInteger(s.deg)&&s.deg>=15&&s.deg<=345;
-
-const hmDiceNames=['주사위 두 번 던지기','6이 나온 횟수','두 번 다 6이면?','6이 나온 기록 고르기','한 줄이 한 가지','같은 기록 찾기','모두 몇 가지일까?','딱 10이어도 될까?','더해서 10 이상 고르기','11개 중 5개를 분수로','다른 숫자로 확인','혼자서 확률 구하기'];
-function hmCleanRoll(r){
- if(!r||r.v!==3||!Number.isInteger(r.n)||r.n<0||r.n>=hmDiceNames.length)return null;
- const num=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m?v:0;
- return {v:3,n:r.n,roll:num(r.roll,2),sel:num(r.sel,2047),attempt:num(r.attempt,99),assist:!!r.assist,ok:!!r.ok,demo:!!r.demo,paused:!!r.paused,seen:!!r.seen,practice:num(r.practice,3),last:num(r.last,3),win:num(r.win,3)}
-}
-
-
-/* 한 문제의 도입, 힌트, 복습, 기록이 같은 분류를 사용한다. */
-const hmUnits=[
- {subject:'확률과 통계',chapter:'확률',unit:'조건부확률',about:'이미 알고 있는 조건에 맞는 경우만 남겨. 그중에서 원하는 결과가 나올 확률을 구하는 단원이야.'},
- {subject:'미적분Ⅰ',chapter:'미분',unit:'도함수의 활용',about:'그래프가 어디서 올라가다 내려가고, 어디서 다시 올라가는지 알아봐. 그걸 이용해서 가로선과 세 번 만나는 높이를 찾는 거야.'},
- {subject:'대수',chapter:'삼각함수',unit:'삼각함수',other:'공통수학1 › 이차부등식',about:'코사인 값으로 각도의 범위를 찾는 문제야. 먼저 어떤 수를 넣어도 식의 값이 0 이상이 되는 조건을 구해야 해서 이차부등식도 함께 써.'}
-];
-const hmUnitShort=t=>hmUnits[t].subject+' › '+hmUnits[t].unit;
-function hmUnit(t){
-  const u=hmUnits[t],part=u.chapter===u.unit?'':u.chapter+' › ';
-  const extra=u.other?'<span class="hm-cross">함께 쓰는 단원　'+u.other+'</span>':'';
-  return '<div class="hm-unit"><details><summary><span class="hm-path"><span class="hm-subject">'+u.subject+'</span><span class="hm-trail"> › '+part+'<b>'+u.unit+'</b></span></span>'+extra+'</summary><p>'+u.about+'</p></details></div>'
-}
-
-const HLog=(()=>{
- 'use strict';
- const historyKey=hmPrefix+'one-math.log.v1',posKey=hmPrefix+'hanmoon.play.3',format='hanmoon-study-v1';
- const topics=hmUnits.map((_,i)=>hmUnitShort(i)),qNames={origin:'처음 문제',other:'새 문제',later:'복습 문제',start:'첫 문제',again:'다시 풀기',solo:'새 문제',day:'다음 날 복습',hard:'도전 문제'};
- const stages=[['뒤집기','6 찾기','두 번 다 6','포개기','겹친 칸','남은 칸 세기','딱 10이면?','노란 칸','확률로 쓰기','다른 주사위','마무리'].concat(hmDiceNames),['선 올리기','겹친 점','선 움직이기','바닥의 점','높이 비교','사이의 수','식으로 쓰기','기울기','높이 계산','다른 곡선','마무리'],['점 올리기','0에 닿는 경우','괄호 만들기','제곱 없애기','바닥 높이','부호 고르기','원 위에서 찾기','첫 번째 각','두 번째 각'].concat(hmLessonNames.slice(0,14))];
- const tags={own:'첫 시도 정답',after:'다시 풀어 정답',answer:'정답',miss:'한 번 더',hint:'힌트',show:'풀이 확인',reason:'이유 정답',think:'이유 다시 보기',scene:'그림 연습',yes:'그림 정답',try:'그림 다시 보기',guide:'그림 도움',finish:'정리'};
- const isQuiz=x=>Object.prototype.hasOwnProperty.call(qNames,x);
- const good=(v,hi)=>Number.isInteger(v)&&v>=0&&v<=hi;
- const isScene=q=>typeof q==='string'&&/^s([0-9]|1[0-9]|2[0-9])$/.test(q);
- const label=e=>isScene(e.q)?stages[e.t][Number(e.q.slice(1))]:qNames[e.q];
- const stamp=t=>new Date(t+32400000).toISOString();
- const day=t=>stamp(t).slice(0,10);
- 
- const noPermanent=()=>{try{return /(^|\.)pagepod\.dev$/i.test(location.hostname)}catch(e){return false}};
- let db=[],ok=false,invalid=false,asked=false;
- let nav=null,carry=null;
- function decodeRow(v){
-  if(!v||typeof v.id!=='string'||!/^[a-z0-9_-]{5,60}$/.test(v.id)||!Number.isSafeInteger(v.at)||v.at<1577836800000||v.at>4102444800000||!good(v.t,2)||typeof v.q!=='string'||(!isQuiz(v.q)&&!isScene(v.q))||typeof v.tag!=='string'||!Object.prototype.hasOwnProperty.call(tags,v.tag))throw Error('bad row');
-  if(isScene(v.q)?Number(v.q.slice(1))>=stages[v.t].length:(v.t===2)!==['origin','other','later'].includes(v.q))throw Error('topic');
-  const a=typeof v.a==='string'?v.a:'';
-  if(a&&!/^\d{1,5}(\/\d{1,5})?$/.test(a))throw Error('bad answer');
-  return {id:v.id,at:v.at,t:v.t,q:v.q,tag:v.tag,a};
- }
- function decodeRows(rows){
-   if(!Array.isArray(rows)||rows.length>60000)throw Error('bad log');
-   return rows.map(decodeRow)
- }
- function decodePosition(s){
-  if(!s||!good(s.t,1)||!Number.isInteger(s.level)||s.level< -2||s.level>4||![s.p,s.help,s.check].every(v=>Array.isArray(v)&&v.length===2)||!s.p.every(n=>good(n,10)))throw Error('bad position');
-  const pos={t:s.t,p:s.p.slice(),level:s.level,help:s.help.map(Boolean),check:s.check.map(x=>x===1||x===2?x:null),pause:true};
-  const z=s.angle;
-  if(hmValidAngle(z)){pos.angle={v:z.v===2?2:1,sample:Number.isInteger(z.sample)&&Math.abs(z.sample)<=2?z.sample:0,aid:z.aid===1||z.aid===2?z.aid:0,flipped:!!z.flipped,n:z.n,deg:z.deg,ok:!!z.ok,paused:true,seen:!!z.seen,done:!!z.done,demonstrated:!!z.demonstrated};pos.angleOn=!!s.angleOn}
-  const roll=hmCleanRoll(s.roll);if(roll)pos.roll=roll;
-  return pos
- }
- function merge(a,b){return Array.from(new Map(a.concat(b).map(r=>[r.id,r])).values()).sort((x,y)=>x.at-y.at)}
- function read(){
-  try{const saved=localStorage.getItem(historyKey);if(saved){
-    try{const obj=JSON.parse(saved);if(obj.format!==format)throw Error('format');db=merge(db,decodeRows(obj.rows))}
-    catch(e){invalid=true;ok=false;return}
-  }
-  const sample=historyKey+'.probe';localStorage.setItem(sample,'1');ok=localStorage.getItem(sample)==='1'&&!noPermanent();localStorage.removeItem(sample);
-  }catch(e){ok=false}
- }
- function write(){
-  if(invalid)return false;
-  try{
-   const s=JSON.stringify({format,rows:db});localStorage.setItem(historyKey,s);
-   ok=localStorage.getItem(historyKey)===s&&!noPermanent();
-  }catch(e){ok=false}
-  return ok;
- }
- function storeStatus(){
-   const tip=document.getElementById('hmStatus');
-   if(tip)tip.textContent=ok?'기기 저장 중':'백업 필요';
- }
- function log(t,q,tag,a=''){
-   const at=Date.now();
-   if(tag==='scene'&&db.length&&db[db.length-1].q===q&&db[db.length-1].t===t&&day(db[db.length-1].at)===day(at))return;
-   let ev;try{ev=decodeRow({id:at.toString(36)+'_'+Math.random().toString(36).slice(2,12),at,t,q,tag,a})}catch(e){return}
-   db.push(ev);write();storeStatus();
-   if(!asked){asked=true;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
- }
- function snapshot(){
-   const position=decodePosition(nav.get());
-   return JSON.stringify({format,created:Date.now(),position,rows:db},null,0)
- }
- function parseBackup(str){
-  if(typeof str!=='string'||str.length>10000000)throw Error('size');
-  const data=JSON.parse(str);
-  if(data.format!==format||!Number.isSafeInteger(data.created)||data.created<1577836800000||data.created>4102444800000)throw Error('unknown');
-  return {rows:decodeRows(data.rows),position:decodePosition(data.position),created:data.created};
- }
- function facts(rows){
-  const answered=rows.filter(v=>v.tag==='answer'||v.tag==='miss');
-  const correct=answered.filter(v=>v.tag==='answer').length;
-  const help=rows.filter(v=>['hint','show','guide'].includes(v.tag)).length;
-  const scenes=new Set(rows.filter(v=>isScene(v.q)).map(v=>v.t+v.q));
-  return {answered:answered.length,correct,help,scenes:scenes.size,days:new Set(rows.map(x=>day(x.at))).size}
- }
- const by=id=>document.getElementById(id);
- function action(txt,k,cl=''){return '<button type="button" class="'+cl+'" data-do="'+k+'">'+txt+'</button>'}
- const metric=(n,txt)=>'<div><strong>'+n+'</strong><span>'+txt+'</span></div>';
- function rangeName(d){return d.slice(0,4)+'. '+Number(d.slice(5,7))+'. '+Number(d.slice(8))+'.'}
- function rowHTML(e){
-  const at=stamp(e.at).slice(11,16),a=e.a?' · '+e.a+(e.t===2?'번':''):'';
-  return '<div class="entry"><time>'+at+'</time><span><small class="hm-unit-name">'+topics[e.t]+'</small>'+label(e)+'</span><b>'+tags[e.tag]+a+'</b></div>';
- }
- function drawDay(key){
-   const all=db.filter(v=>day(v.at)===key);
-   const f=facts(all);
-   const retry=new Map();
-   for(const e of all){if(e.tag==='miss'||e.tag==='show')retry.set(e.t+e.q,e);if(e.tag==='answer')retry.delete(e.t+e.q)}
-   const hit=Array.from(retry.values()).filter(e=>isQuiz(e.q)).map(e=>action(topics[e.t]+' · '+label(e)+' 다시 풀기','retry-'+e.t+'-'+e.q,'retry')).join('');
-   by('hmDay').innerHTML='<p class="dayinfo">연습 '+f.scenes+'단계 · 문제 정답 '+f.correct+' / 제출 '+f.answered+'회 · 도움 '+f.help+'회</p>'+hit+all.slice().reverse().map(rowHTML).join('')
- }
- function view(){
-   const group=Array.from(new Set(db.slice().reverse().map(v=>day(v.at))));
-   const f=facts(db);
-   const today=day(Date.now());
-   const opts=group.map(d=>'<option value="'+d+'">'+(today===d?'오늘 · ':'')+rangeName(d)+'</option>').join('');
-   const picker=opts?'<label for="hmPicker">공부한 날</label><select id="hmPicker">'+opts+'</select><div id="hmDay"></div>':'<p>아직 기록이 없어. 그림을 움직이거나 문제를 풀면 여기에 남아.</p>';
-   const el=by('hmContent');
-   el.innerHTML='<div class="recordtop"><h2 id="hmTitle">내 기록</h2>'+action('돌아가기','close')+'</div><div class="metrics">'+metric(f.days,'공부한 날')+metric(f.scenes,'해 본 단계')+metric(f.answered,'답을 낸 횟수')+'</div>'+
-   '<div class="protect"><b>'+(ok?'이 브라우저에 자동 저장돼.':'이 브라우저는 저장을 보장할 수 없어.')+'</b><p>'+(ok?'다른 기기와 자동으로 합쳐지지 않아. 가끔 백업해 두면 기기를 바꿔도 불러올 수 있어.':'닫기 전에 백업을 파일 앱에 저장해 둬. 다음에 불러올 수 있어.')+'</p>'+
-   '<div class="bkbuttons">'+action('백업 저장','export','savebk')+action('불러오기','import')+'</div><input id="hmFile" type="file" accept=".json,application/json" hidden><div id="hmMsg" role="status"></div>'+
-   '<details><summary>아이폰과 아이패드에서 이어 하기</summary><p>백업 저장을 누르고 파일 앱의 iCloud Drive에 저장해. 다른 기기에서 이 페이지를 열고 불러오기를 누르면 돼. 같은 기록은 한 번만 합쳐져. 백업에는 공부한 날짜와 답이 들어 있으니 본인만 볼 수 있는 곳에 보관해.</p></details></div>'+
-   '<div class="history">'+picker+'</div><p class="dayinfo">한국 시간 기준이야. 짧은 연습과 문제의 최종 답은 따로 기록해. 답을 다시 내면 횟수에 포함돼.</p>';
-   if(opts){drawDay(group[0]);by('hmPicker').onchange=e=>drawDay(e.target.value)}
-   by('hmFile').onchange=async e=>{
-     const f=e.target.files[0];if(!f)return;
-     carry=null;
-     try{
-      if(f.size>10000000)throw Error('size');carry=parseBackup(await f.text());
-      const add=merge(db,carry.rows).length-db.length;
-      by('hmMsg').innerHTML=rangeName(day(carry.created))+' 백업 · 새 기록 '+add+'건. 기존 기록은 유지해.'+
-       '<div class="bkbuttons">'+action('기록만 합치기','merge')+action('진도도 가져오기','restore')+'</div>'+action('취소','cancel')
-     }catch(err){by('hmMsg').textContent='한 문제씩에서 저장한 백업 파일인지 확인해 줘.'}
-     e.target.value=''
-   };
- }
- async function backup(download){
-    const json=snapshot(),name='one-math-'+day(Date.now())+'.json';
-    const notify=s=>{if(by('hmMsg'))by('hmMsg').textContent=s};
-    try{
-      const file=new File([json],name,{type:'application/json'});
-      if(!download&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-          await navigator.share({files:[file],title:'한 문제씩 · 내 기록'});notify('파일 앱에 백업이 있는지 확인해 줘.');return;
-      }
-    }catch(e){if(e.name==='AbortError'){notify('저장을 취소했어.');return}}
-    try{
-      const href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
-      const el=document.createElement('a');el.download=name;el.href=href;document.body.appendChild(el);el.click();el.remove();
-      setTimeout(()=>URL.revokeObjectURL(href),30000);notify('다운로드한 파일에 백업이 있는지 확인해 줘.');
-    }catch(e){notify('파일을 저장할 수 없어. 이 창은 열어 둬.')}
- }
- function dismiss(){
-  carry=null;const el=by('hmBook');if(el.open&&el.close)el.close();else el.removeAttribute('open');
- }
- function open(){
-   if(!nav)return;
-   const box=by('hmBook');view();if(box.showModal)box.showModal();else box.setAttribute('open','');
-   box.scrollTop=0;
- }
- function install(controller){
-   nav=controller;
-   const box=by('hmBook');
-   box.addEventListener('click',e=>{
-    const target=e.target.closest('button[data-do]');if(!target)return;
-    const x=target.dataset.do;
-    if(x==='close'){dismiss();return}
-    if(x==='export'){backup(false);return}
-    if(x==='import'){by('hmFile').click();return}
-    if(x==='cancel'){carry=null;by('hmMsg').textContent='불러오기를 취소했어.';return}
-    if((x==='merge'||x==='restore')&&carry){
-     db=merge(db,carry.rows);write();storeStatus();
-     if(x==='restore')nav.set(carry.position);
-     carry=null;view();by('hmMsg').textContent=ok?'기록을 합쳐서 저장했어.':'기록을 합쳤어. 창을 닫기 전에 새로 백업해 줘.';return
-    }
-    if(/^retry-([01]-(start|again|solo|day|hard)|2-(origin|other|later))$/.test(x)){
-     const [,t,m]=x.split('-');dismiss();nav.retry(Number(t),m)
-    }
-   });
-   by('hmLegacy').onclick=open;
-   window.addEventListener('storage',event=>{if(event.key===historyKey&&event.newValue){read();storeStatus();if(box.open&&!carry)view()}});
- }
- read();
- return {log,open,install,isStored:()=>ok,hasHistory:()=>db.length>0}
-})();
-</script>
-<div id="pocket">
-  <div class="bar"><div class="identity"><svg aria-hidden="true" viewBox="0 0 36 36"><g transform="rotate(-10 18 18)"><rect x="3" y="3" width="30" height="30" rx="10" fill="#5147a7"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="24" cy="13" r="2.5" fill="#fff"/><path d="M11 21Q18 29 25 21" fill="none" stroke="#cbf4ac" stroke-width="3.2" stroke-linecap="round"/></g></svg>한 문제씩</div></div>
-  <div class="titlebox"><h1>어느 쪽에 6이 보여?</h1></div>
-  <div class="stage"><div class="inside"><div style="font:76px/1.5 'Segoe UI Symbol',sans-serif;color:#ffe8a2" aria-label="왼쪽 2, 오른쪽 6">⚁　⚅</div><p class="stagecap">점이 여섯 개인 쪽을 찾아 봐.</p></div></div>
-  <details><summary>왼쪽</summary><p>점이 두 개네. 반대편에서 세로로 세 개씩 두 줄을 찾아 봐.</p></details>
-  <details><summary>오른쪽</summary><p>세 개씩 두 줄. 6을 찾았어. 여기서 멈춰도 돼.</p>
-    <details><summary>하나 더 해 볼래?</summary><p style="font-size:45px;text-align:center">⚅　⚅</p><p>둘 다 6이야. 그럼 “한 번이라도 6이 나왔어”에 들어갈까?</p>
-      <details><summary>답을 펼쳐 보기</summary><p>들어가. 한 번이라도 나왔다는 건 두 번 나온 것도 포함해. 그런데 이 모습은 한 장이니까 셀 땐 한 번만 세.</p></details>
-    </details>
-  </details>
-  <details><summary>선과 점도 구경하기</summary>
-    <svg viewBox="0 0 300 146" style="width:100%" role="img" aria-label="가로선과 굽은 선이 세 곳에서 만난다"><path d="M15 134 C105 -180 195 326 285 12" fill="none" stroke="#5147a7" stroke-width="4"/><path d="M12 73H288" stroke="#b25d20" stroke-width="2.8" stroke-dasharray="6 4"/></svg>
-    <p>두 선이 만나는 곳을 왼쪽부터 짚어 봐.</p>
-    <details><summary>몇 군데일까?</summary><p>왼쪽에서 한 번, 가운데서 한 번, 오른쪽에서 한 번. 세 군데야.</p></details>
-  </details>
-  <p class="note">움직이는 그림과 이어 하기는 이 파일을 내려받아 크롬이나 엣지에서 열면 돼.</p>
-</div>
-<div id="legacy" hidden>
-<div class="barback"><button id="returnPark" type="button">그림으로 돌아가기</button><button id="hmLegacy" type="button">내 기록</button></div>
-<header>
-<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="10" fill="#006554"/><path d="M9 10H24M9 17H16M9 24H13" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="23.5" cy="22" r="4.3" fill="#f9bc77"/></svg>한 문제씩</div>
-<button id="review" class="small" type="button">다음 날 복습</button>
-</header>
-<main>
-<nav class="modes" aria-label="단원 선택">
-<button id="dice" type="button">확률과 통계</button>
-<button id="curve" type="button">미적분Ⅰ</button>
-</nav>
-<section class="panel" id="app" aria-live="polite">
-  <div class="kicker">확률과 통계 · 조건부확률</div>
-  <h1>두 줄을 세면 왜 12가 아닐까?</h1>
-  <p class="ask">공정한 주사위 한 개를 두 번 던졌어. 적어도 한 번은 6이 나왔을 때, 두 눈의 합이 10 이상일 확률은?</p>
-  <p class="msg">아래에서 한 줄씩 눌러 봐. 자동 채점과 움직이는 그래프는 파일을 내려받아 크롬이나 엣지에서 열면 쓸 수 있어.</p>
-  <details><summary>① 같이 풀기 · 어떤 경우가 남을까?</summary>
-    <p>첫 번째가 6인 경우를 적으면 이렇게 돼.</p>
-    <p>(6, 1)　(6, 2)　(6, 3)　(6, 4)　(6, 5)　<b>(6, 6)</b></p>
-    <p>두 번째가 6인 경우도 적어 봐.</p>
-    <p>(1, 6)　(2, 6)　(3, 6)　(4, 6)　(5, 6)　<b>(6, 6)</b></p>
-    <p>두 줄에 똑같이 적힌 한 쌍이 보이지? 한 번만 세면 모두 몇 가지야?</p>
-    <details><summary>11가지라고 생각했어</summary><p>맞아. 첫 줄의 6가지에 두 번째 줄에서 새로 생긴 5가지를 더해. 여기서 합이 10 이상인 경우를 찾아 봐.</p></details>
-    <details><summary>12가지라고 생각했어</summary><p>맨 끝에 있는 (6, 6)은 두 번 적혔어도 같은 결과야. 한쪽만 지우면 6 + 5 = 11가지야.</p></details>
-  </details>
-  <details><summary>② 합이 10 이상인 경우 확인하기</summary>
-    <p>6에 4, 5, 6을 더하면 10 이상이 돼. 첫 줄에서 (6, 4), (6, 5), (6, 6)을 골라. 둘째 줄에서는 어떤 쌍이 새로 생길까?</p>
-    <details><summary>정답과 이유 보기</summary><p>(4, 6), (5, 6)이 추가돼. 같은 확률로 남은 11가지 중 5가지라서 답은 <b>5/11</b>이야.</p></details>
-  </details>
-  <details><summary>③ 새 문제 혼자 풀기</summary>
-    <p>같은 주사위를 두 번 던져 적어도 한 번은 4가 나왔어. 두 눈의 합이 9 이상일 확률은?</p>
-    <details><summary>힌트</summary><p>이번에는 (4, 4)의 합도 9 이상일까?</p></details>
-    <details><summary>정답 확인</summary><p>(4, 5), (4, 6), (5, 4), (6, 4)만 남아. 이번에는 (4, 4)의 합이 8이라서 답은 <b>4/11</b>이야.</p></details>
-  </details>
-  <details><summary>④ 다음 날 복습</summary>
-    <p>주사위를 두 번 던져 적어도 한 번은 5가 나왔어. 두 눈의 곱이 15 이상일 확률은?</p>
-    <details><summary>정답 확인</summary><p>다른 눈은 3, 4, 5, 6 중 하나야. (5, 5)를 한 번만 세면 4 + 4 − 1 = 7가지. 답은 <b>7/11</b>이야.</p></details>
-  </details>
-  <details><summary>미적분Ⅰ · 삼차함수도 풀어 보기</summary>
-    <p>방정식 x³ − 3x + 1 = k가 서로 다른 실근을 세 개 갖게 하는 정수 k는 몇 개일까?</p>
-    <details><summary>어디부터 시작할까?</summary><p>가로선 y = k가 곡선과 서로 다른 세 점에서 만나야 해. 꼭대기와 바닥의 높이를 찾자. 도함수 3x² − 3이 0인 위치는 어디지?</p></details>
-    <details><summary>위치에서 높이로</summary><p>x가 −1, 1에서 기울기의 부호가 바뀌어. 원래 함수에 대입하면 꼭대기의 높이는 3, 바닥의 높이는 −1이야. 두 높이에 딱 닿을 때는 교점 두 개가 하나로 합쳐져.</p></details>
-    <details><summary>정답 확인</summary><p>−1 &lt; k &lt; 3이므로 0, 1, 2로 <b>3개</b>야.</p></details>
-  </details>
-</section>
-<div id="after"></div>
-</main>
-<footer><span>2028 수능 연습 · 직접 만든 문제</span><button id="home" class="bare" type="button">처음으로</button></footer>
+<header><button class="brand" type="button" data-go="home" aria-label="한 문제씩 홈"><svg aria-hidden="true" viewBox="0 0 36 36"><g transform="rotate(-10 18 18)"><rect x="3" y="3" width="30" height="30" rx="10" fill="#5147a7"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="24" cy="13" r="2.5" fill="#fff"/><path d="M11 21Q18 29 25 21" fill="none" stroke="#cbf4ac" stroke-width="3.2" stroke-linecap="round"/></g></svg>한 문제씩</button><nav><button id="indexBtn" type="button" data-go="map">공부 순서</button><button id="bookBtn" type="button" data-go="book">내 기록</button></nav></header>
+<div id="notice" role="status"></div>
+<main id="stage"><noscript>문제를 풀려면 브라우저에서 JavaScript를 켜 줘.</noscript></main>
 <script>
 'use strict';
-const $ = id => document.getElementById(id);
-const app = $('app'), after = $('after');
-const math = s=>'<span class="math">'+s+'</span>', eq=s=>'<div class="equation">'+s+'</div>';
-const button=(label,id='go',cls='primary')=>'<button type="button" id="'+id+'" class="'+cls+'">'+label+'</button>';
-const row=(...items)=>'<div class="actions">'+items.join('')+'</div>';
-const opts=(list,kind='options')=>'<div class="'+kind+'">'+list.map((e,i)=>button(e,'opt'+i,'')).join('')+'</div>';
-const notice=(body,warn=false)=>'<div class="msg'+(warn?' warn':'')+'">'+body+'</div>';
-const box='<div role="status" id="feedback" class="msg"></div>';
-const click=(id,fn)=>{$(id).onclick=fn};
-const pick=(list,fn)=>list.forEach((e,i)=>click('opt'+i,()=>fn(i,e)));
-const prob=(body)=>'<div class="problem">'+body+'</div>';
-const ask=t=>'<p class="ask">'+t+'</p>', small=t=>'<p class="muted">'+t+'</p>';
-const change=(s,warning=false)=>{const el=$('feedback');el.className='msg'+(warning?' warn':'');el.innerHTML=s};
-function show(label,n,body){
-  $('dice').setAttribute('aria-pressed',String(dice));
-  $('curve').setAttribute('aria-pressed',String(!dice));
-  $('review').textContent=review?'오늘 연습으로':'다음 날 복습';
-  app.innerHTML=hmUnit(dice?0:1)+'<div class="spread"><span class="kicker">'+label+'</span><span aria-hidden="true" class="progress">'+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span></div>'+body;
-  after.innerHTML='';window.scrollTo(0,0);
+const units=[["문자와 식","x에는 뭘 넣으면 돼?","x는 숫자가 들어갈 자리야. x가 3이라면, 식에서 x를 지우고 그 자리에 3을 써 봐.","x + 2  →  3 + 2  =  5","x만 바꿔. 뒤의 + 2는 그대로 남아.","숫자와 x 사이에는 곱하기가 숨어 있어. 3x는 3 × x야. 곱셈을 먼저 하고 남은 수를 더하거나 빼.","괄호 안부터 계산해. 오른쪽 위의 작은 ²는 방금 나온 수를 자기 자신과 곱하라는 뜻이야."],["음수와 제곱","0에서 더 빼면 어디로 갈까?","0에서 왼쪽으로 한 칸 갈 때마다 1씩 작아져. 2에서 5를 빼려면 먼저 2를 빼서 0으로 가.","2 − 5  =  0 − 3  =  −3","3을 더 빼야 하니까 0보다 3만큼 작은 −3이 돼.","음수끼리 곱하면 양수가 돼. (−2) × (−4)는 2 × 4와 같은 8이야.","(−3)²은 (−3) × (−3)이니까 9야. 제곱을 끝낸 뒤에 나머지 수를 빼."],["분수와 비율","똑같이 나누면 한 몫은 얼마야?","사탕 12개를 3명에게 똑같이 나눠 주자. 4개씩 세 묶음이면 12개가 돼.","12 ÷ 3 = 4","전체를 몇 묶음으로 나눴는지가 분수의 아래 숫자야.","12의 2/3는 12개를 세 묶음으로 나눈 뒤 두 묶음을 고르는 거야. 12 ÷ 3 × 2 = 8이야.","분수끼리 더할 땐 한 조각의 크기부터 맞춰. 1/3과 2/6은 같은 양이야. 분모가 같아지면 분자만 더해."],["이차식의 최솟값","제곱한 수는 어디까지 작아질까?","양수든 음수든 같은 수를 두 번 곱하면 0보다 작아지지 않아. 괄호 안을 0으로 만들면 가장 작아져.","(x − 2)²  →  (2 − 2)² = 0","x에 2를 넣을 때 가장 작아. ‘모든 x’라는 말이 나오면 이렇게 가장 작은 값부터 확인해 봐.","(x + 2)² − 3에서 제곱한 부분의 최솟값은 0이야. 그래서 식 전체의 최솟값은 0 − 3 = −3이야.","x² − 6x + k = (x − 3)² + k − 9야. x의 계수 −6을 반으로 나눠 괄호에 넣고, 새로 생긴 9를 빼. 최솟값은 k − 9야."],["함수와 그래프","f(3)은 무슨 뜻일까?","f는 계산 방법의 이름이야. f(3)은 그 방법대로 3을 넣어 계산한 결과야.","f(x) = 2x + 1  →  f(3) = 7","2 × 3 + 1 = 7이야. 그림에서는 오른쪽으로 3, 위로 7인 점 (3, 7)이 돼.","기울기는 오른쪽으로 한 칸 갈 때 높이가 얼마나 바뀌는지야. 높이 차이를 가로로 간 거리로 나눠.","f(3) − f(1)은 두 점의 높이 차이야. 두 값을 따로 계산한 뒤 순서대로 빼. 음수를 뺄 땐 괄호로 감싸."],["거듭제곱과 거듭제곱근","같은 수를 곱해서 9를 만들려면?","3을 두 번 곱하면 9야. 반대로 √9는 ‘어떤 수를 제곱하면 9가 되지?’라고 묻고, 0 이상인 답을 골라.","3² = 9  ↔  √9 = 3","−3의 제곱도 9지만 √9는 3을 뜻해.","밑이 같으면 곱할 때 지수를 더하고 나눌 때 빼. 2³ ÷ 2²은 2가 한 개 남아. 2⁻²은 1/4이야.","같은 수를 세 번 곱하면 세제곱이야. 2³ = 8이라서 8의 세제곱근은 2야. 양수의 1/3제곱과도 같아."],["로그와 로그의 성질","2를 몇 번 곱하면 8이 될까?","로그는 지수를 거꾸로 묻는 말이야. log₂8은 2를 몇 제곱해야 8이 되는지 묻는 거야.","2 × 2 × 2 = 8  →  log₂8 = 3","아래의 작은 2가 밑, 뒤에 있는 8이 만들려는 수야.","밑이 같은 로그끼리 더하면 안쪽 수를 곱하고, 빼면 나눠. log₂8 + log₂4 = log₂32 = 5야. 밑이 10이면 보통 생략해.","로그 안에 들어가는 수는 양수여야 해. 먼저 범위를 잡고 두 로그의 합을 곱의 로그로 바꿔서 풀어."],["지수함수와 로그함수","x가 한 칸 늘면 값은 얼마나 커질까?","y = 2ˣ에서 x가 1 커질 때마다 y는 두 배가 돼. 결과를 알 때는 몇 번 곱했는지 거꾸로 세면 돼.","x = 0, 1, 2, 3  →  y = 1, 2, 4, 8","2ˣ = 8이면 x = 3이야. 두 좌표를 뒤바꾸면 y = log₂x의 그래프가 돼.","log₂A = 3이면 A = 2³이야. 밑이 1/2이면 x가 커질수록 값은 작아져. 부등식을 풀 때 방향을 확인해.","2ˣ가 반복되면 t로 바꿔. t는 꼭 양수야. t에 관한 이차방정식을 푼 뒤 2ˣ = t에서 x를 찾아."],["일반각과 호도법","각도를 왜 π로 쓸까?","반 바퀴인 180°를 π라디안이라고도 써. 반 바퀴를 똑같이 6등분하면 한 칸이 30°야.","180° = π  →  30° = π/6","한 바퀴는 360° 또는 2π야. 몇 바퀴를 더 돌아도 끝나는 방향은 같아.","각도를 라디안으로 쓰면 호의 길이는 반지름 × 각도야. 반지름 3, 각도 π/3이면 호의 길이는 π야.","부채꼴 넓이는 반지름 × 호의 길이 ÷ 2야. 반지름 r, 각도 θ라면 r²θ/2야."],["삼각함수와 그래프","원에서 가로와 세로를 어떻게 읽을까?","반지름이 1인 원에서 오른쪽 끝을 출발해 시계 반대 방향으로 돌아. 점의 가로 위치는 cos, 세로 위치는 sin이야.","sin 30° = cos 60° = 1/2","30°와 60°는 정삼각형을 반으로 잘라 확인해. tan은 세로를 가로로 나눈 값이야. tan 45°는 1이야.","같은 모양이 한 번 반복되는 가로 길이를 주기라고 해. sin x와 cos x는 2π, tan x는 π야. 안의 x에 2를 곱하면 주기가 절반이 돼.","한 바퀴에서 높이나 가로 위치가 1/2인 점은 두 개야. 각도가 몇 바퀴 도는지 확인해 두 점씩 세어 봐."],["사인법칙과 코사인법칙","두 변과 그 사이 각으로 넓이를 구해 볼까?","밑변이 a이고 다른 변이 b일 때 그 사이 각을 C라고 해. 수직으로 잰 높이는 b × sin C야.","넓이 = a × b × sin C ÷ 2","sin 30° = 1/2, sin 90° = 1이야. 밑변과 높이를 곱한 뒤 반으로 나눠.","각 A와 그 맞은편 변 a를 짝지어. a/sin A = b/sin B야. 30°와 90°를 마주 보는 두 변의 길이는 1 대 2야.","사이각 C의 맞은편 변 c는 c² = a² + b² − 2ab cos C로 구해. cos 60°는 1/2, cos 120°는 −1/2이야."],["등차수열과 등비수열","다음 수를 만들 때 더할까, 곱할까?","일정한 수를 계속 더하면 등차수열이야. 그때 더하는 수가 공차야. 첫 수에서 네 번째 수까지는 세 번 움직여.","2 → 5 → 8 → 11","네 번째 수는 2 + 3 × 3이야. n번째까지는 n − 1번 더하면 돼.","같은 수를 계속 곱하면 등비수열, 곱하는 수가 공비야. 첫째 항이 3, 공비가 2면 네 번째는 3 × 2³이야.","작은 아래 숫자는 몇 번째인지 알려 줘. a₂에서 a₅까지는 세 칸이야. 두 수의 차를 칸 수로 나누면 공차가 돼."],["수열의 합","긴 덧셈은 양 끝부터 짝지어 봐.","1부터 6까지 더할 때 1과 6, 2와 5, 3과 4를 묶어. 세 쌍이 모두 7이야.","1 + 2 + 3 + 4 + 5 + 6 = 7 × 3","등차수열의 합은 (첫 수 + 끝 수) × 개수 ÷ 2야. Σ는 여러 항을 더하라는 표시야.","1 + 2 + 4 + 8을 S라고 하자. 2S − S를 계산하면 가운데 항이 지워져 16 − 1만 남아. 이렇게 공비가 2면 n개 합은 2ⁿ − 1이야.","Sₙ은 첫 번째부터 n번째까지의 합이야. 바로 전까지의 합을 빼면 마지막 항만 남아. a₅ = S₅ − S₄야."],["귀납적 정의와 수학적 귀납법","앞의 수 하나로 다음 수를 정할 수 있어.","a₁은 첫 번째 수야. aₙ₊₁ = aₙ + 3은 앞의 수에 3을 더하면 다음 수가 된다는 뜻이야.","4 → 7 → 10","첫째 항이 4라면 셋째 항을 구할 때 3을 두 번 더해.","다음 항이 2aₙ + 1이면 앞의 항을 두 배로 만든 다음 1을 더해. 예를 들어 1, 3, 7, 15 순서야.","수학적 귀납법은 첫 번째가 맞고, 하나가 맞으면 그다음도 맞는지 보여 주는 거야. 처음 k개 홀수의 합이 k²이라면 다음 홀수 2k + 1을 더해 (k + 1)²이 돼."],["삼각함수와 이차부등식","‘모든 x’와 ‘각도’를 따로 보자.","각도를 잠깐 멈추고 cos θ를 c라고 써. 반지름이 1인 원에서 가로 위치가 c야. 오른쪽 끝부터 시계 반대 방향으로 읽어.","cos 60° = 1/2  ·  cos 90° = 0","120°는 왼쪽이라서 cos 120° = −1/2이야. 이 세 점을 먼저 찾아 보자.","cos θ ≤ 1/2이면 원에서 가로 위치가 1/2 이하인 긴 쪽이야. 60°부터 300°까지니까 양 끝 차이는 240°야.","모든 x에서 식이 0 이상이려면 가장 작은 값도 0 이상이어야 해. (x + ac)²의 가장 작은 값은 0이니까 나머지 부분만 0 이상인지 보면 돼."],["함수의 극한","x가 2에 가까워지면 y는 어디로 갈까?","y = x + 1에서 x에 1.99와 2.01을 넣어 봐. 양쪽에서 y가 같은 수에 가까워지면 그 수가 극한값이야.","2.99  →  3  ←  3.01","다항식은 가까워지는 수를 그대로 넣어서 계산해도 돼.","분자와 분모가 둘 다 0이 나오면 먼저 묶어 봐. x² − a² = (x − a)(x + a)야. x가 a와 다른 근처에서는 x − a를 약분할 수 있어.","√A − b가 분모에 있으면 위아래에 √A + b를 곱해. 분모가 A − b²이 되면서 약분할 부분이 보여."],["함수의 연속","비어 있는 점 하나를 어디에 찍어야 할까?","선이 끊어지지 않으려면 왼쪽과 오른쪽에서 다가가는 높이가 같고, 실제 그 점의 높이도 같아야 해.","왼쪽 높이 = 오른쪽 높이 = 그 점의 값","x = 2만 비어 있는 y = x + 1이라면 (2, 3)에 점을 찍어야 연결돼.","두 식의 경계에서는 양쪽 식에 경계의 x를 각각 넣어. 나온 두 값을 같게 두면 빈칸을 찾을 수 있어.","x³ − a³ = (x − a)(x² + ax + a²)이야. 공통인 x − a를 약분하고 남은 식의 극한을 구해 그 점의 값으로 써."],["미분계수와 도함수","곡선이 이 점에서 얼마나 기울었을까?","아주 가까운 두 점의 높이 차를 가로 차로 나눈 값이 다가가는 수가 미분계수야. 각 x에서 그 기울기를 알려 주는 함수가 도함수야.","x² → 2x  ·  3x → 3  ·  5 → 0","f′(2)는 미분한 식에 2를 넣으라는 뜻이야. x² + 3x를 미분하면 2x + 3이라서 7이야.","h가 0에 가까워질 때 (f(a+h) − f(a))/h가 다가가는 값은 f′(a)야. x³은 3x²으로 미분돼.","두 식을 곱했을 때는 하나씩만 미분해서 더해. (fg)′ = f′g + fg′야. 두 식을 먼저 전개해도 돼."],["접선의 방정식","곡선에 닿는 직선의 기울기는?","접선은 한 점에서 곡선이 향하는 방향을 따라 그은 직선이야. 그 점에서 미분한 값이 접선의 기울기야.","y = x²  →  기울기 = 2x","x = 3에서의 접선은 기울기가 6이야. 뒤에 숫자만 더해지면 곡선의 높이만 변하고 기울기는 그대로야.","y = mx + b에서 m은 기울기, b는 y절편이야. 기울기와 접점의 두 좌표를 넣으면 b를 찾을 수 있어.","직선이 곡선에 접하면 그 점에서 기울기와 높이가 모두 같아. 먼저 기울기로 x를 구한 뒤 원래 식에 넣어 높이를 비교해."],["도함수의 활용","가장 낮은 점은 어디일까?","y = (x − 2)² + 1에서 제곱은 0 이상이야. 괄호가 0일 때 가장 낮아져.","x = 2일 때 가장 작은 값은 1","‘가장 작은 값’은 1이고 ‘그때의 x’는 2야. 어떤 걸 묻는지 확인해.","도함수가 양수인 구간에서는 올라가고 음수인 구간에서는 내려가. 3(x² − 4)는 −2와 2 사이에서 음수니까 내려가는 구간의 길이는 4야.","삼차함수에서 꼭대기와 골짜기 사이에 가로선을 그어야 서로 다른 세 점에서 만나. 극댓값과 극솟값은 빼고 그 사이의 정수를 세어."],["속도와 가속도","위치가 얼마나 빨리 변할까?","시간을 t라고 써. 위치가 변하는 빠르기와 방향을 알려 주는 게 속도야. 위치에 대한 식을 시간으로 미분해.","위치 t² + 3t  →  속도 2t + 3","2초 뒤의 속도는 2 × 2 + 3 = 7이야.","속도가 얼마나 빨리 변하는지를 가속도라고 해. 위치를 두 번 미분하면 돼. t³은 3t²을 거쳐 6t가 돼.","방향이 바뀔 땐 속도의 부호가 바뀌어. 속도가 0인 때를 찾고 그 전후로 부호가 실제로 바뀌는지 확인해."],["부정적분","미분하기 전에는 어떤 식이었을까?","x²을 미분하면 2x야. 다시 2x에서 x²처럼 원래 식을 찾는 게 부정적분이야.","2x  →  x² + C","숫자 C는 미분하면 0이 돼. F(0) = 0이면 여기서는 C도 0이야. 4x의 부정적분은 2x² + C야.","2x + 3의 부정적분은 x² + 3x + C야. 처음 값으로 C를 정한 다음 묻는 수를 넣어.","3x²의 부정적분은 x³ + C야. F(1)을 알려 주면 먼저 1을 넣어 C를 찾아. 미분해서 같은 식이 되는지도 확인해."],["정적분","두 지점 사이에 얼마나 쌓였을까?","먼저 미분하기 전의 식을 찾아. 끝 숫자를 넣은 값에서 시작 숫자를 넣은 값을 빼면 정적분이 돼.","2x를 1부터 3까지  →  3² − 1² = 8","2x는 x²을 미분한 거야. 적분할 때 더하는 상수는 두 값에서 서로 지워져.","3x² + 2를 적분하면 x³ + 2x + C야. 위끝과 아래끝에 각각 넣고 아래끝 값 전체를 괄호로 묶어서 빼.","위끝에 x²처럼 식이 있으면 적분부터 해. t 자리에 x²을 넣어 x에 대한 식으로 만든 후 미분해."],["넓이와 이동 거리","가로축과 직선 사이를 칠하면?","y = 2x를 0부터 3까지 그리면 밑변 3, 높이 6인 삼각형이 돼. 밑변과 높이를 곱한 뒤 반으로 나눠.","넓이 = 3 × 6 ÷ 2 = 9","넓이는 항상 0 이상이야. 가로축 아래에 있다면 그 구간의 정적분은 음수라 부호를 바꿔.","두 곡선이 만나는 곳을 찾고 위의 식에서 아래의 식을 뺀 다음 적분해. x²과 ax는 x = 0과 a에서 만나. a가 양수라면 그 사이엔 ax가 위에 있어.","이동 거리는 뒤로 간 거리도 더해. 속도가 0이 되는 곳에서 구간을 나누고 속도 그래프와 시간축 사이의 넓이를 각각 더해."],["순열과 여러 가지 줄 세우기","한 줄로 서는 방법이 몇 가지일까?","서로 다른 세 사람이 줄을 서. 맨 앞은 3명 중 한 명, 그다음은 2명 중 한 명을 고를 수 있어. 마지막은 한 명만 남지.","3 × 2 × 1 = 6","3부터 1까지 곱한 값을 3!이라고도 써. 자리를 바꾸면 다른 줄이야.","중복순열은 같은 걸 다시 골라도 돼. 숫자 3종류로 두 자리를 채우면 각 자리마다 3가지라서 3 × 3이야.","같은 색의 공끼리 자리를 바꿔도 같은 줄이야. 한 개뿐인 색의 자리를 먼저 고르고 나머지 자리 중 두 자리를 골라. 두 자리를 고를 땐 순서가 없어서 2로 나눠."],["조합과 중복조합","둘을 뽑을 때 순서가 중요할까?","대표 두 명을 뽑는다면 하나를 먼저 뽑든 나중에 뽑든 같은 두 사람이면 한 팀이야. 순서를 바꾼 두 경우를 하나로 세.","4명 중 2명  →  4 × 3 ÷ 2 = 6","서로 다른 n개 중 두 개를 고르는 수는 n(n − 1)/2야.","사탕을 세 사람에게 나누려면 칸막이 두 개로 세 구역을 만들어. 빈 구역도 돼. 사탕 n개와 칸막이 2개가 놓일 n + 2자리 중 2자리를 골라.","‘적어도 한 명’이면 한 명, 두 명, 세 명으로 나눠 세어 더해. 각 경우에 나머지 사람도 몇 명 뽑아야 하는지 확인해."],["이항정리","괄호를 곱할 때 x가 몇 번 나올까?","각 괄호에서 1과 x 중 하나씩 골라 곱해. x 한 개가 나오려면 한 괄호에서만 x를 고르면 돼.","(1 + x)² = 1 + 2x + x²","x 앞의 숫자를 계수라고 해. 두 괄호 중 한 곳을 고르니까 x의 계수는 2야.","x²을 만들려면 두 곳에서 x를 골라. 괄호에 2x가 들어 있다면 두 곳을 고르는 수에 2 × 2를 곱해야 해.","두 식을 곱할 때는 지수를 더해. x⁴은 x⁴ × 1로도, x² × x²으로도 생겨. 가능한 조합의 계수를 더해."],["확률과 여사건","‘4 이상’이면 4도 될까?","‘이상’은 그 숫자도 포함해. 보통 주사위를 한 번 던지면 1부터 6까지 똑같이 나올 수 있어. 4 이상은 4, 5, 6이야.","6가지 중 3가지  →  3/6","모든 결과가 똑같이 나올 때 아래에는 전체 개수, 위에는 조건에 맞는 개수를 써.","‘한 번이라도’는 전체에서 한 번도 안 나오는 경우를 빼면 돼. 두 번 뽑고 다시 넣는다면 매번 선택할 수 있는 수가 같아.","‘또는’이면 두 경우의 수를 더하고 겹치는 개수는 한 번 빼. 2의 배수와 3의 배수에 모두 들어가는 수는 6의 배수야."],["조건부확률과 독립","이미 짝수라고 들었다면?","1부터 6 중 무작위로 뽑은 수가 짝수래. 이제 1, 3, 5는 지워. 남은 2, 4, 6에서만 세는 거야.","짝수 3개 중 2보다 큰 수는 4와 6","그래서 2보다 클 확률은 2/3이야. 이미 아는 조건으로 전체가 바뀌는 걸 조건부확률이라고 해.","연이어 빨간 공을 뽑을 확률은 처음 빨강일 확률에, 첫 공이 빨강일 때 다음도 빨강일 확률을 곱해. 다시 넣지 않으면 전체와 빨강이 하나씩 줄어.","두 사건이 독립이면 하나가 일어나도 다른 하나의 확률은 그대로야. 둘 다 일어날 확률은 두 확률의 곱이야. 둘 중 하나 이상일 확률은 합에서 곱을 빼."],["확률변수의 평균과 분산","매번 다른 수가 나오면 평균은?","결과에 따라 달라지는 숫자를 확률변수 X라고 불러. 2점과 6점이 똑같은 확률로 나오면 평균은 두 값의 가운데야.","(2 + 6) ÷ 2 = 4","더 자주 나오는 값이 있다면 그쪽이 평균에 더 큰 영향을 줘.","각 값에 나올 확률을 곱해서 더해. 3점이 1/3, 6점이 2/3이면 3 × 1/3 + 6 × 2/3 = 5점이야.","분산은 값이 평균에서 얼마나 퍼졌는지 나타내. X²의 평균에서 X의 평균을 제곱한 값을 빼. 상수만 더하면 그대로고 X를 2배 하면 분산은 4배야."],["이항분포","동전을 여러 번 던지면 앞면이 몇 번 나올까?","성공 확률이 매번 같고 앞 결과가 다음에 영향을 주지 않을 때, n번 중 성공 횟수의 분포가 이항분포야.","평균 = 횟수 × 성공 확률","공정한 동전을 10번 던지면 앞면 횟수의 평균은 10 × 1/2 = 5야. 매번 꼭 5번이라는 뜻은 아니야.","B(n, p)는 n번, 성공 확률 p인 이항분포야. 분산은 n × p × (1 − p)야. 1 − p는 실패 확률이야.","정확히 두 번 성공하려면 성공할 두 자리를 골라. 고르는 수에 성공 확률을 두 번, 실패 확률을 나머지 횟수만큼 곱해."],["정규분포와 표준화","평균에서 얼마나 떨어져 있을까?","가운데가 높은 종 모양의 정규분포에서 표준편차는 퍼진 정도를 나타내. 평균에서 표준편차 몇 칸 떨어져 있는지 세는 걸 표준화라고 해.","표준화한 값 = (내 값 − 평균) ÷ 표준편차","평균 70, 표준편차 5일 때 60이면 (60 − 70) ÷ 5 = −2야. 평균보다 두 칸 낮아.","표준화한 값이 2라는 건 평균보다 표준편차 두 배만큼 높다는 뜻이야. 차이를 2로 나누면 한 칸의 크기를 알 수 있어.","표준정규분포는 평균이 0이고 표준편차가 1이야. 왼쪽 넓이가 같으면 표준화한 값이 같아. 원래 값에서 표준편차 × 표준화한 값을 빼면 평균이 돼."],["표본과 통계적 추정","조사한 사람 중 몇 퍼센트가 찬성했을까?","전체 중 뽑아서 조사한 사람들을 표본이라고 해. 표본비율은 그중 찬성한 사람 수를 조사한 사람 수로 나눈 값이야.","20명 중 5명  →  5 ÷ 20 × 100 = 25%","전체의 실제 비율은 모비율이야. 일부를 조사해 얻은 표본비율로 모비율을 추정해.","표본평균은 뽑은 값의 합을 개수로 나눈 값이야. 독립적으로 n개를 뽑을 때 표본평균의 표준편차는 전체의 표준편차를 √n으로 나눠.","95% 신뢰구간은 추정값에서 표준오차의 1.96배를 빼고 더해 구해. 모표준편차 σ를 아는 정규모집단의 평균은 σ/√n을 써. 큰 표본에서 모비율은 표본비율 p로 √(p(1−p)/n)을 써."]];
+const courses=['수학 준비','대수','미적분Ⅰ','확률과 통계'],edges=[0,5,15,24,33],levels=['기초','기본','응용'];
+const course=u=>u<5?0:u<15?1:u<24?2:3;
+const sup=x=>String(x).replace(/[0-9]/g,v=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[v]);
+function prep(u,l,i,s){
+const n=(s+i)%4+2,m=(s+2*i)%3+1,b=n+m;
+if(!u){
+ if(!l&&i===1)return ['x = '+(n+3)+'이야. x − '+m+'을 계산해 봐.',n+3-m,'x를 '+(n+3)+'으로 바꾸면 '+(n+3)+' − '+m+'이야.'];
+ if(!l&&i===2)return ['x가 '+n+'일 때 '+b+' + x는 얼마야?',b+n,'x가 뒤에 있어도 똑같아. '+b+' + '+n+'을 계산해.'];
+ if(!l)return ['x가 '+n+'일 때 x + '+m+'은 얼마야?',b,'x 대신 '+n+'을 넣어. '+n+' + '+m+' = '+b+'이야.'];
+ if(l===1)return ['x = '+n+'일 때 '+(m+1)+'x − '+m+'을 계산해 봐.',(m+1)*n-m,(m+1)+'x는 '+(m+1)+' × x야. '+(m+1)+' × '+n+' − '+m+' = '+((m+1)*n-m)+'이야.'];
+ return ['x = '+b+'일 때 (x − '+m+')² + '+n+'은 얼마야?',n*n+n,'괄호 안이 '+b+' − '+m+' = '+n+'이야. '+n+' × '+n+' + '+n+' = '+(n*n+n)+'이야.'];
 }
-function next(text,fn,s='계속하기',warn=false){
-  change(text+row(button(s,'advance')),warn);
-  click('advance',fn);
-  $('advance').scrollIntoView({block:'nearest'});
+if(u===1){
+ if(!l)return [m+' − '+b+'는 얼마야?',-n,m+'에서 '+m+'만큼 빼면 0이야. '+n+'을 더 빼면 −'+n+'이야.'];
+ if(l===1)return ['(−'+n+') × (−'+(m+1)+')은 얼마야?',n*(m+1),'음수 두 개를 곱하면 양수야. '+n+' × '+(m+1)+' = '+n*(m+1)+'이야.'];
+ return ['(−'+n+')² − '+(n*n+m+2*i)+'은 얼마야?',-m-2*i,'제곱부터 계산하면 '+n*n+'이야. '+n*n+' − '+(n*n+m+2*i)+' = −'+(m+2*i)+'이야.'];
 }
-function alternatives(labels,correct,replies,fn,cta){
-  pick(labels,(i)=>{
-    if(i===correct){
-      labels.forEach((_,j)=>$('opt'+j).disabled=j!==i);$('opt'+i).classList.add('sel');
-      next(replies[i],fn,cta);
-    }else{change(replies[i],true);$('opt'+i).setAttribute('aria-invalid','true')}
-  });
+if(u===2){
+ if(!l)return [(n*m)+'개를 '+n+'명이 똑같이 나누면 한 명당 몇 개야?',m,n*m+' ÷ '+n+' = '+m+'이야. 다시 '+n+'을 곱해서 확인해 봐.'];
+ if(l===1)return [n*(m+1)+'의 '+m+'/'+(m+1)+'은 얼마야?',n*m,'전체를 '+(m+1)+'등분하면 한 몫은 '+n+'이야. 그중 '+m+'몫이니까 '+(n*m)+'이야.'];
+ return ['1/'+n+' + '+m+'/'+(2*n)+' = □/'+(2*n)+'이야. □에 들어갈 수는?',2+m,'분모를 '+(2*n)+'으로 맞추면 2/'+(2*n)+' + '+m+'/'+(2*n)+'이 돼. 위의 수를 더하면 '+(2+m)+'이야.'];
 }
-let dice=true,review=false,record={},mode='start';
-const titles={start:'첫 시도',again:'원래 문제 다시 풀기',solo:'새 문제 혼자 풀기',day:'다음 날 복습',hard:'한 단계 더'};
-const outcomes={start:'처음',again:'다시 풀기',solo:'새 문제',day:'다음 날 문제',hard:'도전 문제'};
-const tasks={
- d:{
- start:['적어도 한 번은 6이 나왔다.', '두 눈의 합이 10 이상',5,11],
- solo:['적어도 한 번은 4가 나왔다.', '두 눈의 합이 9 이상',4,11],
- day:['적어도 한 번은 5가 나왔다.', '두 눈의 곱이 15 이상',7,11],
- hard:['두 눈의 최댓값이 5였다.', '두 눈의 합이 8 이상',5,9]
- },
- c:{
- start:['x³ − 3x + 1 = k',3],solo:['x³ − 3x² + 6 = 2k',1],
- day:['x³ − 12x + 5 = 3k',10],hard:['x³ + 1 = 3x + |k − 2|',5]
+if(u===3){
+ if(!l)return ['(x − '+n+')²이 0이 되려면 x는 얼마여야 해?',n,'괄호 안이 0이 되면 돼. '+n+' − '+n+' = 0이야.'];
+ if(l===1)return ['(x + '+n+')² − '+b+'의 가장 작은 값은?',-b,'x = −'+n+'일 때 제곱이 0이야. 여기에 −'+b+'만 남아.'];
+ return ['모든 실수 x에 대해 x² − '+2*n+'x + k ≥ 0이 되게 하는 가장 작은 정수 k는?',n*n,'(x − '+n+')² + k − '+n*n+'으로 묶어. 가장 작은 값 k − '+n*n+'이 0 이상이면 돼.'];
+}
+if(!l)return ['f(x) = '+(m+1)+'x + 1일 때 f('+n+')은 얼마야?',(m+1)*n+1,'x 자리에 '+n+'을 넣으면 '+(m+1)+' × '+n+' + 1이야.'];
+if(l===1)return ['점 (1, '+m+'), (3, '+(m+2*n)+')을 잇는 직선의 기울기는?',n,'오른쪽으로 2, 위로 '+2*n+'만큼 갔어. '+2*n+' ÷ 2 = '+n+'이야.'];
+return ['f(x) = x² − '+n+'일 때 f('+(m+1)+') − f(1)을 구해 봐.',(m+1)**2-1,'두 함수값에서 −'+n+'은 서로 지워져. '+(m+1)+'² − 1² = '+((m+1)**2-1)+'이야.'];
+}
+function mixed(l,i,s){
+const k=(i+s)%3, a=[60,90,120][k],t=['1/2','0','−1/2'][k],b=(s+i)%4+1;
+if(l===0)return ['0°부터 180°까지 cos θ = '+t+'인 각도는 몇 도야?',a,'반지름 1인 원의 위쪽 절반에서 가로 위치가 '+t+'인 지점은 '+a+'°야.'];
+if(l===1)return ['0° < θ < 360°에서 cos θ ≤ '+t+'인 범위의 끝 각도에서 시작 각도를 빼면 몇 도야?',360-2*a,'가로 위치가 '+t+' 이하인 부분은 '+a+'°부터 '+(360-a)+'°까지야. 뒤에서 앞을 빼면 '+(360-2*a)+'°야.'];
+return ['c = cos θ, 0° < θ < 360°야. 모든 실수 x에 대해 x² + '+(2*b)+'cx + '+(b===1?'':b*b)+'c² '+['+ 1','','− 1'][k]+' − 2c ≥ 0이야. 가능한 θ 범위의 양 끝 차이는 몇 도야?',360-2*a,'앞의 세 항은 (x + '+(b===1?'':b)+'c)²이야. 최솟값은 '+[1,0,'−1'][k]+' − 2c라서 c ≤ '+t+'이 돼. '+(360-a)+'° − '+a+'° = '+(360-2*a)+'°야.'];
+}
+function algebra(u,l,i,s){
+const a=2+(s+i)%5,b=a+1,c=2**a,d=a+2,n=a+3;
+switch(u*3+l){
+case 0:return i===1?[`어떤 양수를 두 번 곱하면 ${a*a}야. 그 수는?`,a,`${a} × ${a} = ${a*a}이야.`]:i===2?[`√${a*a} + 1을 계산해 봐.`,b,`${a}² = ${a*a}이므로 ${a}에 1을 더해.`]:[`√${a*a}은 얼마야?`,a,`${a} × ${a} = ${a*a}이야. √는 음수가 아닌 쪽을 가리켜.`];
+case 1:return i===1?[`2${sup(a)} × 2의 값은?`,2*c,`지수를 더해. 2${sup(b)} = ${2*c}이야.`]:[`2${sup(d)} ÷ 2²은 얼마야?`,c,`밑이 같으면 나눌 때 지수를 빼. 2${sup(a)} = ${c}이야.`];
+case 2:return [`${a**3}의 세제곱근을 ${i===1?'세제곱한 다음 1을 빼면':'제곱하면'} 얼마야?`,i===1?a**3-1:a*a,`${a}를 세 번 곱하면 ${a**3}이야. 그래서 ${i===1?`${a}³ − 1`:a+'²'}을 계산해.`];
+case 3:return [`log₂${c}의 값은?`,a,`2를 몇 번 곱해야 ${c}이 되는지 찾아. 2${sup(a)} = ${c}이야.`];
+case 4:return [`log₂${c} ${i===1?'−':'+'} log₂4의 값은?`,i===1?a-2:d,`각각 2의 몇 제곱인지 보면 ${a} ${i===1?'−':'+'} 2가 돼.`];
+case 5:return [`log₂(x−${a}) + log₂(x−${d}) = 3일 때 x는?`,a+4,`로그 안의 두 수는 양수이고 곱이 8이야. 두 수의 차가 2니까 4와 2야. x−${a}=4를 풀어.`];
+case 6:return i===1?[`y = 2ˣ의 그래프에서 x가 ${a}일 때 y는?`,c,`2를 ${a}번 곱하면 ${c}이야.`]:[`2ˣ = ${c}일 때 x는?`,a,`오른쪽을 2의 거듭제곱으로 쓰면 2${sup(a)}이야. 지수가 같아야 해.`];
+case 7:return i===2?[`(1/2)ˣ > 1/${c}일 때 가능한 가장 큰 정수 x는?`,a-1,`밑이 1보다 작아서 x가 커질수록 값이 작아져. x < ${a}이므로 ${a-1}이야.`]:[`log₂(x+${a}) = ${b}일 때 x는?`,2*c-a,`x+${a} = 2${sup(b)} = ${2*c}이야. 양쪽에서 ${a}를 빼.`];
+case 8:return [`(2ˣ)² − ${3*c} × 2ˣ + ${2*c*c} = 0의 두 실근의 합은?`,2*a+1,`t = 2ˣ로 두면 (t−${c})(t−${2*c})=0이야. x는 ${a}와 ${b}니까 둘을 더해.`];
+case 9:return i===1?[`${a}π/6라디안은 몇 도야?`,a*30,`π라디안은 180°야. 180을 6으로 나눈 다음 ${a}를 곱해.`]:[`${30*a}°를 kπ/6라디안으로 나타내면 k는?`,a,`30°는 π/6라디안이야. ${30*a}를 30으로 나눠 봐.`];
+case 10:return [`반지름이 ${6*(i+1)}이고 중심각이 ${a}π/6라디안인 부채꼴의 호의 길이가 kπ야. k는?`,a*(i+1),`호의 길이는 반지름 × 중심각이야. ${6*(i+1)} × ${a}π/6 = ${a*(i+1)}π야.`];
+case 11:return [`반지름이 4이고 중심각이 ${a}π/4라디안인 부채꼴의 넓이가 kπ야. k는?`,2*a,`넓이는 반지름의 제곱 × 중심각 ÷ 2야. 16 × ${a}π/4 ÷ 2 = ${2*a}π야.`];
+case 12:return [[`${2*a} × sin 30°의 값은?`,a,`sin 30°는 1/2이야. ${2*a}의 절반을 구해.`],[`${2*a} × cos 60°의 값은?`,a,`cos 60°는 1/2이야. ${2*a}를 2로 나눠.`],[`${a} × tan 45° + 1은?`,a+1,`tan 45°는 1이야. ${a}에 1을 더해.`]][i];
+case 13:return [`y = ${i===1?'sin':'cos'}(${a}x)의 가장 짧은 양의 주기가 2π/k야. k는?`,a,`괄호 안의 각이 2π만큼 변하면 한 번 반복돼. x는 2π/${a}만큼 변하면 돼.`];
+case 14:return [`0 ≤ x < 2π에서 ${i===1?'cos':'sin'}(${a}x) = 1/2을 만족하는 x는 몇 개야?`,2*a,`값이 1/2인 곳은 한 주기에 두 곳이야. ${a}번 반복하니까 2 × ${a}개야.`];
+case 15:return [`삼각형의 두 변이 4와 ${a}이고 사이각이 ${i===1?90:30}°야. 넓이는?`,a*(i===1?2:1),`두 변의 곱에 ${i===1?'sin 90° = 1':'sin 30° = 1/2'}을 곱하고 2로 나눠.`];
+case 16:return [`삼각형에서 30°의 맞은편 변이 ${a}야. 90°의 맞은편 변의 길이는?`,2*a,`사인법칙을 쓰면 ${a} ÷ sin 30° = x ÷ sin 90°야. 따라서 x = ${2*a}야.`];
+case 17:return [`길이가 ${a}, ${b}인 두 변 사이의 각이 ${i===1?60:120}°야. 나머지 변의 길이를 제곱하면?`,a*a+b*b+(i===1?-1:1)*a*b,`코사인법칙에 cos ${i===1?'60° = 1/2':'120° = −1/2'}를 넣어. ${a}² + ${b}² ${i===1?'−':'+'} ${a} × ${b}이야.`];
+case 18:return [`첫째 항이 ${2+i}이고 공차가 3인 등차수열의 ${d}번째 항은?`,2+i+3*b,`${2+i}에서 시작해 3을 ${b}번 더해. ${2+i} + 3 × ${b}야.`];
+case 19:return [`첫째 항이 ${i+2}이고 공비가 2인 등비수열의 ${b}번째 항은?`,(i+2)*c,`첫째 항에서 2를 ${a}번 곱해. ${i+2} × 2${sup(a)}이야.`];
+case 20:return [`등차수열에서 a₂ = 5, a₅ = ${5+3*a}일 때 a₁₀은?`,5+8*a,`세 칸 동안 ${3*a}만큼 늘었으니 공차는 ${a}야. 둘째 항에서 여덟 칸 더 가면 5 + 8 × ${a}야.`];
+case 21:return [`1부터 ${n}까지 자연수를 모두 더하면?`,n*(n+1)/2,`처음 수와 마지막 수의 합에 개수를 곱하고 2로 나눠. ${n} × ${n+1} ÷ 2야.`];
+case 22:return [`첫째 항이 1이고 공비가 2인 등비수열의 첫 ${d}개 항의 합은?`,2**d-1,`합을 S라 두고 2S에서 S를 빼면 중간 항이 사라져. S = 2${sup(d)} − 1이야.`];
+case 23:return [`첫째 항부터 n번째 항까지의 합이 Sₙ = n² + ${a}n이야. a₅는?`,9+a,`다섯 번째 항만 남기려면 S₅ − S₄를 구해. (25 + ${5*a}) − (16 + ${4*a})야.`];
+case 24:return [`a₁ = ${a}, aₙ₊₁ = aₙ + 3일 때 a₃은?`,a+6,`첫째 항에 3을 두 번 더해. ${a} → ${a+3} → ${a+6}이야.`];
+case 25:return [`a₁ = ${a}, aₙ₊₁ = 2aₙ + 1일 때 a₄는?`,8*a+7,`앞의 수에 2를 곱하고 1을 더해. ${a} → ${2*a+1} → ${4*a+3} → ${8*a+7}이야.`];
+case 26:return [`첫 홀수부터 n개를 더한 합이 n²임을 보이려 해. n=${n}에서 n=${n+1}로 넘어갈 때 더할 수는?`,2*n+1,`다음 홀수는 2 × ${n+1} − 1 = ${2*n+1}이야. ${n}²에 이 수를 더하면 ${n+1}²이 돼.`];
+}}
+function calculus(u,l,i,s){
+const a=2+(s+i)%5,b=1+(s+2*i)%3,c=a*a,d=c*a,e=a*b,h=a+b,k=i+1;
+switch(u*3+l){
+case 0:return [`x가 ${a}에 가까워질 때 ${k===1?'':k}x + ${b}는 얼마에 가까워져?`,k*a+b,`다항식은 그대로 넣어도 돼. ${k} × ${a} + ${b} = ${k*a+b}야.`];
+case 1:return [`x가 ${a}에 가까워질 때 (x²−${c})/(x−${a})의 극한값은?`,2*a,`분자를 (x−${a})(x+${a})로 묶고 약분하면 x+${a}가 남아. 극한값은 ${2*a}야.`];
+case 2:return [`x가 0에 가까워질 때 x/(√(x+${c})−${a})의 극한값은?`,2*a,`분모와 분자에 √(x+${c})+${a}를 곱하면 x가 약분돼. 남은 식에 0을 넣으면 ${2*a}야.`];
+case 3:return [`x ≠ ${a}이면 f(x) = x² + ${b}야. x = ${a}에서 연속이려면 f(${a})는?`,c+b,`극한값과 함수값이 같아야 해. ${a}² + ${b} = ${c+b}야.`];
+case 4:return [`x < ${a}이면 f(x) = ${b===1?'':b}x + ${a}, x ≥ ${a}이면 f(x) = x + k야. 연속이 되는 k는?`,e,`두 식이 경계에서 만나야 해. ${e+a} = ${a} + k이므로 k = ${e}야.`];
+case 5:return [`x ≠ ${a}이면 f(x) = (x³−${d})/(x−${a})야. 연속이 되려면 f(${a})는?`,3*c,`세제곱의 차를 인수분해하고 약분하면 x² + ${a}x + ${c}야. ${a}를 넣으면 ${3*c}이 돼.`];
+case 6:return [`f(x) = x² + ${b===1?'':b}x일 때 f′(${a})는?`,2*a+b,`미분하면 2x + ${b}야. x에 ${a}를 넣으면 ${2*a+b}야.`];
+case 7:return [`f(x) = x³일 때 h가 0에 가까워지면 (f(${a}+h)−f(${a}))/h는 얼마에 가까워져?`,3*c,`미분계수의 정의에 따라 f′(${a})야. x³을 미분하면 3x²이므로 ${3*c}야.`];
+case 8:return [`f(x) = (x²+${a})(x+${b})일 때 f′(${k})은?`,3*k*k+a+2*b*k,`곱을 미분하면 2x(x+${b}) + (x²+${a})야. ${k}을 넣고 계산해.`];
+case 9:return [`곡선 y = x² + ${b} 위에서 x = ${a}일 때 접선의 기울기는?`,2*a,`접선의 기울기는 그 점의 미분계수야. 2x에 ${a}를 넣으면 ${2*a}야.`];
+case 10:return [`곡선 y = x² 위에서 x = ${a}일 때 그은 접선의 y절편은?`,-c,`기울기가 ${2*a}이고 (${a}, ${c})을 지나. y = ${2*a}x + k에 넣으면 k = −${c}야.`];
+case 11:return [`곡선 y = x² + k에 직선 y = ${2*a}x + ${b}가 접해. k는?`,c+b,`기울기가 같으니 2x = ${2*a}, 접점의 x는 ${a}야. 두 식의 높이를 같게 놓으면 k = ${c+b}야.`];
+case 12:return [`f(x) = (x−${a})² + ${b}가 최솟값을 갖는 x는?`,a,`제곱은 0 이상이야. x = ${a}일 때 제곱 부분이 0이라 가장 작아.`];
+case 13:return [`f(x) = x³ − ${3*c}x에서 f′(x) < 0인 구간의 길이는?`,2*a,`f′(x) = 3(x²−${c})야. −${a} < x < ${a}에서 음수라 길이는 ${2*a}야.`];
+case 14:return [`x³ − ${3*c}x = k가 서로 다른 세 실근을 갖게 하는 정수 k는 몇 개야?`,4*d-1,`도함수가 0인 x = −${a}, ${a}에서 극댓값 ${2*d}, 극솟값 −${2*d}를 가져. 그 사이의 정수는 ${4*d-1}개야.`];
+case 15:return [`시간 t에서 위치가 t² + ${b===1?'':b}t야. t = ${a}일 때 속도는?`,2*a+b,`위치를 미분하면 속도 2t + ${b}야. ${a}를 넣으면 ${2*a+b}야.`];
+case 16:return [`위치가 t³ + ${b===1?'':b}t²야. t = ${a}일 때 가속도는?`,6*a+2*b,`위치를 두 번 미분하면 6t + ${2*b}야. ${a}를 넣으면 ${6*a+2*b}야.`];
+case 17:return [`t ≥ 0에서 위치가 t³ − ${3*c}t야. 운동 방향이 바뀌는 순간의 가속도는?`,6*a,`속도 3(t²−${c})의 부호가 t = ${a}에서 바뀌어. 가속도 6t에 넣으면 ${6*a}야.`];
+case 18:return [`F′(x) = ${2*a}x이고 F(0) = 0이야. F(1)은?`,a,`미분하면 ${2*a}x가 되는 식은 ${a}x² + C야. F(0) = 0이니 C = 0이고 F(1) = ${a}야.`];
+case 19:return [`F′(x) = 2x + ${a}이고 F(0) = ${b}야. F(2)는?`,4+2*a+b,`적분하고 처음 값을 넣으면 F(x) = x² + ${a}x + ${b}야. 2를 넣으면 ${4+2*a+b}야.`];
+case 20:return [`F′(x) = 3x² − ${2*a}x이고 F(1) = ${b+2*i}야. F(0)은?`,h+2*i-1,`F(x) = x³ − ${a}x² + C야. 1 − ${a} + C = ${b+2*i}이므로 F(0) = C = ${h+2*i-1}이야.`];
+case 21:return [`0부터 ${a}까지 2x를 정적분한 값은?`,c,`2x를 적분하면 x²이야. ${a}² − 0² = ${c}야.`];
+case 22:return [`1부터 ${a}까지 3x² + ${b}를 정적분한 값은?`,d+e-1-b,`x³ + ${b}x에 ${a}를 넣은 값에서 1을 넣은 값을 빼. ${d+e} − ${1+b} = ${d+e-1-b}야.`];
+case 23:return [`F(x)는 0부터 x²까지 2t + ${b}를 t에 대해 정적분한 값이야. F′(${a})는?`,4*d+2*e,`먼저 적분하면 F(x) = x⁴ + ${b}x²야. 미분한 4x³ + ${2*b}x에 ${a}를 넣으면 ${4*d+2*e}야.`];
+case 24:return [`0 ≤ x ≤ ${a}에서 직선 y = 2x와 x축 사이의 넓이는?`,c,`밑변 ${a}, 높이 ${2*a}인 삼각형이야. 밑변 × 높이 ÷ 2 = ${c}야.`];
+case 25:return [`곡선 y = x²과 직선 y = ${a}x로 둘러싸인 넓이의 6배는?`,d,`교점의 x는 0과 ${a}야. 위쪽 식에서 아래쪽 식을 뺀 ${a}x−x²을 그 사이에서 적분하면 ${d}/6이야.`];
+case 26:return [`속도가 v(t) = 2t − ${2*a}야. t = 0부터 t = ${h}까지 이동 거리는?`,c+b*b,`t = ${a}에서 방향이 바뀌어. 속도 그래프와 시간축 사이 두 삼각형의 넓이를 더하면 ${c} + ${b*b} = ${c+b*b}야.`];
+}}
+function probability(u,l,i,s){
+const t=s+i,n=3+t%5,k=2+t%3,m=n+2,c=x=>x*(x-1)/2,f=x=>x<2?1:x*f(x-1),a=2+t%5;
+switch(u*3+l){
+case 0:return [`${n}명이 한 줄로 서는 방법은 몇 가지야?`,f(n),`첫 자리는 ${n}명 중 고르고 다음부터 한 명씩 줄어. ${n}! = ${f(n)}이야.`];
+case 1:return [`1부터 ${n}까지의 숫자를 여러 번 써도 돼. ${k}자리 비밀번호는 몇 개야?`,n**k,`각 자리에 ${n}가지씩 가능해. ${n}을 ${k}번 곱해.`];
+case 2:return [`빨간 공 ${n}개, 파란 공 2개, 흰 공 1개를 한 줄로 놓아. 같은 색은 구별하지 않으면 몇 가지야?`,(n+3)*c(m),`흰 공 자리는 ${n+3}곳이야. 남은 ${m}곳 중 파란 공 자리 둘을 고르면 돼. ${n+3} × ${c(m)}이야.`];
+case 3:return [`${n}명 중 대표 두 명을 뽑는 방법은 몇 가지야?`,c(n),`뽑는 순서는 상관없어. ${n} × ${n-1} ÷ 2야.`];
+case 4:return [`같은 사탕 ${n}개를 세 명에게 모두 나눠 줘. 못 받는 사람도 있어도 돼. 몇 가지야?`,c(m),`사탕을 세 묶음으로 나눌 칸막이 둘을 넣어. 전체 ${m}자리 중 칸막이 자리 둘을 골라. ${m} × ${m-1} ÷ 2야.`];
+case 5:return [`남학생 ${n}명과 여학생 3명 중 세 명을 뽑아. 여학생이 적어도 한 명인 경우는 몇 가지야?`,3*c(n)+3*n+1,`여학생이 1명, 2명, 3명인 경우를 더해. 3 × ${c(n)} + 3 × ${n} + 1이야.`];
+case 6:return [`(1+x)${sup(n)}을 전개할 때 x의 계수는 얼마야?`,n,`괄호 ${n}개 중 x를 고를 한 곳을 정해.`];
+case 7:return [`(1+2x)${sup(n)}을 전개할 때 x²의 계수는 얼마야?`,4*c(n),`두 곳에서 2x를 골라. ${c(n)}가지에 2 × 2를 곱해.`];
+case 8:return [`(1+x²)${sup(n)}(1+x)²에서 x⁴의 계수는 얼마야?`,c(n)+n,`앞부분의 x⁴과 뒷부분의 1, 또는 양쪽의 x²을 곱해. ${c(n)} + ${n}이야.`];
+case 9:return [`주사위 하나를 한 번 던져. ${a} 이상이 나올 확률은 □/6이야. □에 들어갈 수는?`,7-a,`${a}부터 6까지 세면 ${7-a}개야. 각 눈이 나올 가능성은 같아.`];
+case 10:return [`1부터 ${n}까지 쓴 카드 ${n}장 중 한 장씩 무작위로 뽑고 매번 돌려놔. 두 번 중 한 번이라도 1이 나올 확률은 □/${n*n}이야. □는?`,2*n-1,`모든 결과 ${n*n}개에서 두 번 다 1이 아닌 ${(n-1)**2}개를 빼.`];
+case 11:return [`1부터 ${6*n}까지 자연수 중 하나를 무작위로 골라. 2 또는 3의 배수일 확률은 □/${6*n}이야. □는?`,4*n,`2의 배수 ${3*n}개와 3의 배수 ${2*n}개를 더하고 겹친 6의 배수 ${n}개를 빼.`];
+case 12:return [`1부터 ${2*n}까지 자연수 중 하나를 무작위로 골랐더니 짝수래. 2보다 클 확률은 □/${n}이야. □는?`,n-1,`짝수 ${n}개만 남기고 그중에서 2 하나를 빼.`];
+case 13:return [`빨간 공 ${n}개와 흰 공 2개에서 두 개를 차례로 뽑아. 돌려놓지 않을 때 둘 다 빨강일 확률은 □/${m*(m-1)}이야. □는?`,n*(n-1),`첫 빨강은 ${n}/${m}, 다음 빨강은 ${n-1}/${m-1}이야. 두 확률을 곱해.`];
+case 14:return [`독립인 두 사건 A, B의 확률이 각각 ${n}/10, 1/2이야. 둘 중 적어도 하나가 일어날 확률은 □/20이야. □는?`,10+n,`둘 다 일어날 확률은 ${n}/20이야. 두 확률을 더하고 겹친 만큼 빼. (${2*n}+10−${n})/20이야.`];
+case 15:return [`X가 ${n}과 ${3*n} 중 하나를 같은 확률로 가져. 평균은 얼마야?`,2*n,'두 값이 나올 확률이 같으니 합을 2로 나눠.'];
+case 16:return [`X가 ${n}일 확률은 1/3, ${4*n}일 확률은 2/3이야. 평균은 얼마야?`,3*n,`각 값에 확률을 곱해 더해. (${n} + ${4*n} × 2) ÷ 3이야.`];
+case 17:return [`X의 평균이 ${n}, X²의 평균이 ${n*n+n}이야. 2X + 3의 분산은 얼마야?`,4*n,`X의 분산은 ${n*n+n} − ${n}² = ${n}이야. 3을 더해도 그대로고 2배 하면 분산은 4배야.`];
+case 18:return [`공정한 동전을 ${2*n}번 독립적으로 던져. 앞면이 나오는 횟수의 평균은 얼마야?`,n,`던진 횟수 ${2*n}에 앞면 확률 1/2을 곱해.`];
+case 19:return [`X가 이항분포 B(${9*n}, 1/3)을 따라. X의 분산은 얼마야?`,2*n,`시행 횟수에 성공 확률과 실패 확률을 곱해. ${9*n} × 1/3 × 2/3이야.`];
+case 20:return [`성공 확률이 1/3인 독립시행을 ${n}번 해. 딱 두 번 성공할 확률은 □/${3**n}이야. □는?`,c(n)*2**(n-2),`성공할 두 자리는 ${c(n)}가지야. 나머지 ${n-2}번은 실패라서 각각 분자에 2가 붙어. ${c(n)} × 2${sup(n-2)}이야.`];
+case 21:return [`평균 70, 표준편차 5인 정규분포에서 ${70+(i===1?-1:1)*5*a}을 표준화하면 얼마야?`,(i===1?-1:1)*a,`평균 70을 빼고 표준편차 5로 나눠. 평균보다 작으면 음수야.`];
+case 22:return [`정규분포의 평균은 50이야. ${50+2*n}을 표준화한 값이 2라면 표준편차는 얼마야?`,n,`평균보다 표준편차 두 배만큼 높아. ${2*n}을 2로 나눠.`];
+case 23:return [`정규분포 X의 표준편차는 ${n}이야. X가 ${30+3*n} 이하일 확률이 표준정규분포에서 2 이하일 확률과 같아. 평균은?`,30+n,`표준화하면 2니까 ${30+3*n}에서 표준편차의 두 배인 ${2*n}을 빼.`];
+case 24:return [`무작위로 뽑은 50명 중 ${5*n}명이 찬성했어. 찬성한 표본비율은 몇 퍼센트야?`,10*n,`찬성한 ${5*n}명을 50으로 나누고 100을 곱해.`];
+case 25:return [`모표준편차가 ${3*n}인 모집단에서 독립적으로 9개를 뽑아. 표본평균의 표준편차는 얼마야?`,n,`모표준편차를 표본 크기의 제곱근으로 나눠. ${3*n} ÷ √9야.`];
+case 26:{
+if(i!==1)return [`정규모집단의 모표준편차는 5야. 독립표본 25개의 평균이 ${n}일 때 모평균의 95% 신뢰구간 상한을 100배 하면? 기준값은 1.96이야.`,100*n+196,`표본평균에 1.96 × 5 ÷ √25를 더해. 상한은 ${n} + 1.96이야.`];
+const d=[10,14,20,28,35][n-3];
+return [`무작위로 독립적으로 뽑은 ${d*d}명 중 절반이 찬성했어. 정규근사로 모비율의 95% 신뢰구간 하한을 1000배 하면? 기준값은 1.96이야.`,500-980/d,`표본비율은 0.5야. 하한은 0.5 − 1.96 × 0.5 ÷ ${d}이므로 1000배 하면 500 − 980 ÷ ${d}야.`];
+}
+}}
+function rawProblem(u,l,i,s){
+ const j=(s+i)%5+2;
+ if(u===14)return mixed(l,i,s);
+ if(i===1){
+  if(u===6&&!l)return ['log₃'+3**j+'은 얼마야?',j,'3을 '+j+'번 곱하면 '+3**j+'이야. 그래서 지수가 '+j+'야.'];
+  if(u===11&&!l)return ['첫 항이 '+j+'야. 매번 2씩 작아진다면 네 번째 항은?',j-6,'3번 움직였으니 '+j+' − 2 × 3을 계산해.'];
+  if(u===12&&!l)return ['1부터 '+j+'까지 자연수를 각각 두 배 해서 모두 더하면?',j*(j+1),'1부터 '+j+'까지의 합에 2를 곱해. '+j+' × '+(j+1)+'이야.'];
+  if(u===15&&l===1)return ['x가 무한히 커질 때 ('+j+'x + 1)/(x + 1)의 극한값은?',j,'위아래를 x로 나눠. 1/x는 0에 가까워지니 '+j+'만 남아.'];
+  if(u===17&&!l)return ['f(x) = '+j+'x + 8일 때 f′(2)는?',j,'직선의 기울기는 어디서나 x 앞의 수 '+j+'야. 8을 미분하면 0이야.'];
+  if(u===19&&!l)return ['f(x) = (x−2)² + '+j+'의 최솟값은?',j,'x가 2일 때 제곱한 부분이 0이야. 그때의 높이는 '+j+'야.'];
+  if(u===22&&!l)return ['1부터 '+j+'까지 2x를 정적분한 값은?',j*j-1,'위끝을 넣은 값에서 아래끝을 넣은 값을 빼. '+j+'² − 1²이야.'];
+  if(u===24&&!l)return [j+'명 중 반장 한 명과 부반장 한 명을 뽑아. 겸임할 수 없으면 몇 가지야?',j*(j-1),'반장은 '+j+'명, 부반장은 남은 '+(j-1)+'명 중 고르면 돼. 두 수를 곱해.'];
+  if(u===27&&!l)return ['주사위 한 개를 한 번 던져. '+j+' 미만일 확률은 □/6이야. □는?',j-1,'미만이면 '+j+'는 빼. 1부터 '+(j-1)+'까지 세어.'];
+  if(u===28&&!l)return ['1부터 '+2*j+'까지 적힌 카드 중 한 장을 무작위로 뽑았더니 홀수래. 1일 확률이 1/□라면 □는?',j,'홀수만 남기면 '+j+'장이야. 그중 1은 한 장이야.'];
+  if(u===32&&!l)return ['뽑은 세 명이 읽은 책이 '+(j-1)+'권, '+j+'권, '+(j+1)+'권이야. 표본평균은 몇 권이야?',j,'세 수를 더하면 '+3*j+'야. 사람 수인 3으로 나눠.'];
  }
-};
-function question(m){
- const t=tasks[dice?'d':'c'][m==='again'?'start':m];
- if(dice)return prob(ask('공정한 주사위 한 개를 두 번 던졌더니 <strong class="mark">'+t[0]+'</strong>')+ask('이때 <b>'+t[1]+'</b>일 확률은?'));
- return prob(eq(t[0])+ask('위 방정식이 <b class="mark">서로 다른 세 실근</b>을 갖도록 하는 정수 '+math('k')+'는 몇 개일까?'));
-}
-const input=(id,label)=>'<input id="'+id+'" aria-label="'+label+'" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="?" type="text">';
-function answerArea(){
- return '<div class="field">'+(dice?input('num','분자')+'<span class="slash">/</span>'+input('den','분모'):input('num','정수 k의 개수')+' 개')+'</div>';
-}
-function start(d=dice,r=false){dice=d;review=r;record={};quiz(r?'day':'start')}
-click('home',()=>start());click('review',()=>start(dice,!review));
-click('dice',()=>{if(!dice)start(true,review)});click('curve',()=>{if(dice)start(false,review)});
-function quiz(m){
- mode=m;
- let initial=m==='start',again=m==='again';
- const topline=initial?(dice?'주사위 두 번 던지기':'삼차함수와 실근')+' · 약 5분':titles[m];
- let heading=initial?'먼저 혼자 풀어 볼래?':again?'그림을 가렸어. 다시 풀어 봐.':m==='day'?'어제 배운 게 기억날까?':m==='solo'?'이번엔 조건이 바뀌었어.':'한 번 더 생각해 볼까?';
- const sub=initial?'시작이 막히면 바로 같이 풀어도 돼.':again?'풀이를 보지 않고 답을 적어 봐.':'종이에 풀어도 좋아. 첫 답을 따로 기록할게.';
- show(topline,initial?1:again?3:4,'<h1>'+heading+'</h1>'+small(sub)+question(m)+
- '<form id="answer">'+small(dice?'분자와 분모를 차례로 입력해 줘. 같은 값이면 맞아.':'개수를 숫자로 입력해 줘.')+answerArea()+
- row(button(initial?'같이 풀기':again?'다시 설명해 줘':'힌트가 필요해','help',initial?'primary':'')+'<button type="submit" class="'+(initial?'':'primary')+'">답 확인</button>')+'</form>'+box);
- click('help',()=>{if(!record[m])record[m]='도움 요청'; if(initial||again){HLog.log(dice?0:1,m,'hint');guide()}else support(m,0)});
- $('answer').onsubmit=e=>{
-   e.preventDefault();
-   const names=dice?['num','den']:['num'];
-   const vals=names.map(k=>$(k).value.trim().normalize('NFKC'));
-   if(vals.some(s=>!/^\d{1,5}$/.test(s))||(dice&&+vals[1]===0)){change(dice?'분자와 분모에 각각 정수를 써 줘. 분모는 1 이상이어야 해.':'0 이상의 정수를 써 줘.',true);return}
-   const [a,b]=vals.map(Number);
-   const t=tasks[dice?'d':'c'][again?'start':m];
-   const hit=dice?a*t[3]===b*t[2]:a===t[1];
-   HLog.log(dice?0:1,m,hit?'answer':'miss',dice?a+'/'+b:String(a));
-   if(!record[m])record[m]=hit?'첫 답 정답':'첫 답 오답';
-   const actual=dice?a+' / '+b:a+'개';
-   if(hit){
-     record[m+'ok']=true;
-     const nextM=m==='start'||m==='again'?'solo':'done';
-     const extra=m==='start'?'풀이가 확실하면 조건을 바꿔 볼게. 찍었다면 그림으로 확인해 봐.':m==='again'?'이제 숫자나 조건이 달라져도 같은 방법을 쓸 수 있는지 확인해 보자.':'정답만큼 중요한 건 이유야. 한 가지만 더 확인해 보자.';
-     $('answer').innerHTML=notice('<b>'+actual+' · 맞았어.</b><p>'+extra+'</p>')+row(m==='start'?button('그림으로 확인','help',''):'',button(nextM==='solo'?'새 문제 풀기':'이유 확인하기'));
-     if(initial)click('help',()=>{HLog.log(dice?0:1,m,'hint');guide()});
-     change('');click('go',()=>nextM==='solo'?quiz(nextM):reason(m));
-   }else{
-     record[m+'miss']=[a,b];$('answer').innerHTML=notice('<b>'+actual+' · 한 번 더 살펴보자.</b><p>'+diagnose(m,a,b)+'</p>',true)+row(button('다시 시도','retry',''),button(initial||again?'그림으로 같이 풀기':'한 줄 힌트','coach'));change('');
-     click('retry',()=>quiz(m));click('coach',()=>{if(initial||again){HLog.log(dice?0:1,m,'hint');guide()}else support(m,0)});
-     if(again){
-       $('answer').insertAdjacentHTML('beforeend',row(button('풀이까지 볼게','full','bare')));
-       click('full',()=>{
-         record.againhelp=3;HLog.log(dice?0:1,m,'show');
-         const solution=dice?'6이 한 번 이상 나온 결과는 6 + 6 − 1 = 11개야. 그중 합이 10 이상인 결과는 (4, 6), (5, 6), (6, 6), (6, 5), (6, 4)야. 11칸 중 5칸이니까 <b>5/11</b>이야.':'방향이 바뀌는 x = −1, 1에서 함수값은 각각 3, −1이야. 세 점에서 만나려면 −1 < k < 3이어야 해. 정수 k는 0, 1, 2로 <b>3개</b>야.';
-         show('원래 문제 · 풀이',3,question('again')+notice(solution)+row(button('다시 풀기','retry',''),button('새 문제 풀기')));
-         click('retry',()=>quiz('again'));click('go',()=>quiz('solo'));
-       });
-     }
-   }
- };
-}
-function diagnose(m,a,b){
- if(dice){
-   if(b===36)return '36칸 중 이미 들은 조건과 맞지 않는 칸도 분모에 남겨 뒀을까?';
-   if(b===12)return '두 번 다 같은 눈이 나온 경우를 두 번 세었는지 살펴봐.';
-   if(m==='hard'&&b===11)return '최댓값이 5라면 6이 나온 칸이 남아도 될까?';
-   if(b===(m==='hard'?9:11))return '분모는 맞았어. 이제 조건을 만족한 칸에서만 '+(m==='day'?'곱':'합')+'을 확인해 봐.';
-   return '이미 알려 준 사실과 새로 물어본 조건을 나눠서 읽어 봐.';
+ if(i===2&&u===28&&l===1){
+ const v=3+s%4;
+ return ['공정한 주사위 한 개를 두 번 던졌어. 한 번 이상 6이 나왔을 때 합이 '+(6+v)+' 이상일 확률은 □/11이야. □는?',2*(7-v)-1,'다른 눈이 '+v+' 이상이면 돼. 순서를 바꿔서 두 배로 세고 (6, 6)은 겹치니까 하나 빼. 2 × '+(7-v)+' − 1이야.'];
  }
- if(m==='solo'&&a===3)return '가로선의 높이가 k인지 2k인지 다시 읽어 볼래?';
- if((m==='start'||m==='again')&&a===5)return '꼭대기와 바닥에서 선이 닿을 때도 서로 다른 점이 세 개일까?';
- if((m==='start'||m==='again')&&a===1)return '방향이 바뀌는 x좌표를 높이로 쓴 건 아닐까? 두 값을 원래 식에 넣어 봐.';
- if(m==='day'&&a===11)return '위쪽 경계에 정확히 닿는 높이도 셌는지 봐.';
- return m==='hard'?'오른쪽에서 x가 들어간 항을 왼쪽으로 옮겨 봐. 절댓값의 최솟값은 얼마지?':'방향이 바뀌는 두 점의 높이를 구하고, 그 사이에 어떤 가로선이 들어가는지 확인해 봐.';
+ return u<5?prep(u,l,i,s):u<14?algebra(u-5,l,i,s):u<24?calculus(u-15,l,i,s):probability(u-24,l,i,s)
 }
-function guide(){
- if(dice) diceEntry(); else curveEntry();
-}
-const six=[1,2,3,4,5,6];
-function board(type,cols=false,rows=false,marked=new Set(),mistake=0,targets=[6,10]){
- const [v,limit]=targets, interactive=type==='filter',sums=type==='sum';
- const h=(label,id,active)=>interactive?'<button id="'+id+'" class="axisbtn '+(active?'sel':'')+'" type="button" aria-pressed="'+active+'" aria-label="'+(id[0]==='r'?'첫 번째':'두 번째')+' 눈 '+label+'">'+label+'</button>':'<span class="axis">'+label+'</span>';
- let area='<div class="board"><span aria-hidden="true" class="axis">↘</span>'+six.map(i=>h(i,'c'+i,cols&&i===v)).join('');
- for(const i of six){
-   area+=h(i,'r'+i,rows&&i===v);
-   for(const j of six){
-     const key=10*i+j,hit=rows&&i===v||cols&&j===v,over=cols&&rows&&i===v&&j===v;
-     let cls=hit?'hit':(cols||rows)?'clear':'square', value=hit?'•':'';
-     if(over&&!sums){cls='over';value='1'}
-     if(sums&&hit){
-       const chosen=marked.has(key);
-       cls=chosen?'win':mistake===key?'wrong':'hit';
-       area+='<button type="button" class="'+cls+'" id="s'+key+'" aria-label="첫 번째 '+i+', 두 번째 '+j+', 합 '+(i+j)+'" aria-pressed="'+chosen+'">'+(i+j)+'</button>';
-     }else area+='<span class="'+cls+'" aria-label="('+i+', '+j+')">'+value+'</span>';
-   }
- }
- return '<div class="worksheet"><p class="tiny center" style="margin-bottom:8px">↓ 첫 번째 눈 &nbsp; · &nbsp; → 두 번째 눈</p>'+area+'</div></div>';
-}
-function diceEntry(){
- const miss=record.againmiss||record.startmiss;
- if(miss&&miss[1]===11){diceCount();return}
- if(miss&&miss[1]===12){diceOverlap();return}
- const answers=['6이 한 번도 안 나온 경우','합이 10보다 작은 경우','6이 두 번 나온 경우'];
- show('같이 풀기 · 조건 읽기',2,'<h1>먼저, 뭘 지울 수 있을까?</h1>'+ask('“<b>적어도 한 번은 6이 나왔다</b>”는 사실만 들었어. 이제 절대 나올 수 없는 건?')+opts(answers,'stack')+box);
- alternatives(answers,0,['맞아. (1, 3)처럼 6이 없는 결과는 전부 지워도 돼.','(6, 1)은 합이 7이지만 6이 한 번 나왔어. 합은 잠깐 덮어 두자.','‘적어도’는 한 번 이상이야. (6, 6)도 가능해.'],diceFilter,'남는 칸 찾기');
-}
-function diceFilter(){
- let cols=false,rows=false;
- show('같이 풀기 · 표에서 찾기',2,'<h1>6이 나온 두 줄을 켜 봐.</h1>'+small('왼쪽과 위쪽의 숫자를 하나씩 눌러 봐. 한 칸이 한 번의 실험이야.')+'<div id="mat"></div>'+box);
- const paint=()=>{
-   $('mat').innerHTML=board('filter',cols,rows);
-   for(const i of six)for(const side of ['c','r']){
-     click(side+i,()=>{
-       if(i!==6){change((side==='r'?'첫 번째':'두 번째')+' 눈이 '+i+'이면 반대쪽에서 6이 나와야 해. 이 줄 전체를 고를 수는 없어.',true);return}
-       if(side==='c')cols=!cols;else rows=!rows;
-       paint();
-       if(cols&&rows)next('두 줄이 만나는 주황색 칸을 봐. 6이 두 번 나온 결과야.',diceOverlap,'한 번만 세기');
-       else change(rows?'첫 번째가 6인 경우를 찾았어. 이제 위에서 두 번째가 6인 줄을 골라 봐.':cols?'두 번째가 6인 경우를 찾았어. 이제 왼쪽에서 첫 번째가 6인 줄을 골라 봐.':'다시 두 줄을 켜 봐.');
-     })
-   }
- };
- paint()
-}
-function diceOverlap(){
- const labels=['10칸','11칸','12칸'];
- show('같이 풀기 · 분모',2,'<h1>두 줄을 합치면 몇 칸일까?</h1>'+small('주황색 칸은 첫 번째도 6, 두 번째도 6이야.')+board('over',true,true)+opts(labels)+box);
- alternatives(labels,1,['겹친 칸을 아예 지우면 (6, 6)이 빠져. 한 번은 남겨 둬야 해.','맞아. 가로 6칸에 세로에서 새로 더해진 5칸. 이제 똑같이 가능한 <b>11칸</b>만 남았어.','(6, 6)을 가로에서 한 번, 세로에서 한 번 셌어. 두 번째 줄에서 새로 더해지는 건 몇 칸일까?'],diceCount,'이제 분자 찾기');
-}
-function diceCount(){
- const selected=new Set();
- show('같이 풀기 · 분자',2,'<h1>합이 10 이상인 칸만 눌러 봐.</h1>'+small('남은 11칸에 두 눈의 합을 적었어. 10도 포함해.')+'<div id="mat"></div><div class="legend"><span><i class="dot hit"></i>가능한 결과</span><span><i class="dot win"></i>고른 결과</span></div><div class="counter" id="count" role="status"></div>'+box+row(button('힌트','tip',''),button('다 골랐어','check')));
- const paint=(bad=0)=>{
-   $('mat').innerHTML=board('sum',true,true,selected,bad);
-   $('count').textContent='고른 칸 '+selected.size+' / 11';
-   for(const i of six)for(const j of six){
-     if(i!==6&&j!==6)continue;
-     const key=10*i+j;
-     click('s'+key,()=>{
-       if(i+j<10){paint(key);change('('+i+', '+j+')의 합은 '+(i+j)+'이야. 10 이상인 칸만 남겨 보자.',true);return}
-       if(selected.has(key))selected.delete(key);else selected.add(key);paint();change('');
-     })
-   }
- };
- paint();
- click('tip',()=>change('가로에서 먼저 10 이상인 칸을 골라 봐. 세로에서는 이미 고른 칸을 다시 누르지 마.'));
- click('check',()=>{
-   if(selected.size<5){change(!selected.has(66)?'가장 큰 합도 포함했어? 오른쪽 맨 아래를 봐.':'같은 합이어도 (4, 6)과 (6, 4)는 다른 결과야. 가로와 세로 모두 살펴봐.',true);return}
-   next('맞아. <b>가로 3칸 + 세로에서 새로 2칸</b>을 찾았어. 분모는 처음에 남긴 칸 수, 분자는 그중 지금 고른 칸 수야.',()=>quiz('again'),'그림 없이 다시 풀기');
+function problem(u,l,i,s){
+ const [q,a,why]=rawProblem(u,l,i,s);
+ const smooth=t=>t.replace(/([0-9]+)(이야|야|을|를|은|는|이|가|과|와)(?=[ .?!,]|$)/g,(_,num,p)=>{
+  const jong='013678'.includes(num.slice(-1)),set=[['이야','야'],['을','를'],['은','는'],['이','가'],['과','와']].find(x=>x.includes(p));
+  return num+set[jong?0:1]
  });
+ return [smooth(q),a,smooth(why)]
 }
-function graph(k){
- const X=x=>173+x*60,Y=y=>126-(y-1)*28;
- let marks='';
- for(let j=-2;j<=4;j++){
-   marks+='<path d="M30 '+Y(j)+' H320" stroke="'+(j===0?'#aabbb5':'#dde6e0')+'"/><text x="20" y="'+(Y(j)+5)+'" text-anchor="end">'+(j<0?'−'+(-j):j)+'</text>';
- }
- for(let i=-2;i<=2;i++)marks+='<path d="M'+X(i)+' 8 V230" stroke="'+(i===0?'#aabbb5':'#dde6e0')+'"/><text x="'+X(i)+'" y="246" text-anchor="middle">'+(i<0?'−'+(-i):i)+'</text>';
- const f=x=>x*x*x-3*x+1;
- const roots=[];
- for(const [l,r] of [[-2.25,-1],[-1,1],[1,2.25]]){
-   let a=l,b=r;
-   if((f(a)-k)*(f(b)-k)>0)continue;
-   if(f(a)===k)b=a;
-   else if(f(b)===k)a=b;
-   else for(let i=0;i<42;i++){const t=(a+b)/2;if((f(a)-k)*(f(t)-k)<=0)b=t;else a=t}
-   if(!roots.some(x=>Math.abs(x-a)<1e-6))roots.push((a+b)/2);
- }
- const cube=[-2.25,-1,1,2.25];
- let d='M'+X(cube[0])+' '+Y(f(cube[0]));
- for(let i=1;i<cube.length;i++){
-   const a=cube[i-1],b=cube[i],h=(b-a)/3;
-   d+=' C '+X(a+h)+' '+Y(f(a)+h*(3*a*a-3))+' '+X(b-h)+' '+Y(f(b)-h*(3*b*b-3))+' '+X(b)+' '+Y(f(b));
- }
- return '<svg viewBox="0 0 340 256" role="img" class="graph" aria-label="삼차함수와 높이 '+k+'인 가로선의 교점 '+roots.length+'개"><defs><clipPath id="plot"><rect x="28" y="4" width="294" height="224"/></clipPath></defs>'+marks+'<text x="327" y="158">x</text><text x="179" y="16">y</text><g clip-path="url(#plot)"><path d="'+d+'" stroke="#006554" stroke-width="3.4" fill="none"/></g><path d="M30 '+Y(k)+' H320" stroke="#c05520" stroke-width="2.3" stroke-dasharray="6 3"/>'+roots.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(k)+'" r="5.6" fill="#bd4c19" stroke="white" stroke-width="2"/>').join('')+'</svg>';
+const pts=n=>Math.round(n*100/3);
+const count=r=>r.a.reduce((n,v,i)=>n+Number(v===problem(r.u,r.l,i,r.s)[1]),0);
+const validInt=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+function cleanTrial(t,completed){
+ if(!t||!validInt(t.u,32)||!validInt(t.l,2)||!validInt(t.s,9999999)||!validInt(t.at,4102444800000)||!Array.isArray(t.a)||t.a.length>3||(completed&&t.a.length!==3)||!t.a.every(x=>x===null||validInt(Math.abs(x),999999)&&typeof x==='number'))throw Error('bad attempt');
+ return {u:t.u,l:t.l,s:t.s,at:t.at,a:t.a.slice(),read:!!t.read}
 }
-function curveEntry(){
- const labels=['1개','2개','3개'];
- show('같이 풀기 · 예상하기',2,'<h1>가로선을 한 칸 올리면?</h1>'+ask('초록 곡선은 '+math('y = x³ − 3x + 1')+'이야. 주황색 선 '+math('y = 2')+'와 만나는 점이 3개지.')+'<div class="worksheet" id="drawing">'+graph(2)+'</div>'+ask('높이가 <b>3</b>이 되면 서로 다른 교점은 몇 개일까?')+opts(labels)+box);
- pick(labels,i=>{
-   $('drawing').innerHTML=graph(3);labels.forEach((_,j)=>{$('opt'+j).disabled=true});
-   const hint=['꼭대기에 닿은 한 점 외에 오른쪽을 더 봐.','예상한 대로야.','왼쪽 두 점이 꼭대기에서 한 점으로 합쳐졌어.'][i];
-   next(hint+' <b>서로 다른 x값은 2개</b>야. 가로선과 만난다는 건 그 x에서 함수값이 k라는 뜻이야.',curveLab,'다른 높이도 보기');
- });
+const blank=()=>({schema:'one-math.steps.1',current:0,log:[],runs:{}});
+const grade=(u,l)=>u*3+l;
+function parse(raw){
+ const data=JSON.parse(raw),d=blank();
+ if(!data||data.schema!==d.schema||!validInt(data.current,32)||!Array.isArray(data.log)||data.log.length>36000||!data.runs||typeof data.runs!=='object')throw Error('backup');
+ d.current=data.current;d.log=data.log.map(t=>cleanTrial(t,true));
+ for(const r of Object.values(data.runs)){const t=cleanTrial(r,false);if(t.read&&!t.a.length||t.a.length===3)throw Error('run'); d.runs[grade(t.u,t.l)]=t}
+ return d;
 }
-function curveLab(){
- let k=3;
- const levels=[-2,-1,0,1,2,3,4];
- show('같이 풀기 · 움직이는 가로선',2,'<h1>교점이 세 개인 높이를 찾아 봐.</h1>'+small('아래 숫자를 눌러 주황색 선을 움직여 봐. 꼭대기 아래와 바닥 위를 살펴봐.')+'<div class="worksheet"><div id="drawing"></div><div class="ruler">'+levels.map((h,i)=>button(h<0?'−'+(-h):h,'k'+i,'')).join('')+'</div><div class="counter" id="cnt"></div></div>'+ask('교점이 세 개가 되는 범위는?')+opts(['−1 ≤ k ≤ 3','−1 < k < 3','−1 < k < 1'],'stack')+box);
- const paint=()=>{
-   $('drawing').innerHTML=graph(k);
-   levels.forEach((h,i)=>{$('k'+i).classList.toggle('sel',h===k);$('k'+i).setAttribute('aria-pressed',String(h===k))});
-   const count=k===-1||k===3?2:k< -1||k>3?1:3;
-   $('cnt').textContent='k = '+k+'　·　서로 다른 교점 '+count+'개';
- };
- levels.forEach((h,i)=>click('k'+i,()=>{k=h;paint()}));paint();
- const labels=['a','b','c'];
- alternatives(labels,1,['−1이나 3을 눌러 봐. 두 점이 합쳐지는 높이까지 포함할 수 있을까?','맞아. 양쪽 끝에서는 접해서 2개, 그 사이에서는 3개야.','−1과 1은 곡선이 방향을 바꾸는 x좌표야. 가로선의 높이로 2를 눌러 봐.'],derivative,'그래프가 없다면?');
+function passes(log){
+ const marks=new Array(33).fill(0);
+ for(let l=0;l<3;l++)for(const t of log)if(t.l===l&&marks[t.u]===l&&count(t)===3)marks[t.u]++;
+ return marks;
 }
-function derivative(){
- const labels=['x = −1, 1','x = −3, 3','미분이 낯설어'];
- show('그림을 식으로 · 미분',2,'<h1>어디서 오르다가 꺾일까?</h1>'+eq('f(x) = x³ − 3x + 1')+ask('꼭대기와 바닥에선 기울기가 0이야. 도함수 '+math('f′(x) = 3x² − 3')+'이 0이 되는 x는?')+opts(labels,'stack')+box);
- pick(labels,i=>{
-   if(i===0)next('맞아. 3(x − 1)(x + 1) = 0이야. 도함수의 부호가 +, −, +로 바뀌니까 −1에서 꼭대기, 1에서 바닥이 생겨.',heights,'높이 구하기');
-   if(i===1)change('양변에 3을 더하고 3으로 나눠 봐. x² = 1이 돼. 제곱해서 1이 되는 수는?',true);
-   if(i===2)next('미분은 각 점에서의 기울기를 구하는 방법이야. x³은 3x², −3x는 −3, 상수 1은 0이 돼. 기울기가 0인 곳은 x² = 1, 즉 −1과 1이야. 여기선 두 곳 모두 오르내리는 방향이 바뀌어.',heights,'두 위치를 써 볼게');
- });
-}
-function heights(){
- const labels=['−1과 1','3과 −1','0과 0'];
- show('그림을 식으로 · 높이',2,'<h1>위치와 높이를 구분해 봐.</h1>'+eq('f(x) = x³ − 3x + 1')+'<table><tr><th>x</th><td>−1</td><td>1</td></tr><tr><th>곡선</th><td>↗ 꼭대기 ↘</td><td>↘ 바닥 ↗</td></tr><tr><th>높이</th><td class="accent">f(−1)</td><td class="accent">f(1)</td></tr></table>'+ask('두 점의 높이는 순서대로 얼마야?')+opts(labels)+box);
- alternatives(labels,1,['−1과 1은 가로 방향의 위치야. −1을 원래 함수에 넣으면 −1 + 3 + 1이 돼.','좋아. −1 + 3 + 1 = 3, 1 − 3 + 1 = −1. 가로선이 두 높이 사이에 있을 때만 세 번 만나.','0은 기울기야. 높이를 구하려면 도함수가 아니라 맨 위의 원래 함수에 넣어 봐.'],()=>quiz('again'),'원래 문제 다시 풀기');
-}
-const keys={
- d:{
- solo:['두 줄 중 하나는 첫 번째 4, 다른 하나는 두 번째 4야. 겹친 칸은 분모에서 한 번만 세자.','4에 얼마를 더해야 9 이상이지? 이번엔 (4, 4)가 분자에도 들어갈지 생각해 봐.','가능한 결과는 6 + 6 − 1 = 11개야. 합이 9 이상인 건 (4, 5), (4, 6), (5, 4), (6, 4). 그래서 확률은 <b>4/11</b>이야.'],
- day:['한 번 이상 5가 나오는 결과만 남겨 봐.','다른 한 눈이 3 이상이어야 곱이 15 이상이야. (5, 5)를 중복해서 세지 않도록 해.','분모는 6 + 6 − 1 = 11. 다른 눈은 3, 4, 5, 6 중 하나야. 순서를 바꿔도 같은 (5, 5)를 한 번 빼면 4 + 4 − 1 = 7. 따라서 <b>7/11</b>이야.'],
- hard:['두 눈이 모두 5 이하이고, 적어도 하나는 5야. 6이 있는 칸은 지워 봐.','(5, 1)부터 (5, 5)까지 적고, 순서를 바꿔서 새로 생기는 것만 더해 봐.','분모는 5 + 5 − 1 = 9. 합이 8 이상인 건 (5, 3), (5, 4), (5, 5), (3, 5), (4, 5). 확률은 <b>5/9</b>야.']
- },
- c:{
- solo:['왼쪽 식을 미분하면 3x(x − 2)야. 기울기가 0인 두 위치에서 원래 함수의 높이를 구해 봐.','꼭대기는 6, 바닥은 2야. 두 높이 사이로 지나가야 하는 건 2k야.','도함수가 x = 0, 2에서 부호가 바뀌어. 극댓값이 6, 극솟값이 2이므로 2 < 2k < 6. 즉 1 < k < 3. 정수는 k = 2 <b>한 개</b>야.'],
- day:['미분하면 3(x − 2)(x + 2)야. x가 −2와 2일 때의 높이를 구해 봐.','가로선의 높이는 3k야. −11과 21 사이에 들어야 해.','도함수의 부호가 바뀌는 −2, 2에서 높이는 21, −11이야. −11 < 3k < 21이므로 −11/3 < k < 7. −3부터 6까지 <b>10개</b>야.'],
- hard:['3x를 왼쪽으로 옮겨서 가로선의 높이를 |k − 2|로 만들어 봐.','−1 < |k − 2| < 3. 절댓값은 음수가 될 수 없으니까 오른쪽 조건에 집중해 봐.','왼쪽 함수 x³ − 3x + 1의 극댓값은 3, 극솟값은 −1이야. |k − 2| < 3이면 −1 < k < 5. 정수는 0, 1, 2, 3, 4로 <b>5개</b>야.']
- }
-};
-function support(m,i){
- HLog.log(dice?0:1,m,i===2?'show':'hint');
- record[m+'help']=Math.max(record[m+'help']||0,i+1);
- const hints=keys[dice?'d':'c'][m];
- show(titles[m]+' · '+(i===2?'풀이':'힌트 '+(i+1)),4,question(m)+notice(hints.slice(0,i+1).map(t=>'<p>'+t+'</p>').join(''))+row(i<2?button(i===1?'풀이 보기':'다음 힌트','more',''):'',button(i<2?'다시 풀기':'이유 확인하기')));
- if(i<2)click('more',()=>support(m,i+1));
- click('go',()=>i===2?reason(m):quiz(m))
-}
-function why(m){
- if(!dice)return ['가로선이 꼭대기에 닿는 높이는 왜 뺐을까?',['그 높이에서는 실근이 없어.','닿는 점은 한 자리라 서로 다른 실근이 두 개야.','기울기가 0이면 함수값도 0이야.'],1,['닿은 점도 교점이야. 반대쪽 가지에도 점이 하나 더 있어.','맞아. 접점에서 겹친 두 근은 같은 x라서 한 개로 세. 다른 교점까지 합하면 두 개야.','기울기는 방향과 가파른 정도를 알려 줘. 꼭대기의 높이는 0이 아닐 수도 있어.']];
- if(m==='solo')return ['(4, 4)는 어디에 넣었어?',['분모에만 넣었어.','분자와 분모에 모두 넣었어.','둘 다 뺐어.'],0,['정확해. 4가 나왔지만 합은 8이야.','4가 나왔지만 합이 8이야. 합이 9 이상이라는 조건도 만족할까?','두 번 나와도 적어도 한 번은 나온 거야.']];
- if(m==='day')return ['(5, 5)는 분자에서 몇 번 셀까?',['두 줄에 있으니 두 번','같은 결과니까 한 번','두 눈이 같으니까 빼야 해'],1,['두 줄에 표시했어도 실제로 관찰한 순서쌍은 하나야.','맞아. 순서를 뒤집어도 같은 한 칸이야.','곱이 25이고 5도 나왔어. 이 결과를 뺄 이유가 있을까?']];
- return ['(5, 6)을 분모에서 왜 뺐어?',['합이 8 이상이라서','순서를 바꾸면 같은 결과라서','두 눈의 최댓값이 6이라서'],2,['합이 8 이상인 경우를 찾고 있었어. 분모를 정하는 조건은 뭐였지?','(6, 5)와 (5, 6)은 다른 결과야. 두 경우 다 처음 조건에 맞는지 봐.','그래. 이미 알려진 조건에 맞는 결과만 남겨야 해.']];
-}
-function reason(m){
- const [q,l,a,h]=why(m);
- show('마지막 질문 · 이유 확인',4,'<h1>'+q+'</h1>'+small('먼저 네 말로 이유를 말해 보고 골라 봐.')+opts(l,'stack')+box);
- pick(l,i=>{
-   HLog.log(dice?0:1,m,i===a?'reason':'think');
-   if(record[m+'why']===undefined)record[m+'why']=a===i;
-   if(i!==a){change(h[i],true);return}
-   l.forEach((_,j)=>{$('opt'+j).disabled=j!==i});$('opt'+i).classList.add('sel');
-   next(h[i],()=>finish(m),'내 결과 보기');
- });
-}
-function finish(m){
- const perfect=record[m]==='첫 답 정답'&&!record[m+'help']&&record[m+'why'];
- let lines='';
- for(const p of ['start','again','solo','day','hard']){
-    if(!record[p]) continue;
-    const info=record[p+'help']===3?'풀이 확인':record[p+'help']?'힌트 사용':record[p+'ok']&&record[p]!=='첫 답 정답'?'다시 풀어 정답':'';
-    lines+='<div class="summary"><span>'+outcomes[p]+'</span><b>'+record[p]+(info?' · '+info:'')+'</b></div>';
- }
- const subtitle=perfect?(review?'복습 문제와 이유를 처음에 모두 맞혔어.':'새 문제와 이유를 도움 없이 맞혔어.'):record[m+'help']===3?'풀이까지 확인했어. 다음에는 첫 줄만이라도 혼자 써 보자.':record[m+'why']?'이유를 정확히 짚었어. 다음엔 계산까지 한 번에 해 보자.':'답과 그 이유를 나눠서 연습했어. 다음에도 왜 그런지 먼저 말해 봐.';
- const recap=dice?'주어진 조건으로 결과를 먼저 좁히고, 그중에서 물어본 경우만 세면 돼. 각 칸의 확률이 같으니까 칸 수로 비교할 수 있어.':'도함수로 방향이 바뀌는 위치를 찾고, 원래 함수에 넣어 높이를 구해. 가로선이 두 높이 사이를 지나야 서로 다른 교점이 세 개야.';
- const focus=['혼자 끝까지 했어','중간에 흐름이 끊겼어','누가 옆에 있으면 좋겠어'];
- show('오늘의 기록 · '+(dice?'확률과 통계':'미적분Ⅰ'),4,'<h1>'+subtitle+'</h1>'+lines+'<div class="summary"><span>이유 선택</span><b>'+(record[m+'why']?'첫 답 정답':'다시 생각해 정답')+'</b></div>'+notice(recap)+'<details><summary>방금 푼 문제의 풀이</summary><p>'+keys[dice?'d':'c'][m][2]+'</p></details><h2>혼자 집중하는 건 어땠어?</h2>'+opts(focus,'stack')+box+
- '<p class="muted" style="margin-top:17px">'+(HLog.isStored()?'답과 도움 기록은 위의 ‘내 기록’에서 다시 볼 수 있어.':'닫기 전에 위의 ‘내 기록’에서 파일로 백업해 줘.')+(!review?' 내일은 ‘다음 날 복습’을 눌러 봐.':'')+'</p>'+row(button('다른 단원','other',''),!review&&m!=='hard'?button('도전 문제','hard'):button('처음으로','back')));
- pick(focus,i=>{
-   for(let j=0;j<3;j++)$('opt'+j).classList.toggle('sel',j===i);
-   change(['혼자 시작할 수 있었던 이유도 기억해 둬. 내일은 힌트 없이 한 문제만 풀어 보자.','어느 순간에 끊겼는지 하나만 짚어 봐. 다음에는 그 직전에 잠깐 멈추고, 지금 구할 것만 종이에 적어 봐.','그것도 중요한 발견이야. 다음에는 누군가와 시작 시간을 정하고, 풀고 나서 네 풀이를 30초만 들려줘.'][i]);
- });
- click('other',()=>start(!dice));
- if($('hard'))click('hard',()=>quiz('hard'));else click('back',()=>start());
-}
-start();
-document.body.classList.add('ready');
-</script>
-</div>
-<script>
-(function(){
-'use strict';
-const panel=document.getElementById('pocket'), old=document.getElementById('legacy'), back=document.getElementById('returnPark');
-const key=hmPrefix+'hanmoon.play.3', A=0, B=1;
-const fresh=()=>({t:A,p:[0,0],level:2,help:[false,false],check:[null,null],pause:false});
-let st=fresh(),canStore=false,stageHint='',success='',lastFrame=0,going=false,clip=0;
-const codes=['주사위','선과 점'];
-function restore(){
- try{
-   let raw=JSON.parse(localStorage.getItem(key));
-   if(raw&&[0,1].includes(raw.t)&&[raw.p,raw.help,raw.check].every(z=>Array.isArray(z)&&z.length===2)&&raw.p.every(x=>Number.isInteger(x)&&x>=0&&x<=10)&&Number.isInteger(raw.level)&&raw.level>=-2&&raw.level<=4){
-     st={...fresh(),t:raw.t,p:raw.p,help:raw.help.map(Boolean),check:raw.check.map(n=>[1,2].includes(n)?n:null),level:raw.level,pause:!!raw.pause};
-     if(st.p[st.t]>0)st.pause=true;
-   }
- }catch(e){}
-}
-function save(){try{localStorage.setItem(key,JSON.stringify(st));canStore=HLog.isStored()}catch(e){canStore=false}}
-const pos=()=>st.p[st.t];
-const btn=(name,action,cls='primary full')=>'<button type="button" class="'+cls+'" data-action="'+action+'">'+name+'</button>';
-const subtle=(label,a)=>btn(label,a,'lite');
-const flex=(a,b)=>'<div class="flex">'+a+b+'</div>';
-const choices=(a,b)=>flex(btn(a,'pick0','choice'),btn(b,'pick1','choice'));
-const stage=(html,cap='')=>'<div class="stage"><div class="inside">'+html+(cap?'<p class="stagecap">'+cap+'</p>':'')+'</div></div>';
-const note=t=>'<p class="note">'+t+'</p>';
-const big=t=>'<div class="sumbig">'+t+'</div>';
-const rule='<div class="rule"></div>';
-const formula=t=>'<div class="formula">'+t+'</div>';
-const tag=t=>'<div class="tag">'+t+'</div>';
-const pips=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
-function cube(n,cls='',angle=0){
-  return '<span class="cube '+cls+'" role="img" aria-label="'+(n?n+' 눈':'뒤집기 전 주사위')+'" style="--spin:'+angle+'deg">'+(n?pips[n].map(j=>'<i style="grid-area:'+(1+Math.floor((j-1)/3))+'/'+((j-1)%3+1)+'"></i>').join(''):'<span class="mystery">?</span>')+'</span>';
-}
-function pair(a,b,ca='',cb=''){return '<div class="dicepair">'+cube(a,ca,-7)+cube(b,cb,7)+'</div>'}
-function thumbnail(a,b){return '<span class="stackpair">'+cube(a,'mini')+cube(b,'mini')+'</span>'}
-const spark='<svg aria-hidden="true" class="orbit" viewBox="0 0 360 198"><ellipse cx="180" cy="101" rx="166" ry="60" transform="rotate(-12 180 101)" stroke="#d4d4f36b" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/><path fill="#ffdf85" d="M48 35Q48 51 63 51Q48 51 48 68Q48 51 33 51Q48 51 48 35M298 124Q298 138 312 138Q298 138 298 152Q298 138 284 138Q298 138 298 124"/><circle cx="316" cy="58" r="5" fill="#bdf1c1"/><circle cx="77" cy="159" r="3" fill="#cbc1ff"/></svg>';
-function squares(type){
- let t='<div class="squares" role="img" aria-label="'+(type===0?'첫 번째가 6인 여섯 칸':type===1?'6이 포함된 열한 칸과 겹친 한 칸':'열한 칸 중 합이 10 이상인 다섯 칸')+'">';
- for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
-   let c='sq',s='';
-   if(!i||!j){c='edge'; s=i+j||''}
-   else if(type===2&&(i===6||j===6)){c+=i+j>=10?' good':' dim';s=i+j}
-   else if(i===6&&j===6&&type===1){c+=' overlap';s='1'}
-   else if(i===6){c+=' marked';s='•'}
-   else if(j===6&&type===1){c+=' also';s='•'}
-   t+='<span class="'+c+'">'+s+'</span>';
- }
- return t+'</div>';
-}
-const dots=(n,total)=>'<div aria-hidden="true" class="dotset">'+Array.from({length:total},(_,i)=>'<span class="'+(i<n?'on':'')+'"></span>').join('')+'</div>';
-let current=null;
-function card(title,sub,view,buttons,hint='',extra=''){current={title,sub,view,buttons,hint,extra};return current}
-function choose(title,sub,view,a,b,id,why,reply,tip,cta='다음으로'){
-   let c=card(title,sub,view,choices(a,b),tip);c.correct=id;c.why=why;c.reply=reply;c.cta=cta;return c;
-}
-function rootsAt(k){
-  const f=x=>x*x*x-3*x+1-k,points=[];
-  for(const [left,right] of [[-2.4,-1],[-1,1],[1,2.4]]){
-    let a=left,b=right;
-    if(f(a)*f(b)>0)continue;
-    if(f(a)===0)b=a;
-    else if(f(b)===0)a=b;
-    else for(let i=0;i<37;i++){
-      let m=(a+b)/2;if(f(a)*f(m)>0)a=m;else b=m;
-    }
-    let r=(a+b)/2;if(!points.some(x=>Math.abs(x-r)<1e-5))points.push(r);
-  }
-  return points;
-}
-function plot(k,axes=false,shift=0,blank=false){
- const X=x=>165+59*x,Y=h=>109-23*(h-1),F=x=>x*x*x-3*x+1,rs=rootsAt(k);
- const tick=h=>h<0?'−'+(-h):String(h);
- let g='';
- for(let v=-2;v<=4;v++){
-   const y=Y(v);
-   g+='<path d="M30 '+y+'H316" stroke="#fff" opacity="'+(!blank&&v===k?0.35:0.105)+'"/>';
-   if(axes)g+='<text x="22" y="'+(y+5)+'" text-anchor="end" class="'+(!blank&&k===v?'level':'')+'">'+tick(v+shift)+'</text>';
- }
- let d='M'+X(-2.28)+' '+Y(F(-2.28));
- for(const [x,y] of [[-2.28,-1],[-1,1],[1,2.28]]){
-   const h=(y-x)/3; d+=' C'+X(x+h)+' '+Y(F(x)+h*(3*x*x-3))+' '+X(y-h)+' '+Y(F(y)-h*(3*y*y-3))+' '+X(y)+' '+Y(F(y));
- }
- let marks=rs.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(k)+'" r="7" stroke="#282944" stroke-width="2.5" fill="#ffe088"/>').join('');
- return '<svg class="plot" viewBox="0 0 330 216" role="img" aria-label="'+(blank?'바닥이 2, 꼭대기가 6인 곡선':'가로선과 곡선이 '+rs.length+'곳에서 만남')+'"><defs><clipPath id="pclip"><rect x="28" y="8" width="290" height="196" rx="12"/></clipPath></defs>'+g+'<path clip-path="url(#pclip)" d="'+d+'" stroke="#a7e9c5" stroke-width="4" stroke-linecap="round" fill="none"/>'+(blank?'':'<path d="M29 '+Y(k)+' H316" stroke="#ffd877" stroke-width="2.3" stroke-dasharray="6 4"/>'+marks)+'</svg>';
-}
-const graphBox=(k,axes=false,cap='',shift=0)=>stage('<div id="livePlot">'+plot(k,axes,shift)+'</div>',cap);
-function curveLesson(n){
- switch(n){
- case 0:return card('두 선이 언제 세 번 만날까?','초록 곡선과 노란 선이 만나는 곳을 세어 볼 거야. 노란 선을 올리면 어떻게 될까?',graphBox(2,false,'지금은 두 선이 세 군데에서 만나.'),btn('한 칸 올리기','lift'));
- case 1:return card('두 점이 하나가 됐어.','왼쪽 꼭대기에서 만났어. 오른쪽에도 점 하나가 남아 있어.',graphBox(3,false,'서로 다른 점이 두 개야.'),btn('한 칸 더 올리기','drop'));
- case 2:return card('이번엔 네가 움직여 봐.','선을 옮겨서 점을 세 개 만들어 봐.',graphBox(st.level,true,'높이 '+st.level+'　·　점 '+rootsAt(st.level).length+'개'),'<div class="control"><button type="button" data-action="lower" '+(st.level<=-2?'disabled':'')+'>한 칸 내리기</button><button type="button" data-action="higher" '+(st.level>=4?'disabled':'')+'>한 칸 올리기</button></div>','꼭대기보다 아래, 바닥보다 위에 놓아 봐. 높이 2를 시험해 봐.');
- case 3:return choose('바닥에 딱 닿을 때는?','노란 점을 왼쪽부터 짚어 봐.',graphBox(-1,true),'점 2개','점 3개',0,'바닥에 닿은 점은 한 개야. 왼쪽 점과 합치면 두 개가 보여.','꼭대기에서도, 바닥에서도 두 점이 한 점으로 겹쳐.','왼쪽에 하나, 오른쪽 바닥에 하나가 있어.','어느 높이가 남을까?');
- case 4:return card('사이에 있을 때만 세 개야.','바닥은 −1, 꼭대기는 3이야. 높이를 눌러서 확인해 봐.',graphBox(st.level,true,'높이 '+st.level+'　·　점 '+rootsAt(st.level).length+'개'),'<div class="levels">'+[-1,0,1,2,3].map(v=>'<button type="button" aria-pressed="'+(v===st.level)+'" data-action="lev'+v+'">'+v+'</button>').join('')+'</div>'+btn('사이의 숫자만 남기기','next'));
- case 5:return card('세 개가 되는 높이를 찾았어.','−1과 3은 빼고 정수만 골랐어.',stage(big('−1 &lt; <strong>k</strong> &lt; 3')+'<div class="eqbox">'+[-1,0,1,2,3].map(i=>'<span class="'+(i>-1&&i<3?'lit':'')+'">'+i+'</span>').join('')+'</div>','가로선의 높이를 k라고 불러.'),btn('점과 식을 연결해 보기','next'),'정수는 소수점 없이 셀 수 있는 수야. −1과 3 사이에는 0, 1, 2가 있어.');
- case 6:return card('왜 점을 세는 걸까?','두 선이 만나는 곳에서는 높이가 같아. 그래서 만나는 곳마다 아래 식을 만족하는 x가 하나씩 있어.',graphBox(1,true,'초록 곡선의 높이 = 노란 선의 높이')+'<p class="explain" style="text-align:center">x³ − 3x + 1 = k</p>',btn('그림이 없다면?','next'),'x는 가로 방향의 위치야. 서로 다른 위치에서 세 번 만나니까 식을 만족하는 x가 세 개야. 이런 x를 실근이라고 해.');
- case 7:return card('꺾이는 위치부터 찾자.','꼭대기와 바닥에서 기울기는 0이야.',stage(formula('f(x) = x³ − 3x + 1')+rule+formula('f′(x) = 3x² − 3 = 0')+'<div class="eqbox"><span class="lit">x = −1</span><span class="lit">x = 1</span></div>','이 함수는 두 위치에서 오르내림이 바뀌어.'),btn('위치를 높이로 바꾸기','next'),'미분하면 기울기를 알 수 있어. x³은 3x²으로, −3x는 −3으로 바뀌고 1은 0이 돼. 3x² − 3 = 0이면 x² = 1이라서 x는 −1과 1이야.');
- case 8:return card('원래 식에 넣으면 높이가 돼.','−1과 1은 위치야. 가로선은 높이로 비교해.',stage(formula('f(−1) = −1 + 3 + 1 = <strong>3</strong>')+rule+formula('f(1) = 1 − 3 + 1 = <strong>−1</strong>'),'그래서 −1과 3 사이를 찾았어.'),btn('다른 곡선으로 해 보기','next'),'f(x)에 x 대신 숫자를 넣어 봐. f(−1)은 (−1)³ − 3×(−1) + 1이야. 기울기를 구한 식에 넣지 않도록 조심해.');
- case 9:return choose('이 곡선은 어느 높이에서 세 번 만날까?','이번엔 바닥이 2, 꼭대기가 6이야.',stage(plot(1,true,3,true),'2와 6을 눈으로 찾아 봐.'),'높이 2','높이 5',1,'2는 바닥에 딱 닿아. 두 높이 사이에 들어가는 수를 찾아 봐.','5는 2와 6 사이에 있어. 가로선과 세 곳에서 만나.','바닥과 꼭대기는 빼야 해. 2보다 크고 6보다 작은 수를 골라 봐.','여기까지 정리하기');
- case 10:return lastCard(1)
- }
-}
-function lastCard(t){
- const meta=st.check[t]===1?'새 그림도 도움 없이 짚었어.':st.check[t]===2?'도움받은 그림은 나중에 한 번 더 봐도 돼.':'여기까지 봤어.';
- const recap=t===0?'주어진 조건으로 먼저 좁혀 봐.':'두 높이 사이를 찾아 봐.';
- const v=t===0?stage(big('11칸 중 <strong>5칸</strong>')+dots(5,11),'6이 나온 11칸에서 합이 10 이상인 5칸을 골랐어.'):graphBox(1,true,'바닥과 꼭대기의 높이는 제외해.');
- return card(recap,meta,v,btn('원래 문제 혼자 풀기','exam')+btn('오늘은 여기까지','pause','soft full')+'<div class="little">'+subtle('처음부터 다시','reset')+subtle('다음 날 복습','review')+'</div>');
-}
-const brand='<div class="identity"><svg aria-hidden="true" viewBox="0 0 36 36"><g transform="rotate(-10 18 18)"><rect x="3" y="3" width="30" height="30" rx="10" fill="#5147a7"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="24" cy="13" r="2.5" fill="#fff"/><path d="M11 21Q18 29 25 21" fill="none" stroke="#cbf4ac" stroke-width="3.2" stroke-linecap="round"/></g></svg>한 문제씩</div>';
-const moon='<svg viewBox="0 0 120 100" aria-hidden="true"><rect width="120" height="100" rx="34" fill="#292947"/><path d="M66 16A35 35 0 1 0 93 67A34 34 0 0 1 66 16" fill="#ffdc82"/><path d="M85 14Q85 29 99 29Q85 29 85 43Q85 29 71 29Q85 29 85 14" fill="#b0efbe"/><circle cx="31" cy="22" r="3" fill="#c6bcfa"/></svg>';
-function stopMotion(){clip++;going=false;if(lastFrame)cancelAnimationFrame(lastFrame);lastFrame=0}
-function clearTemp(){stageHint='';success='';stopMotion()}
-function pathTo(n){
-  clearTemp();st.p[st.t]=Math.max(0,Math.min(10,n));st.pause=false;
-  if(st.t===B&&pos()===2)st.level=4;
-  if(st.t===B&&pos()===4)st.level=1;
-  if(pos()===9)st.help[st.t]=false;
-  render(true)
-}
-function playMotion(a,b,cb){
- if(going)return;
- const el=document.getElementById('livePlot');
- if(!el||window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.requestAnimationFrame){cb();return}
- going=true;const id=++clip;let began;
- function tick(time){
-  if(id!==clip)return;
-  if(began===undefined)began=time;
-  const t=Math.min(1,(time-began)/620);
-  el.innerHTML=plot(a+(b-a)*t*(2-t),false);
-  if(t<1){lastFrame=requestAnimationFrame(tick)}else{going=false;cb()}
- }
- lastFrame=requestAnimationFrame(tick)
-}
-function saveFirst(ok){
- if(pos()!==9)return;
- if(st.check[st.t]===null)st.check[st.t]=(ok&&!st.help[st.t])?1:2;
-}
-const sceneNames=[[0,1,2,4,5,6,7,8,9,10,11].map(i=>hmDiceNames[i]),['선 올리기','겹친 점','선 움직이기','바닥의 점','높이 비교','사이의 수','식으로 쓰기','기울기','높이 계산','다른 곡선','마무리']];
-function chooseScene(){
-  clearTemp();
-  panel.innerHTML='<div class="bar">'+brand+btn('돌아가기','resume','rest')+'</div><div class="titlebox"><h1 tabindex="-1">어디부터 볼까?</h1><p class="sub">원하는 장면을 고르면 바로 시작해.</p></div><div class="flex">'+sceneNames.map((set,t)=>'<div><h2>'+codes[t]+'</h2><span class="hm-menu-title">'+hmUnitShort(t)+'</span>'+set.map((s,n)=>btn(s,'jump'+t+'_'+n,st.p[t]===n?'soft full':'choice full')).join('')+'</div>').join('')+'</div>';
-  window.scrollTo(0,0)
-}
-function paintPause(){
- const peek=curveLesson(pos());
- panel.innerHTML='<div class="bar">'+brand+btn('내 기록','book','rest')+'</div>'+hmUnit(1)+'<div class="pausecard"><div class="pause"><div>'+moon+'<h1 tabindex="-1">여기서 잠깐 쉬자.</h1><p class="sub">'+(pos()===10?'그림은 여기까지야.':codes[st.t]+' · '+peek.title)+'</p></div></div>'+btn(pos()===10?'정리 다시 보기':'여기부터 이어서','resume')+note(canStore?'같은 기기의 같은 브라우저에서 이어 할 수 있어.':'저장이 꺼져 있어. 다음엔 ‘장면 고르기’에서 ‘'+codes[st.t]+' · '+sceneNames[st.t][pos()]+'’ 선택.')+'</div><div class="little">'+subtle('이 그림 처음부터','reset')+subtle('장면 고르기','scene')+'</div>'+btn('복습 문제 열기','review','soft full');
-}
-function readHere(){
- if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return;
- try{
- const voice=speechSynthesis.getVoices().find(v=>/^ko([-_]|$)/i.test(v.lang)&&v.localService);
- if(!voice)return;
- speechSynthesis.cancel();
- let words=[current.title,current.sub,stageHint||success].filter(Boolean).join('. ').replace(/<[^>]*>/g,' ').replace(/−/g,'마이너스 ').replace(/\+/g,' 더하기 ').replace(/=/g,' 는 ');
- const u=new SpeechSynthesisUtterance(words);u.voice=voice;u.lang=voice.lang;u.rate=.89;speechSynthesis.speak(u)
- }catch(e){}
-}
-function voiceAvail(){
- try{return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance&&speechSynthesis.getVoices().some(v=>/^ko([-_]|$)/i.test(v.lang)&&v.localService))}catch(e){return false}
-}
-function render(focus=false){
- panel.classList.remove('rolls');
- if(Angle.isOn()){Angle.view(focus);return}
- if(st.t===A){Roll.draw(focus);return}
- panel.classList.remove('angles');
- save();
- if(st.pause){paintPause()}
- else{
-  const n=pos(),t=st.t;
-  const c=curveLesson(n);
-  const menu='<div class="bar">'+brand+'<div class="recordbar">'+subtle('내 기록','book')+btn('잠깐 쉬기','pause','rest')+'</div></div>';
-  const title=hmUnit(t)+'<div class="titlebox"><h1 tabindex="-1">'+c.title+'</h1><p class="sub">'+c.sub+'</p></div>';
-  const message=stageHint||success;
-  let view=c.view;
-  if(success&&t===1&&n===9)view=graphBox(2,true,'높이 5　·　점 3개',3);
-  let controls=success?btn(c.cta||'다음으로','next'):c.buttons;
-  const help=!success&&c.hint?(stageHint&&c.correct!==undefined?subtle('먼저 보여 줘','demo'):stageHint&&t===B&&n===2?subtle('먼저 보여 줘','setline'):!stageHint?subtle('조금 더 쉽게','hint'):''):'';
-  const line='<div class="little">'+(n>0&&n!==10?subtle('뒤로','prev'):'')+help+(voiceAvail()?subtle('읽어 줘','listen'):'')+'</div>';
-  const feedback='<div role="status" aria-live="polite">'+(message?'<div class="nudge">'+message+'</div>':'')+'</div>';
-  const foot='<div class="foot">'+subtle(t===A?'선과 점 해 보기':'주사위 해 보기','other')+subtle('바로 문제 풀기','exam')+'</div>';
-  const finalLine='<div class="footerline">'+subtle('장면 고르기','scene')+(n>0&&n<10?subtle('다음 날 복습','review'):'')+(n>0&&n<10?subtle('여기까지','pause'):'')+'</div>';
-  panel.innerHTML=menu+title+view+feedback+controls+line+foot+finalLine+(!canStore&&HLog.hasHistory()?btn('닫기 전에 기록 백업하기','book','backupnote'):'');
-  if(success)panel.querySelectorAll('.clickdie').forEach(b=>b.disabled=true);
- }
- if(st.pause||pos()===0||pos()===10)panel.insertAdjacentHTML('beforeend',Angle.link());
- if(focus){window.scrollTo(0,0);const h=panel.querySelector('h1');if(h)h.focus({preventScroll:true})}
- else if(stageHint||success){const msg=panel.querySelector('.nudge');if(msg)msg.scrollIntoView({block:'nearest'})}
-}
-function openExercise(reviewMode){
- stopMotion();save();
- if(typeof start!=='function'){stageHint='지금은 그림만 열렸어. 파일을 크롬이나 엣지에서 열어 봐.';render();return}
- start(st.t===A,reviewMode);old.hidden=false;panel.hidden=true;document.body.classList.remove('play');window.scrollTo(0,0);back.focus({preventScroll:true})
-}
-function react(a){
- if(going&&!['pause','other','prev','exam','review'].includes(a))return;
- if(a!=='listen'&&window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
- const n=pos(),t=st.t;
- if(a==='pause'||a==='resume'){stopMotion();st.pause=a==='pause';render(true);return}
- if(a==='book'){HLog.open();return}
- if(a==='scene'){chooseScene();return}
- if(/^jump0_/.test(a)){st.t=A;Roll.step([0,1,2,4,5,6,7,8,9,10,11][Number(a.slice(6))]);return}
- if(/^jump[01]_(10|[0-9])$/.test(a)){st.t=Number(a[4]);pathTo(Number(a.slice(6)));return}
- if(a==='other'){clearTemp();st.t=1-t;st.pause=false;render(true);return}
- if(a==='reset'){st.help[t]=false;st.check[t]=null;st.level=2;pathTo(0);return}
- if(a==='exam'||a==='review'){openExercise(a==='review');return}
- if(a==='listen'){readHere();return}
- if(a==='next'||a==='merge'||a==='drop'||a==='lift')HLog.log(t,'s'+n,'scene');
- if(a==='lift'||a==='drop'){playMotion(a==='lift'?2:3,a==='lift'?3:4,()=>pathTo(n+1));return}
- if(a==='merge'){
-   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){pathTo(n+1);return}
-   const area=panel.querySelector('.stage');if(!area){pathTo(n+1);return}
-   const tick=++clip;going=true;area.classList.add('join');setTimeout(()=>{if(tick===clip)pathTo(n+1)},580);return
- }
- if(a==='prev'||a==='next'){pathTo(n+(a==='prev'?-1:1));return}
- if(a==='hint'){HLog.log(t,'s'+n,'guide');stageHint=current.hint;st.help[t]=true;saveFirst(false);render();return}
- if(a==='demo'||a==='pick0'||a==='pick1'){
-   if(success||current.correct===undefined)return;
-   const assisted=a==='demo';
-   HLog.log(t,'s'+n,assisted?'guide':Number(a.slice(-1))===current.correct?'yes':'try');
-   if(assisted||Number(a.slice(-1))===current.correct){saveFirst(!assisted);stageHint='';success=(assisted?'같이 보면, ':'')+current.reply;}
-   else{stageHint=current.why;st.help[t]=true;saveFirst(false)}
-   render();return
- }
- if(a==='lower'||a==='higher'||a==='setline'){
-   st.level=a==='setline'?2:Math.max(-2,Math.min(4,st.level+(a==='lower'?-1:1)));
-   HLog.log(t,'s'+n,a==='setline'?'guide':'scene');
-   if(rootsAt(st.level).length===3){stageHint='';success='높이 '+st.level+'에서 점이 세 개야. 선을 조금만 움직여도 달라지지?'}
-   else{stageHint=st.level>=3?'아직 조금 높아. 한 칸 내려 볼래?':'너무 아래에 있어. 올려 봐.'}
-   render();return
- }
- if(/^lev(-1|[0-3])$/.test(a)){st.level=Number(a.slice(3));render();return}
+function combine(old,add){
+ const uniq={};for(const t of [...old.log,...add.log])uniq[[t.u,t.l,t.at,t.s].join('-')]=t;
+ const log=Object.values(uniq).sort((a,b)=>a.at-b.at);
+ const runs={...old.runs};for(const [k,t] of Object.entries(add.runs))if(!runs[k]||runs[k].at<t.at)runs[k]=t;
+ for(const t of log){const k=grade(t.u,t.l);if(runs[k]&&runs[k].at<=t.at)delete runs[k]}
+ return {schema:old.schema,current:old.current,log,runs}
 }
 
-/* 포물선과 각도. 기존 두 단원의 진도와 각도 단원의 진도를 따로 유지한다. */
+const $=id=>document.getElementById(id),root=$('stage'), params=new URLSearchParams(location.search);
+const pre=params.get('preview')==='1'?'one-math.preview.':'',key=pre+'one-math.steps.1';
+let vault=blank(),corrupt=false,previous=[],mem=false;
+function warn(){ $('notice').textContent=corrupt?'이전 기록을 읽을 수 없어 덮어쓰지 않았어. 새 기록은 내 기록에서 파일로 백업해 줘.':mem?'이 창을 닫으면 진도가 사라질 수 있어. 내 기록에서 백업해 줘.':'' }
+try{const saved=localStorage.getItem(key);if(saved){try{vault=parse(saved)}catch{corrupt=true}}}catch{mem=true}
+try{const past=JSON.parse(localStorage.getItem(pre+'one-math.log.v1'));if(past&&past.format==='hanmoon-study-v1'&&Array.isArray(past.rows))previous=past.rows.filter(x=>x&&validInt(x.at,4102444800000)&&validInt(x.t,2))}catch{}
+function save(){
+ if(!corrupt)try{const raw=JSON.stringify(vault);localStorage.setItem(key,raw);mem=localStorage.getItem(key)!==raw}catch{mem=true}
+ warn()
+}
+let marks=passes(vault.log),u=params.get('lesson')==='angle'?14:vault.current,l=Math.min(2,marks[u]),section=course(u),page='lesson',last=null,draft='',backPage='lesson',pending=null,info='',allRows=10;
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const btn=(txt,go,cls='primary',attr='')=>'<button type="button" class="'+cls+'" data-go="'+go+'" '+attr+'>'+txt+'</button>';
+const pathLabel=(idx=u)=>'<div class="path"><b>'+courses[course(idx)]+'</b><span>›</span>'+units[idx][0]+'</div>';
+const fold=(name,body,open=false)=>'<details '+(open?'open':'')+'><summary>'+name+'</summary>'+body+'</details>';
+const checked='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5 5L17 5"/></svg>';
+const lock='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>';
+const levelbar=()=>'<div class="steps" role="group" aria-label="난이도">'+levels.map((name,j)=>btn((j>marks[u]?lock:j<marks[u]?checked:'')+name,'level:'+j,j<marks[u]?'passed':'','aria-pressed="'+(l===j)+'" '+(j>marks[u]?'disabled aria-label="'+name+' 잠김"':''))).join('')+'</div>';
+const day=t=>new Date(t+32400000).toISOString().slice(0,10);
+const fmt=t=>day(t).slice(5).replace('-','.');
+const current=()=>vault.runs[grade(u,l)];
+const historyFor=()=>vault.log.filter(t=>t.u===u&&t.l===l);
+const number=x=>x===null?'모르겠어':String(x).replace('-','−');
+const sample=(uid,lv,i,seed)=>problem(uid,lv,i,seed);
+function art(idx){
+ const svg=x=>'<div class="hero"><svg class="plot" viewBox="0 0 316 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+x+'</svg></div>';
+ const label=(x,y,t,c='#fff',z=17)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" font-weight="720">'+t+'</text>';
+ const line=(d,color='#a8a4ce',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const dot=(x,y,c='#fbd680',r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ if(idx===0)return svg([33,153].map((x,i)=>'<rect x="'+(x-22)+'" y="45" width="45" height="45" rx="12" fill="'+(i?'#ceefad':'#6459b8')+'"/>'+label(x,76,i?'3':'x',i?'#242143':'#fff',25)+label(x+48,76,'+ 2','#fff',22)).join('')+line('M107 68h15l-5 -5m5 5l-5 5','#cfcaff')+label(254,76,'=','#fff',25)+label(286,77,'5','#ceefad',30)+label(153,29,'x 자리에 3','#ceefad',14));
+ if(idx===1)return svg(line('M20 65H296')+Array.from({length:7},(_,j)=>dot(29+43*j,65,[1,6].includes(j)?'#ffdb91':'#b0abdb',4)+label(29+43*j,91,j-4)).join('')+line('M287 54Q181 -13 72 54l12 1m-12 -1l3 -11','#cdedb7',3)+label(178,42,'−5','#cdedb7',14));
+ if(idx===2)return svg([0,1,2].map(k=>'<rect x="'+(17+97*k)+'" y="23" width="85" height="73" rx="18" fill="#413c66"/>'+[0,1,2,3].map(j=>dot(47+97*k+(j%2)*25,46+Math.floor(j/2)*26,k?'#b6b0ed':'#e2f6ac',9)).join('')).join(''));
+ if(idx===3||idx===19)return svg(line('M21 100H295M67 109V10')+line('M61 12 Q157 '+(idx===3?'188':'152')+' 253 12','#c7c0ff',3)+dot(157,idx===3?100:82)+label(158,idx===3?68:54,idx===3?'(2, 0)':'(2, 1)','#e8fcad'));
+ if([8,9,14].includes(idx))return svg('<circle cx="92" cy="60" r="48" fill="none" stroke="#a39adb" stroke-width="2"/>'+line('M30 60H153M92 5V115',' #a39adb'.trim(),1.4)+line('M92 60L116 18.43V60','#c4efb5',2.6)+dot(116,18.43)+label(130,42,'60°','#fff',13)+label(228,52,idx===8?'60° = π/3':'cos 60° = 1/2','#dff8b2')+label(228,78,idx===8?'180° = π':'가로 위치를 봐.','#ddd8ff',14));
+ if(idx===10||idx===23)return svg('<path d="M66 96H246V20Z" fill="#5c51a6" stroke="#beb7ff" stroke-width="2"/>'+line('M232 96v-14h14','#c6ecae')+label(154,114,idx===23?'3':'밑변','#f9d682',15)+label(271,63,idx===23?'6':'높이','#ceefad',15));
+ if(idx===27||idx===28)return svg(Array.from({length:6},(_,j)=>{const hi=idx===27?j>=3:j%2===1;return '<rect y="36" x="'+(11+50*j)+'" width="43" height="48" rx="11" fill="'+(hi?'#d4f2ad':'#4b466f')+'"/>'+label(32+50*j,67,j+1,hi?'#252440':'#d8d2f1',23)}).join(''));
+ return ''
+}
+function original(){
+return fold('수능 유형 예제 · 식으로 풀어 보기','<p class="formula">0 &lt; θ &lt; 2π에서 모든 실수 x에 대해 x² + (2√2 cos θ)x − cos θ + 1 ≥ 0이야. 가능한 θ의 양 끝 차이는?</p><p>① cos θ를 c라고 쓰면 (x + √2·c)² + 1 − c − 2c²이야.</p><p>② x = −√2·c일 때 제곱 부분이 0이 돼. 가장 작은 값이 0 이상이어야 하니까 (1 − 2c)(1 + c) ≥ 0이야.</p><p>③ −1 ≤ c ≤ 1/2이야. 원에서 가로 위치가 1/2 이하인 곳은 π/3부터 5π/3까지야.</p><p>④ 5π/3 − π/3 = 4π/3이야.</p>')
+}
+const needs=[-1,0,0,1,0,1,5,6,2,8,9,0,11,11,3,4,15,15,17,17,17,17,21,22,0,24,25,2,27,27,29,29,31];
+function lessonView(){
+ const x=units[u],r=current(),h=historyFor(),tried=h.length?h[h.length-1]:null;
+ const intro='<div class="tag">'+levels[l]+' 개념</div><h1 tabindex="-1">'+(l===0?x[1]:x[0])+'</h1>';
+ const basic='<p>'+x[2]+'</p>'+(l?'':art(u))+'<div class="panel">'+x[3]+'</div><p>'+x[4]+'</p>';
+ const example=sample(u,l,0,((r?r.s:tried?tried.s+1:0)+3)%600);
+ const harder='<p>'+x[l+4]+'</p><div class="tip"><small>같이 풀어 보기</small><p class="em">'+esc(example[0])+'</p><p>'+esc(example[2])+'</p><b>답은 '+number(example[1])+'</b></div>'+fold('처음 개념 다시 보기',basic);
+ const action=r?'풀던 문제 이어서':marks[u]>l?'세 문제 다시 풀기':tried?'새 문제로 다시 도전':levels[l]+' 3문제 풀기';
+ const rule=marks[u]>l?'이미 100점을 받은 단계야. 다시 풀어도 통과 기록은 남아.':l<2?'3문제 모두 정답이면 100점! '+levels[l+1]+' 단계가 열려.':'세 문제를 다 맞히면 이 단원을 마쳐.';
+ const extra=needs[u]!==-1?btn('먼저 배울 내용 · '+units[needs[u]][0],'unit:'+needs[u],'quiet'):'';
+ return pathLabel()+levelbar()+'<article class="tile">'+intro+(l===0?basic:harder)+(u===14?original():'')+'</article>'+btn(action,'start')+'<p class="note">'+rule+'</p>'+extra+(u===14?btn('원의 가로 위치부터 보기','unit:9','quiet'):'')+(marks[u]===3&&u<32?btn('다음 단원 · '+units[u+1][0],'unit:'+(u+1),'secondary'):'')
+}
 
-const Roll=(()=>{
- const disk=hmPrefix+'one-math.dice.v3';
- const blank=n=>({v:3,n,roll:0,sel:0,attempt:0,assist:false,ok:false,demo:false,paused:false,seen:false,practice:0,last:0,win:0});
- let r=blank(0),feedback='',pane='',mini=0,valid=true,prev=-1;
- const all=Array.from({length:6},(_,i)=>[6,i+1]).concat(Array.from({length:5},(_,i)=>[i+1,6]));
- const rows=[[2,4],[6,2],[2,6],[6,6]],swap=[[4,4],[6,5],[5,4],[4,5]];
- const type=(n=r.n)=>n<=3?'6이 한 번이라도 나왔을까?':n<=6?'6이 나온 경우 세기':n<=9?'그중 더해서 10 이상인 경우':'숫자를 바꿔서 다시 풀기';
- const pairs=()=>r.n===3?rows:r.n===8?all:swap;
- const check=([a,b])=>r.n===3?(a===6||b===6):r.n===8?(a+b>=10):((a===4||b===4)&&a+b>=9);
- const mask=()=>pairs().reduce((v,p,i)=>v+(check(p)?1<<i:0),0);
- const button=(s,k,c='primary full')=>'<button type="button" class="'+c+'" data-roll="'+k+'">'+s+'</button>';
- const small=(s,k)=>button(s,k,'axtool'),bars=(a,b)=>'<div class="little">'+a+(b||'')+'</div>';
- const frame=(inside,caption='')=>'<div class="dboard">'+inside+(caption?'<div class="dcap">'+caption+'</div>':'')+'</div>';
- const tag=(a,b)=>'<span class="dtag">'+a+' <span>→</span> '+b+'</span>';
- const die=(x,i)=>'<div class="doneDie"><span>'+(i===1?'첫 번째':'두 번째')+'</span>'+cube(x,x?'':'',0)+'<b>'+(x?x:'아직 안 던짐')+'</b></div>';
- const diceView=(x,y,s='')=>frame('<div class="dtwo">'+die(x,1)+'<span class="darrow">→</span>'+die(y,2)+'</div>',s);
- const formula=(s,desc)=>frame('<div class="dmath">'+s+'</div>',desc);
- const describe=(a,b)=>'처음 '+a+', 다음 '+b;
- const rules=(i)=>i===3?'6이 한 번이라도 나온 기록':i===8?'더해서 10 이상인 기록':'4가 한 번이라도 나오고 합이 9 이상인 기록';
- function init(){
-   try{
-     const from=hmCleanRoll(JSON.parse(localStorage.getItem(disk)));
-     if(from)r=from;
-     else if(st.p[0]>0)prev=[0,1,2,4,5,6,7,8,9,10,11][st.p[0]];
-   }catch(e){valid=false}
- }
- function put(){try{localStorage.setItem(disk,JSON.stringify(r));valid=HLog.isStored()}catch(e){valid=false}}
- function mark(t){r.seen=true;HLog.log(0,'s'+(11+r.n),t)}
- function multi(){
-  const many=r.n===8;
-  const list=pairs().map(([a,b],i)=>{
-    const picked=!!(r.sel&(1<<i));
-    const calc=many&&r.assist?'<small>합 '+(a+b)+'</small>':'';
-    return '<button type="button" aria-label="'+describe(a,b)+'" data-roll="card'+i+'" class="dpair" aria-pressed="'+picked+'" '+(r.ok?'disabled':'')+'><span class="dcheck" aria-hidden="true">'+(picked?'✓':'')+'</span>'+tag(a,b)+calc+'</button>'
-  }).join('');
-  return '<div class="dread">'+(r.n===3?'예를 들어 <b>2 → 6</b>은 처음에 2, 다음에 6이 나왔다는 뜻이야.':r.n===8?'예를 들어 6 → 1은 6 + 1 = 7이야.':'먼저 4가 있는지 보고, 그다음에 더해 봐.')+'</div><div class="dcards '+(many?'dgrid':'')+'">'+list+'</div><div class="dcount" aria-live="polite">'+(r.sel?Array.from(pairs()).filter((_,i)=>r.sel&(1<<i)).length+'개 선택했어. 다시 누르면 취소돼.':'맞는 걸 모두 누르고 아래에서 확인해 봐.')+'</div>'
- }
- function ledger(){
-    const appear=r.n===6||r.roll>0;
-    const omit=r.n===6||r.ok;
-    const band=(name,p,second)=>'<div class="dband"><b>'+name+'</b><div>'+p.map(([a,b],i)=>{
-       const s=tag(a,b);
-       return appear&&!omit?'<button type="button" aria-label="'+(second?'아랫줄 ':'윗줄 ')+describe(a,b)+'" data-roll="dup'+(i+(second?6:0))+'" class="dcell '+(r.assist&&i===5?'dpulse':'')+'">'+s+'</button>':'<span class="dcell '+(i===5?'ddouble':'')+'">'+s+'</span>'
-    }).join('')+'</div></div>';
-    return '<div class="dlist">'+band('처음에 6이 나왔을 때',all.slice(0,6),false)+(appear?band(omit?'다음에 6이 나온 경우 중 새로 센 다섯 가지':'두 번째에 6이 나왔을 때',omit?all.slice(6):all.slice(6).concat([[6,6]]),true):'')+'</div>'
- }
- const lesson=(title,sub,visual,opts,answer,yes,no,help,next)=>({title,sub,visual,opts,answer,yes,no,help,next});
- function content(){
-   switch(r.n){
-   case 0:return lesson(r.roll===0?'주사위 하나를 두 번 던져 보자.':r.roll===1?'처음엔 2가 나왔어.':'두 번째에 6이 나왔네.',
-     r.roll===0?'두 번 중에 6이 한 번이라도 나오는지 보자.':r.roll===1?'같은 주사위를 한 번 더 던져 볼까?':'두 번 던진 결과를 이렇게 나란히 적을 거야.',
-     diceView(r.roll?2:0,r.roll===2?6:0,r.roll===2?'2 → 6은 처음에 2, 다음에 6이라는 뜻이야.':'두 번 던져서 나온 숫자를 차례대로 적을게.'),null,0,'','','','6이 몇 번 나왔는지 보기');
-   case 1:return lesson('6이 몇 번 나왔어?','처음에 2가 나왔고, 다음엔 6이 나왔어. 두 수를 더하지 말고 6만 세어 봐.',
-     diceView(2,6),['한 번','두 번'],0,'두 번 던졌지만 6은 두 번째에만 나왔어. 그러니까 6이 나온 건 한 번이야.','두 번은 던진 횟수야. 처음에 나온 2는 빼고 숫자 6만 세어 봐.',
-     ['횟수가 헷갈려','월요일에 빵, 화요일에 밥을 먹었어.','빵을 먹은 날은 며칠이야?','하루','이틀',0,'먹은 날은 이틀이지만 빵은 하루만 먹었어. 여기서도 던진 횟수와 6이 나온 횟수를 따로 세면 돼.'],'두 번 다 6이면 어떨까?');
-   case 2:return lesson('두 번 다 6이 나왔어.','문제에는 “6이 적어도 한 번 나왔다”고 쓰여 있어. 두 번 다 6인 경우도 여기에 들어갈까?',
-     diceView(6,6,'적어도 한 번 = 한 번 이상'),['응, 들어가','아니, 두 번이잖아'],0,'<b>한 번이라도</b> 나왔으면 돼. 한 번도 되고 두 번도 돼. 6이 아예 안 나왔을 때만 빼.','“딱 한 번”이라면 두 번은 뺐을 거야. 그런데 “적어도 한 번”은 한 번보다 많아도 괜찮아.',
-     ['‘적어도’가 무슨 뜻이야?','친구가 “오늘 노래 한 번이라도 들었어?”라고 물어봤어. 넌 두 번 들었어.','그럼 뭐라고 할래?','응, 들었어','아니, 안 들었어',0,'두 번 들었어도 들은 거잖아. 주사위도 똑같아. 6이 두 번 나와도 “한 번이라도 나왔어?”에는 “응”이야.'],'직접 골라 보기');
-   case 3:return lesson('6이 한 번이라도 나온 걸 다 골라 봐.','한 칸에 주사위를 두 번 던진 결과가 하나씩 적혀 있어.',multi(),null,0,
-    '처음에 6이 나와도, 나중에 6이 나와도, 둘 다 6이어도 돼. 여기까지 했으면 <b>“적어도 한 번”</b>이 무슨 뜻인지 확인한 거야.','',
-    ['화살표를 어떻게 읽어?','3 → 6은 처음에 3이 나왔고 그다음에 6이 나왔다는 뜻이야.','3 → 6에서 6은 언제 나왔어?','처음에','두 번째에',1,'화살표 앞이 처음, 뒤가 두 번째야. 6이 앞뒤 어디에 있어도 이번 조건에 맞아.'],'이제 몇 가지인지 세어 보기');
-   case 4:return lesson('6은 두 번 나왔지. 그럼 기록은?','주사위를 두 번 던질 때마다 종이에 한 줄씩 적기로 했어.',
-     frame('<div class="dticket"><div>첫 번째<b>6</b></div><span>→</span><div>두 번째<b>6</b></div></div>','두 번 던진 결과를 한 줄에 적었어.'),['두 줄','한 줄'],1,
-     '<b>6은 두 번, 기록은 한 줄.</b> 우리는 두 번 던진 결과가 몇 가지인지 셀 거야.',
-     '처음에 6, 다음에 6. 이 두 숫자를 한 줄에 같이 적었어. 한 줄에 들어간 숫자는 두 개야.',
-     ['숫자 두 개인데 왜 한 줄이야?','한 경기 점수가 2 대 1이야. 두 팀의 점수를 함께 적어도 한 경기 기록이야.','두 번째 경기를 안 했다면 기록은 몇 경기야?','한 경기','두 경기',0,'주사위도 한 번 던지고 한 번 더 던진 걸 묶어서 한 줄로 기록해.'],'같은 기록 찾아보기');
-   case 5:return lesson(r.roll?'똑같이 적힌 게 하나 있어.':'처음에 6이 나오면 몇 가지일까?',r.roll?'위아래에 똑같이 적힌 기록을 하나만 눌러 봐. 숫자 순서도 같아야 해.':'두 번째에는 1부터 6까지 뭐든 나올 수 있으니까 여섯 가지야.',
-     ledger(),null,0,'<b>6 → 6</b>은 처음에도 6, 다음에도 6이라 두 목록에 다 들어가. 같은 기록이니까 한 번만 세자.','',
-     ['순서가 바뀌면 달라?','6 → 2는 처음에 6이야. 2 → 6은 처음에 2야. 합은 같아도 던진 순서가 달라.','6 → 2와 2 → 6은 같은 기록일까?','같아','서로 달라',1,'처음 숫자도 같고 다음 숫자도 같아야 같은 기록이야. 양쪽 목록에서 마지막 칸끼리 봐.'],'한 번씩만 세어 보기');
-   case 6:return lesson('6이 나온 경우는 모두 몇 가지야?','위에서 여섯 가지를 셌어. 아래에선 이미 센 6 → 6을 빼고 다섯 가지만 더 세면 돼.',
-     ledger(),['11가지','12가지'],0,'6 + 5 = <b>11가지</b>. 문제에서 “적어도 한 번은 6이 나왔다”고 알려 줬으니 이 11가지 중에서만 찾으면 돼.',
-     '12로 세면 6 → 6을 두 번 센 거야. 위에 여섯 가지, 아래에 다섯 가지를 합쳐 봐.',
-     ['왜 하나를 빼?','첫 목록에 사과, 배가 있고 두 번째 목록에 배, 귤이 있어.','과일 종류는 몇 가지일까?','네 가지','세 가지',1,'사과, 배, 귤. 배는 두 번 적혀도 한 종류야. 6 → 6도 한 번만 세.'],'이제 두 숫자를 더해 보자');
-   case 7:return lesson('이제는 두 수를 더할 차례야.','6이 나온 11가지 중에서 두 수를 더해 10 이상이 되는 걸 찾아야 해. 6과 4도 될까?',
-     diceView(6,4,'6 + 4 = 10'),['10을 넘어야 해','10도 돼'],1,
-     '“10 이상”은 딱 10도 돼. 주사위 두 번의 합은 최대 12니까 <b>10, 11, 12</b>를 찾으면 돼.',
-     '10을 넘어야 하는 건 “10 초과”야. “10 이상”이면 10도 들어가.',
-     ['‘이상’이 헷갈려','10살 이상부터 탈 수 있는 놀이기구가 있어.','딱 10살인 아이도 탈 수 있을까?','응','아니',0,'10살도 탈 수 있어. 10 이상은 10과 같거나 그보다 크다는 뜻이야.'],'11가지에서 직접 고르기');
-   case 8:return lesson('더해서 10 이상인 걸 다 골라 봐.','아래는 6이 나온 11가지야. 각 칸의 두 수를 더해 봐.',multi(),null,0,
-     '6과 4, 6과 5는 순서가 두 가지씩이야. 마지막 6 → 6은 한 가지야. <b>2 + 2 + 1 = 5가지</b>야.','',
-     ['더한 값도 같이 보여 줘','6 + 3은 9, 6 + 4는 10이야. 숫자 순서가 바뀌어도 합은 같아.','4 → 6은 골라야 할까?','골라야 해','빼야 해',0,'4 + 6은 10이야. 원래 화면으로 돌아가면 각 칸 아래에 더한 값도 표시할게.'],'확률로 써 보기');
-   case 9:return lesson('11가지 중 5가지. 어떻게 쓸까?','11가지는 나올 가능성이 모두 같아. 그중 5가지가 조건에 맞아.',
-     frame(dots(5,11)+'<div class="dmath">전체 11개 중 <strong>5개</strong></div>','조건에 맞는 개수를 위에, 전체 개수를 아래에 써.'),['5/11','11/5'],0,
-     '정답은 <b>5/11</b>이야. 6이 나왔다는 걸 먼저 반영해서 11가지로 줄였고, 그 안에서 5가지를 찾았어. 이렇게 미리 아는 사실을 이용해 확률을 구하는 걸 <b>조건부확률</b>이라고 해.',
-     '11/5는 5개 중 11개라는 뜻이 돼. 전체가 11개니까 11은 아래에 써야 해.',
-     ['분수가 헷갈려','똑같은 크기의 공 3개 중 하나가 노란색이야. 눈을 감고 하나를 뽑아.','노란색이 나올 확률은?','3/1','1/3',1,'3개 중 1개니까 1/3. “몇 개 중”에 해당하는 숫자가 아래에 가.'],'숫자를 바꿔서 확인하기');
-   case 10:return lesson('이번엔 4가 나와야 해.','4가 한 번이라도 나오고, 두 수를 더해 9 이상이 되는 걸 모두 골라 봐.',multi(),null,0,
-     '4 → 4는 합이 8이라 빠져. 6 → 5는 합이 커도 4가 없어. <b>5 → 4와 4 → 5</b>만 두 조건에 다 맞아.','',
-     ['조건 두 개를 어떻게 봐?','먼저 4가 없는 기록을 빼. 남은 기록에서만 두 숫자를 더해.','6 → 6은 합이 12야. 골라도 돼?','안 돼','돼',0,'4가 없으니까 합을 계산할 필요도 없이 빼면 돼.'],'이번엔 표 없이 풀기');
-   default:return lesson('이번엔 혼자 풀어 볼래?','주사위 하나를 두 번 던졌어. 한 번 이상 4가 나왔을 때, 두 수의 합이 9 이상일 확률은?',
-     formula('한 번 이상 4가 나온 경우 중<br><strong>더해서 9 이상</strong>','주사위는 각 숫자가 나올 가능성이 같아.'),
-     ['2/11','4/11','5/11'],1,'<b>4/11</b>이야. 4가 있는 11가지 중 4 → 5, 5 → 4, 4 → 6, 6 → 4만 남아.',
-     '4와 5도 되고 4와 6도 돼. 순서를 바꾼 경우도 각각 세어 봐. 4 → 4는 더하면 8이야.',
-     ['11가지부터 다시 세기','첫 번째가 4인 여섯 가지에 두 번째가 4인 여섯 가지를 합쳐.','4 → 4를 한 번씩만 세면 모두 몇 가지야?','12가지','11가지',1,'6 + 6 − 1 = 11가지야. 4에 얼마를 더해야 9 이상이 되는지 생각해 봐.'],'답을 직접 써 보기');
-   }
- }
+function feedback(r,i){
+ const [q,a,why]=problem(r.u,r.l,i,r.s),v=r.a[i],hit=a===v;
+ return '<div class="'+(hit?'good':'redo')+'" role="status"><b>'+(hit?'맞았어. 답은 '+number(a):'답은 '+number(a)+'이야.')+'</b>'+(hit||v===null?'':'<div>내가 쓴 답은 '+number(v)+'</div>')+'<p>'+esc(why)+'</p></div>'
+}
+function quizView(){
+ const r=current(),i=r.a.length-(r.read?1:0),[q,a,why]=problem(u,l,i,r.s);
+ const bar='<div class="meter">'+[0,1,2].map(j=>'<i class="'+(j<r.a.length?(r.a[j]===problem(u,l,j,r.s)[1]?'yes':'no'):j===i?'now':'')+'"></i>').join('')+'</div>';
+ const box='<div class="spread"><span class="tag">'+levels[l]+' · '+(i+1)+' / 3</span>'+btn('개념 보기','home','textbtn')+'</div>'+bar+'<h1 class="formula" tabindex="-1">'+esc(q)+'</h1>';
+ const form='<form id="answerForm"><div class="numrow">'+btn('±','sign','','aria-label="양수와 음수 바꾸기"')+'<input type="text" autocapitalize="off" inputmode="numeric" id="answer" value="'+esc(draft)+'" autocomplete="off" maxlength="7" placeholder="답을 숫자로 써 봐" aria-label="정수 답" enterkeyhint="done">'+btn('⌫','del','','aria-label="한 자리 지우기"')+'</div><p class="note" id="formMsg" role="status">음수는 왼쪽 ± 버튼을 눌러.</p><button type="submit" class="primary">답 확인</button></form>'+btn('모르겠어 · 풀이 보기','skip','quiet')+'<p class="note">풀이를 먼저 보면 그 문제는 맞힌 걸로 세지 않아.</p>';
+ return pathLabel()+'<div class="tile">'+box+(r.read?feedback(r,i)+btn(i===2?'점수 보기':'다음 문제','continue'):form)+'</div>'+btn('여기서 잠깐 쉬기','home','quiet')
+}
+function resultView(t){
+ const right=count(t),hit=right===3,n=pts(right),pass=marks[t.u]>t.l,next=t.l<2;
+ const title=!hit?(pass?'복습을 마쳤어.':'한 번 더 해 보자.'):(next?levels[t.l+1]+' 단계로 갈 수 있어.':'세 단계 모두 통과했어.');
+ const ring='<div class="score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#eeedf6" stroke-width="9" fill="none"/><circle cx="60" cy="60" r="52" stroke="'+(hit?'#229575':'#6658cc')+'" stroke-width="9" fill="none" stroke-linecap="round" pathLength="3" stroke-dasharray="'+right+' 3" transform="rotate(-90 60 60)"/></svg><b>'+n+'점</b></div>';
+ const details=t.a.map((v,j)=>{const [q,a]=problem(t.u,t.l,j,t.s);return fold((j+1)+'번 · '+(a===v?'맞았어':v===null?'풀이를 봤어':'다시 볼 문제'),'<p>'+esc(q)+'</p>'+feedback(t,j),a!==v||j===2)}).join('');
+ const nextBtn=hit?(next?btn(levels[t.l+1]+' 개념 보러 가기','level:'+(t.l+1)):u<32?btn('다음 단원 · '+units[u+1][0],'unit:'+(u+1)):btn('전체 진도 보기','map')):'';
+ return pathLabel()+'<article class="tile"><div class="tag">'+levels[t.l]+' · 3문제 중 '+right+'문제 정답</div><h1 tabindex="-1">'+title+'</h1>'+ring+
+ (!hit?'<p class="muted">'+(pass?'전에 통과한 기록은 유지돼.':'이 단계에서 세 문제를 모두 맞히면 통과야.')+'</p>':'')+nextBtn+
+ btn('새 문제 3개로 다시 풀기','start',hit?'quiet':'primary')+(!hit?btn('개념 다시 보기','home','secondary'):'')+details+'</article>'
+}
+function mapView(){
+ const from=edges[section],to=edges[section+1],finished=marks.filter(v=>v===3).length;
+ const tab=courses.map((c,j)=>btn(c+'<span>'+marks.slice(edges[j],edges[j+1]).filter(v=>v===3).length+'/'+(edges[j+1]-edges[j])+'</span>','tab:'+j,'','aria-pressed="'+(j===section)+'"')).join('');
+ const rows=units.slice(from,to).map((v,i)=>{const id=from+i,done=marks[id]===3,depth=Math.min(marks[id],2),has=vault.runs[grade(id,depth)];return btn('<span class="n '+(done?'done':'')+'">'+(done?'✓':String(i+1).padStart(2,'0'))+'</span><span class="name">'+v[0]+'<small>'+(done?'세 단계 통과':(id===u?'지금 보는 단원 · ':'')+(has?levels[depth]+' 이어서':marks[id]?levels[depth]+' 열림':'기초부터'))+'</small></span><span class="arrow">›</span>','unit:'+id,'line '+(id===u?'active':''))}).join('');
+ return '<div class="spread"><span class="tag">'+finished+' / 33단원 통과</span>'+btn('돌아가기','back','textbtn')+'</div><h1 tabindex="-1">공부 순서</h1><p class="muted">과목을 고르고 원하는 단원부터 시작해. 단원마다 기초 → 기본 → 응용 순서로 열려.</p><div class="grid">'+tab+'</div>'+rows+
+ '<article class="tile">'+fold('수능까지 어떻게 공부할까?', '<p>처음에는 하루에 개념 하나와 기초 세 문제면 돼. 다음 날 도움 없이 다시 풀어 봐. 100점이면 다음 단계에 도전하고, 일주일 뒤에는 지나간 단원도 다시 풀어 봐.</p><p><b>1~2월</b>　수학 준비에서 막히는 내용만 보고 대수로 넘어가. 수열까지 한 번씩 살펴봐.</p><p><b>3~5월</b>　미적분Ⅰ과 확률과 통계를 번갈아 공부해. 처음 보는 단원은 교과서 예제부터 같이 봐.</p><p><b>6~8월</b>　모의평가에서 막힌 단원을 골라 다시 풀어. 8월 하반기 모의평가 뒤에는 풀이 첫 줄을 혼자 써 봐.</p><p><b>9~11월</b>　실제 시험지로 30문제를 100분에 푸는 연습을 해. 수능 직전에는 틀렸던 문제 위주로 봐. 시험일은 2027년 11월 18일이야.</p><p class="muted">이 앱의 100점은 세 문제를 맞혔다는 뜻이야. 낯선 문제도 풀리는지는 교과서와 모의평가 문제로 따로 확인해.</p>')+'</article>'
+}
+function bookView(){
+ const all=vault.log.slice().reverse(),untouched=all.length===0;
+ const days=new Set(all.map(t=>day(t.at)).concat(Object.values(vault.runs).filter(t=>t.a.length).map(t=>day(t.at))));
+ const stats='<div class="metrics"><div><b>'+days.size+'</b>공부한 날</div><div><b>'+marks.reduce((v,j)=>v+j,0)+'</b>통과한 단계</div><div><b>'+marks.filter(n=>n===3).length+'</b>마친 단원</div></div>';
+ const active=Object.values(vault.runs).map(t=>btn('<div class="name">'+units[t.u][0]+'<small>'+levels[t.l]+' · '+t.a.length+'개 제출</small></div>이어서','resume:'+grade(t.u,t.l),'line')).join('');
+ const scores=all.slice(0,allRows).map((t,j)=>fold(fmt(t.at)+'　'+units[t.u][0]+' · '+levels[t.l]+' '+pts(count(t))+'점','<p class="muted">'+courses[course(t.u)]+' · '+day(t.at)+'</p>'+t.a.map((v,i)=>'<p>'+(i+1)+'. '+esc(problem(t.u,t.l,i,t.s)[0])+'</p>'+feedback(t,i)).join('')+btn('이 단계 복습하기','review:'+grade(t.u,t.l),'secondary'))).join('');
+ const old=previous.length?fold('개편 전 기록 · '+previous.length+'건','<p class="muted">예전 기록은 이 기기에 그대로 뒀어. 새 단계의 점수에는 포함되지 않아.</p>'+['주사위','그래프','포물선과 각도'].map((s,i)=>{const rows=previous.filter(r=>r.t===i);return rows.length?'<div class="tinyrow">'+s+'<small>'+rows.length+'건 · 마지막 '+day(rows[rows.length-1].at)+'</small></div>':''}).join('')):'';
+ return '<div class="spread"><h1 tabindex="-1">내 기록</h1>'+btn('돌아가기','back','textbtn')+'</div>'+stats+(active?'<h2>풀던 문제</h2>'+active:'')+
+ '<div class="tile"><b>기록 옮기기</b><p class="muted">새 단원의 진도와 답은 이 기기에만 저장돼. 다른 기기에서는 백업 파일을 불러와 줘. 개편 전 기록은 이 백업에 들어가지 않아.</p><div class="grid">'+btn('백업 저장','export','')+btn('불러오기','import','')+'</div><input hidden id="file" type="file" accept=".json,application/json"><div role="status" id="info" class="muted">'+esc(info)+'</div>'+(pending?btn('기존 기록과 합치기','merge','secondary')+btn('취소','cancel','quiet'):'')+old+'</div>'+
+ '<div class="tile"><b>최근 점수와 해설</b>'+(untouched?'<p class="muted">세 문제를 마치면 점수와 풀이가 여기에 남아.</p>':scores)+(all.length>allRows?btn('기록 더 보기','more','quiet'):'')+'</div>'
+}
 
-
- function intro(){
-   return '<div class="bar">'+brand+'<div class="recordbar">'+small('내 기록','book')+button(r.paused?'이어서':'잠깐 쉬기',r.paused?'resume':'pause','rest')+'</div></div>'
+function paint(move=true){
+ if(page==='quiz'&&!current())page='lesson';
+ root.innerHTML=page==='map'?mapView():page==='book'?bookView():page==='quiz'?quizView():page==='result'&&last?resultView(last):lessonView();
+ $('indexBtn').setAttribute('aria-pressed',String(page==='map'));$('bookBtn').setAttribute('aria-pressed',String(page==='book'));
+ if(move){window.scrollTo(0,0);const h=root.querySelector('h1');if(h)h.focus({preventScroll:true})}
+}
+function pick(id,lv,play=false){
+ if(!validInt(id,32))return;
+ if(lv===undefined)lv=Math.min(marks[id],2);
+ if(!validInt(lv,2)||lv>marks[id])return;
+ u=id;l=lv;section=course(id);vault.current=id;
+ try{const url=new URL(location.href);if(url.searchParams.get('lesson')==='angle'&&id!==14){url.searchParams.delete('lesson');history.replaceState(null,'',url.href)}}catch{}
+ draft='';page=play&&current()?'quiz':'lesson';save();paint()
+}
+function start(){
+ if(l>marks[u])return;
+ if(!current()){
+ const h=historyFor(),s=h.length?(h[h.length-1].s+1)%600:Math.floor(Math.random()*600);
+ vault.runs[grade(u,l)]={u,l,s,a:[],read:false,at:Date.now()};draft='';vault.current=u;save()
  }
- function options(o,kind='opt'){
-   return '<div class="axactions '+(o.length===3?'dthree':'')+'">'+o.map((s,i)=>button(s,kind+i,'choice')).join('')+'</div>'
+ page='quiz';paint()
+}
+function submit(v){
+ const r=current();if(page!=='quiz'||!r||r.read||r.a.length>=3)return;
+ draft='';r.a.push(v);r.read=true;r.at=Date.now();
+ if(r.a.length===3){
+ last=r;vault.log.push(r);delete vault.runs[grade(u,l)];marks=passes(vault.log);page='result'
  }
- const msg=(s,warn=false)=>'<div role="status" aria-live="polite">'+(s?'<div class="msg '+(warn?'assist':'')+'">'+s+'</div>':'')+'</div>';
- function heading(s,p){return '<div class="titlebox"><h1 tabindex="-1">'+s+'</h1>'+(p?'<p class="sub">'+p+'</p>':'')+'</div>'}
- const nav=()=>'<div class="axnav">'+small('주사위 목차','menu')+small('문제 원문','paper')+small('다른 문제','units')+'</div>';
- function miniView(h){
-    return heading(h[0],h[1])+formula(h[2],'')+msg(mini===1?h[6]:mini===2?'다른 쪽도 생각해 볼까? '+h[6]:'',mini===2)+
-     (mini?button('원래 질문으로 돌아가기','back'):options([h[3],h[4]],'mini')+bars(small('돌아가기','back')))
- }
- function draw(focus=false){
-   panel.classList.add('angles','rolls');
-   const c=content();
-   let b='';
-   if(pane==='help')b=miniView(c.help);
-   else if(pane==='paper')b=heading('문제에서는 이렇게 물어봐.','')+'<div class="axpaper">주사위 한 개를 두 번 던졌더니 <b>적어도 한 번은 6</b>이 나왔다. 이때 <b>두 눈의 합이 10 이상</b>일 확률은?</div>'+
-      '<div class="dnotes"><p>① 먼저 <b>6이 나온 결과</b>만 남겨.</p><p>② 그중 <b>두 수를 더해서 10 이상인 것</b>을 세.</p><p>③ ①에서 남긴 것 중 ②가 얼마나 되는지 분수로 써.</p></div>'+
-      button('설명으로 돌아가기','back')+bars(small('바로 답 입력하기','exam'));
-   else if(pane==='menu')b=heading('어디부터 해 볼까?','')+'<div class="dmenu">'+hmDiceNames.map((s,i)=>button((i+1)+'. '+s,'step'+i,i===r.n?'soft':'choice')).join('')+'</div>'+button('돌아가기','back','soft full');
-   else if(pane==='units')b=heading('다른 문제도 볼 수 있어.','')+Angle.link()+button('<span class="hm-cardtext"><small>'+hmUnitShort(1)+'</small>선이 세 번 만나는 높이 찾기</span>','curve','choice full')+button('<span class="hm-cardtext"><small>'+hmUnitShort(0)+'</small>주사위로 돌아가기</span>','back','soft full');
-   else if(r.paused)b='<div class="pausecard"><div class="pause"><div>'+moon+heading('여기서 쉬어 가자.',hmDiceNames[r.n]+' · '+(valid?'여기까지 저장했어.':'내 기록에서 백업해 줘.'))+'</div></div>'+button('여기부터 이어서','resume')+'</div>'+bars(small('처음부터 보기','step0'),small('복습 문제','review'))+nav();
-   else{
-      const toss=r.n===0,group=[3,8,10].includes(r.n),same=r.n===5;
-      b=(r.n===0?'':'<div class="hm-stage">'+type()+'</div>')+heading(c.title,c.sub)+c.visual;
-      if(toss){
-         b+=button(['첫 번째 던지기','한 번 더 던지기',c.next][r.roll],r.roll<2?'toss':'next');
-         if(r.roll===0){
-           b+=bars(small('이 문제에서 뭘 구하는 거야?','paper'));
-           if(prev>0)b+=button('예전 진도부터 보기','step'+prev,'soft full')
-         }
-      }else if(r.ok){
-         const outcome=r.demo?'같이 확인했어. ':r.n===11?(r.win===1?'처음에 도움 없이 맞혔어. ':'다시 풀어서 확인했어. '):'';
-         b+=msg(outcome+c.yes);
-         b+=button(c.next,r.n===11?'solo':'next');
-         if(r.n===3||r.n===6||r.n===9||r.n===11)b+=bars(small('여기서 쉬기','pause'),small('다시 해 보기','repeat'));
-      }else{
-         b+=msg(feedback,true);
-         if(same)b+=r.roll?'':button('두 번째에 6이 나온 경우도 보기','reveal');
-         else if(group)b+=button('선택 확인','check');
-         else b+=options(c.opts);
-         if(c.help)b+=bars(button(c.help[0],'help','dhelp'),r.attempt>0||r.assist?small('정답과 이유 보기','demo'):'');
-      }
-      if(r.n>0)b+=bars(small('이전으로','prev'),voiceAvail()?small('읽어 줘','read'):'');
-      b+=nav();
-      if(toss&&r.roll===0)b+=Angle.link();
-      if(!valid)b+=button('닫기 전에 기록 백업하기','book','backupnote')
-   }
-   panel.innerHTML=intro()+(pane==='units'?'':hmUnit(0))+b;
-   if(focus){window.scrollTo(0,0);const el=panel.querySelector('h1');if(el)el.focus({preventScroll:true})}
-   else if(feedback||r.ok||mini){const el=panel.querySelector('.msg');if(el)el.scrollIntoView({block:'nearest'})}
- }
- function step(i){
-   if(i<0||i>=hmDiceNames.length)return;
-   pane='';feedback='';mini=0;prev=-1;r={...blank(i),seen:true};st.p[0]=Math.min(10,i);st.pause=false;save();put();draw(true)
- }
- function bad(s){feedback=s;r.attempt=Math.min(99,r.attempt+1);mark('try');put();draw()}
- function pass(demo=false){
-   feedback='';r.ok=true;r.demo=demo;r.roll=2;r.win=demo?3:r.assist||r.attempt?2:1;
-   if([3,8,10].includes(r.n))r.sel=mask();
-   mark(['','own','after','guide'][r.win]);
-   if(r.n===11){st.check[0]=r.win===1?1:2;save()}
-   put();draw()
- }
- function checkSet(){
-   if(!r.sel){feedback='맞는다고 생각한 칸을 눌러 봐. 몇 개든 고를 수 있어.';draw();return}
-   const errors=r.sel^mask();if(!errors){pass();return}
-   const index=pairs().findIndex((q,i)=>(errors&(1<<i))&&(r.sel&(1<<i)));
-   const idx=index>=0?index:pairs().findIndex((q,i)=>errors&(1<<i));
-   const [a,b]=pairs()[idx],p='<b>'+a+' → '+b+'</b> ';
-   const lead=index>=0?'고른 것 중에 ':'아직 안 고른 것 중에 ';
-   let s;
-   if(r.n===3)s=index>=0?'더하면 6이지만 주사위에서 6이 나온 적은 없어. 이 칸을 다시 눌러서 빼 봐.':a===b?'6이 두 번 나와도 한 번 이상이야. 이 칸도 골라 봐.':(a===6?'처음에':'두 번째에')+' 6이 나왔지? 이 칸도 골라 봐.';
-   else if(r.n===8)s=a+' + '+b+' = '+(a+b)+'. '+(index>=0?'10보다 작으니까 이 칸을 빼 봐.':'10과 같거나 더 크니까 이 칸을 넣어 봐.');
-   else s=(a!==4&&b!==4)?'합은 11이지만 4가 없어서 빼야 해.':a+b<9?'4는 있지만 합이 8이라 빼야 해.':'4가 있고 합도 9니까 골라 줘.';
-   bad(lead+p+'부터 보자. '+s)
- }
- function run(k){
-   if(k==='book'){HLog.open();return}
-   if(k==='read'){const c=content();current={title:c.title,sub:c.sub+' '+(r.ok?c.yes:feedback)};stageHint='';success='';readHere();return}
-   try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-   if(k==='pause'||k==='resume'){pane='';r.paused=k==='pause';put();draw(true);return}
-   if(k==='curve'){clearTemp();st.t=B;st.pause=st.p[1]>0;pane='';render(true);return}
-   if(k==='exam'||k==='review'||k==='solo'){pane='';openExercise(k==='review');if(k==='solo')quiz('solo');return}
-   if(['menu','paper','units','back'].includes(k)){pane=k==='back'?'':k;mini=0;feedback='';draw(true);return}
-   if(k.startsWith('step')){step(+k.slice(4));return}
-   if(k==='prev'||k==='repeat'){step(k==='prev'?r.n-1:r.n);return}
-   if(k==='next'&&(r.ok||r.n===0&&r.roll===2)){step(r.n+1);return}
-   if(r.ok)return;
-   if(k==='toss'||k==='reveal'){
-     r.roll=Math.min(r.roll+1,2);mark('scene');put();draw(true);return
-   }
-   if(k==='help'){pane='help';r.assist=true;mini=0;mark('guide');put();draw(true);return}
-   if(k.startsWith('mini')){mini=Number(k.slice(4))===content().help[5]?1:2;draw();return}
-   if(k==='demo'){if(r.n===9||r.n===11)HLog.log(0,r.n===9?'start':'solo','show');pass(true);return}
-   if(k.startsWith('opt')){const c=content();const i=+k.slice(3);if(r.n===9||r.n===11)HLog.log(0,r.n===9?'start':'solo',i===c.answer?'answer':'miss',c.opts[i]);if(i===c.answer)pass();else bad(c.no);return}
-   if(k.startsWith('card')){
-      const i=+k.slice(4);r.sel^=1<<i;feedback='';r.seen=true;put();
-      const el=panel.querySelector('[data-roll="'+k+'"]'),pressed=!!(r.sel&(1<<i));
-      if(el){el.setAttribute('aria-pressed',String(pressed));el.querySelector('.dcheck').textContent=pressed?'✓':''}
-      const num=panel.querySelector('.dcount');if(num)num.textContent=pairs().filter((_,j)=>r.sel&(1<<j)).length+'개 선택했어. 다시 누르면 취소돼.';
-      const msgEl=panel.querySelector('.msg');if(msgEl)msgEl.remove();return
-   }
-   if(k==='check'){checkSet();return}
-   if(k.startsWith('dup')){
-     const i=+k.slice(3);if(i===5||i===11){pass();return}
-     const p=all[i];bad(p[0]+' → '+p[1]+'와 '+p[1]+' → '+p[0]+'는 순서가 달라. 앞뒤 숫자가 둘 다 똑같은 걸 찾아 봐.');return
-   }
- }
- panel.addEventListener('click',e=>{const b=e.target.closest('[data-roll]');if(b&&panel.contains(b)&&!b.disabled)run(b.dataset.roll)});
- return {init,draw,step,get:()=>({...r}),set:s=>{const x=hmCleanRoll(s);if(x){r={...x,paused:true};pane='';feedback='';prev=-1;put()}}}
-})();
-
-
-/* '모든 실수 x'를 실제 수 대입에서 출발한다. 각도와 x의 역할을 분리하고, 기본 설명은 한 번에 한 가지씩 제시한다. */
-const Angle=(()=>{
- const posKey=hmPrefix+'one-math.angle.v2',previousKey=hmPrefix+'one-math.angle.v1';
- const route=()=>new URLSearchParams(location.search).get('lesson')==='angle';
- let active=route(),n=0,paused=false,ok=false,aid=0,wrong=-1,deg=90,done=false,stored=true;
- let words='',fromQuiz=-1;
- const choices=['5π/6','π','7π/6','4π/3','3π/2'];
- let seen=false,demonstrated=false,remedy=false,mini=0,mode='',oldStep=-1,flipped=false,sample=0,extra='',trial=0;
- const titles=hmLessonNames,quizAt=14,qs=['origin','other','later'];
- const blocks=[['문제 읽기',0],['되는 각도 찾기',1],['각도와 코사인',5],['식에서 최솟값 찾기',6],['처음과 끝 구하기',11],['혼자 풀기',14]];
- const phase=hmLessonNames.map((_,ix)=>blocks.filter(b=>ix>=b[1]).pop()[0]),order=phase.map(p=>Math.max(0,blocks.findIndex(b=>b[0]===p)-1));
- const block=()=>blocks.filter(b=>n>=b[1]).pop();
- const question=()=>n<quizAt?'s'+(9+n):qs[n-quizAt];
- function record(tag,a=''){HLog.log(2,question(),tag,a)}
- function get(){return {v:2,n,paused,ok,deg,done,seen,demonstrated,aid,flipped,sample,trial}}
- function apply(s){
-   if(s.v!==2){oldStep=[0,3,7,8,9,10,11,12,13,14,15,16][s.n];n=0;ok=false;paused=false;seen=false;return}
-   n=s.n;paused=!!s.paused;ok=!!s.ok;deg=s.deg;done=!!s.done;seen=!!s.seen;demonstrated=!!s.demonstrated;
-   aid=[1,2].includes(s.aid)?s.aid:0;flipped=!!s.flipped||ok;sample=[-2,-1,0,1,2].includes(s.sample)?s.sample:0;
-   trial=Number.isInteger(s.trial)&&s.trial>=0&&s.trial<=99?s.trial:0;
-   wrong=-1;remedy=false;mini=0;extra='';mode='';
- }
- try{
-   const s=JSON.parse(localStorage.getItem(posKey));
-   if(s&&s.v===2&&hmValidAngle(s))apply(s);
-   else{const prev=JSON.parse(localStorage.getItem(previousKey));if(prev&&prev.seen&&hmValidAngle(prev))apply(prev)}
- }catch(e){stored=false}
- function saveAngle(){try{localStorage.setItem(posKey,JSON.stringify(get()));stored=HLog.isStored()}catch(e){stored=false}}
- const act=(text,a,cls='primary full')=>'<button type="button" class="'+cls+'" data-angle="'+a+'">'+text+'</button>';
- const low=(text,a)=>act(text,a,'axtool');
- const eq=s=>'<div class="axeq">'+s+'</div>';
- const cap=s=>'<div class="axcaption">'+s+'</div>';
- const pair=(one,two,t='↓')=>'<div class="eqpair">'+eq(one)+'<div class="axdown">'+t+'</div>'+eq(two)+'</div>';
- const detail=(s,v)=>'<details><summary>'+s+'</summary><p>'+v+'</p></details>';
- const svg=(w,h,desc,s)=>'<svg class="axpic" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">'+s+'</svg>';
- const lime='#c7f4ac',yellow='#ffe298',coral='#ffab96',light='#ecebff',muted='#bdb9dd',purple='#bdb2ff';
- const line=(x,y,X,Y,c=muted,th=1.5,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+th+'" stroke-linecap="round" '+d+'/>';
- const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
- const label=(x,y,s,c=light,size=14,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+c+'" font-size="'+size+'" font-weight="600">'+s+'</text>';
- const path=(d,c,w,attr='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none" '+attr+'/>';
- const dash='stroke-dasharray="4 5"';
- function numberLine(){
-  return svg(320,86,'코사인 범위는 −1에서 1까지. 2분의 1에서 구간을 나눈다.',
-   line(32,41,288,41,muted,3)+line(224,13,224,61,yellow,1.4,dash)+
-   (ok?line(32,41,224,41,lime,6):'')+
-   [32,160,224,288].map((x,i)=>dot(x,41,i===2?6:4,ok&&i<3?lime:i===2?yellow:light)+label(x,72,['−1','0','½','1'][i],light,17)).join('')+
-   label(107,22,ok?'통과':'왼쪽',ok?lime:light,13)+label(260,22,ok?'제외':'오른쪽',ok?coral:light,13));
- }
- const co=d=>Math.cos(d*Math.PI/180),si=d=>Math.sin(d*Math.PI/180);
- const fmt=v=>(Math.abs(v)<.0001?'0':String(Number(v.toFixed(2)))).replace('-','−');
- function circle(x,y,r,d,marks){
-   const X=x+r*co(d),Y=y-r*si(d),wall=x+r*.5,top=y-r*si(60),bottom=y+r*si(60);
-   const arc='M'+wall+' '+top+' A'+r+' '+r+' 0 1 0 '+wall+' '+bottom;
-   return line(x-r-9,y,x+r+8,y,'#a39ec5')+line(x,y-r-9,x,y+r+9,'#77749b')+
-    '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#a79ce7" fill="none" stroke-width="3"/>'+
-    (marks?path(arc,lime,5,'pathLength="1" class="axtrace"'):'')+
-    line(wall,y-r-8,wall,y+r+8,yellow,1.6,dash)+
-    dot(wall,top,4.5,yellow)+dot(wall,bottom,4.5,yellow)+
-    line(x,y,X,Y,light,1.8)+dot(x,y,3,light)+
-    line(X,Y,X,y,muted,1.6,dash)+line(x,y,X,y,yellow,4)+
-    dot(X,Y,6.4,yellow)+dot(X,y,3,yellow)+
-    label(wall+5,y+17,'½',yellow,16,'start')+label(x-5,y+15,'0',muted,12,'end');
- }
- function orbit(){
-   const c=co(deg),v=1-c-2*c*c,pass=v>=-1e-8;
-   const X=245-Math.SQRT2*c*24,Y=94-24*v;
-   const art=circle(81,86,64,deg,ok||n===12)+
-     line(163,15,163,157,'#6c688c',1,dash)+
-     label(80,181,'각도',light,14)+
-     '<defs><clipPath id="axclip"><rect x="171" y="9" width="145" height="150" rx="10"/></clipPath></defs>'+
-     '<g clip-path="url(#axclip)"><rect x="171" y="94" width="145" height="65" fill="#f28c6c" opacity=".09"/>'+
-     line(172,94,314,94,yellow,1.7)+line(245,14,245,152,'#747196',1,dash)+
-     path('M'+(X-72)+' '+(Y-216)+' Q'+X+' '+(Y+216)+' '+(X+72)+' '+(Y-216),pass?lime:coral,3.4)+dot(X,Y,6,yellow)+'</g>'+
-     label(306,87,'0',yellow,12)+label(245,181,'최솟값 '+fmt(v),pass?lime:coral,15);
-   return svg(320,191,deg+'도에서 코사인은 '+fmt(c)+', 최솟값은 '+fmt(v)+'. '+(pass?'가능':'제외'),art)+
-     '<div class="axstats"><span>θ = '+deg+'°</span><span>cos θ ≈ <b>'+fmt(c)+'</b></span><span style="color:'+(pass?lime:coral)+'">'+(pass?'통과':'제외')+'</span></div>';
- }
- function slider(){
-   return '<div id="axorbit">'+orbit()+'</div><input class="axrange" id="axslider" type="range" min="15" max="345" step="15" value="'+deg+'" aria-label="각도 바꿔 보기" aria-valuetext="'+deg+'도"><div class="axbelow"><span>15°</span><span>밀어서 각도 바꾸기</span><span>345°</span></div>'
- }
- function triangle(){
-  return svg(320,174,'한 변이 1인 정삼각형을 반으로 나누면 60도 각의 밑변은 2분의 1, 빗변은 1이다.',
-   '<path d="M29 139 L98 19.49 L98 139 Z" fill="#b4abfd" opacity=".2"/>'+
-   path('M29 139 L98 19.49 L167 139 Z',purple,2.8)+line(98,19.5,98,139,muted,1.6,dash)+
-   path('M89 139 V130 H98',light,1.5)+line(29,139,98,139,yellow,4)+
-   path('M58 139 A29 29 0 0 0 43.5 113.89',lime,2)+
-   label(68,118,'60°',lime,15)+label(64,162,'½',yellow,18)+label(133,162,'½',muted,18)+label(51,72,'1',light,18)+
-   label(244,55,'cos 60°',light,17)+label(244,91,'가로 ÷ 빗변',muted,15)+label(244,125,'½ ÷ 1 = ½',yellow,18));
- }
- function paper(i){
-   const expr=['x² + (2√2 cos θ)x<br>− cos θ + 1 ≥ 0','x² + 2(cos θ)x<br>− cos θ ≥ 0','x² + (2√2 cos θ)x<br>− 3cos θ − 1 ≥ 0'][i];
-   return '<div class="axpaper">0 &lt; θ &lt; 2π에서 <b>모든 실수 x</b>에 대해'+eq(expr)+'이 성립하는 θ의 범위가 α ≤ θ ≤ β야.<br><b>β − α</b>는 얼마일까?</div>';
- }
- function solution(i){
-  const m=['1 − c − 2c²','−c − c²','−1 − 3c − 2c²'][i],w=['√2c','c','√2c'][i];
-  return detail('풀이를 한 줄씩 볼래?',
-    '<b>① x만 움직여 봐.</b> θ를 정해 두면 c = cos θ는 한 숫자야. 식을 제곱으로 묶으면'+
-    eq('(x + '+w+')² '+(i===0?'+ ':'')+m)+'<br><b>② 맨 아래를 찾아.</b> x = −'+w+'일 때 제곱이 0이 돼. 나머지가 0 이상이면 돼.'+
-    eq(m+' ≥ 0')+eq(['(1 + c)(1 − 2c) ≥ 0','(1 + c)(−c) ≥ 0','(1 + c)(−1 − 2c) ≥ 0'][i])+
-    '<br><b>③ 부호를 봐.</b> −1 ≤ c ≤ 1이야. c = −1이면 곱이 0이고, 그보다 크면 1 + c가 양수야. 따라서'+
-    eq('−1 ≤ cos θ ≤ '+['1/2','0','−1/2'][i])+
-    '<br><b>④ 원의 왼쪽을 따라가.</b> 가로 위치가 이 범위 안에 있어야 해.'+
-    eq(['π/3 ≤ θ ≤ 5π/3','π/2 ≤ θ ≤ 3π/2','2π/3 ≤ θ ≤ 4π/3'][i])+
-    eq(['5π/3 − π/3 = 4π/3','3π/2 − π/2 = π','4π/3 − 2π/3 = 2π/3'][i]));
- }
-
- const box=(html,tip='')=>stage('<div class="blocks">'+html+'</div>',tip);
- function arcBar(start,end,full,flag){
-   const left=20+280*start/full,right=20+280*end/full;
-   return svg(320,114,start+'도부터 '+end+'도까지의 차이',line(20,57,300,57,'#777299',4)+line(left,57,right,57,lime,7)+dot(left,57,6.5,yellow)+dot(right,57,6.5,yellow)+
-     label(left,29,'처음 '+start+'°',light,16)+label(right,29,'끝 '+end+'°',light,16)+
-     line(left,75,left,87,muted)+line(right,75,right,87,muted)+line(left,82,right,82,muted)+
-     '<rect x="122" y="67" width="76" height="30" rx="14" fill="#373960"/>'+label(160,88,flag?(end-start)+'°':'몇 도?',lime,18))
- }
- function results45(){
-   const row=(x,s,color)=>'<div class="numrow"><span>x에 '+x+' 넣기</span><span>→</span><b style="color:'+color+'">'+s+'</b></div>';
-   return box(cap('각도는 45°로 그대로 두고')+row('0','0.29',lime)+row('1','3.29',lime)+row('−1',flipped?'−0.71':'?',flipped?coral:yellow),'계산 결과는 소수 둘째 자리까지 표시했어.')
- }
- function tab90(){
-   const xx=sample<0?'('+fmt(sample)+')':fmt(sample);
-   return box(cap('90°일 때의 식　·　x² + 1')+eq('<em>'+xx+'</em> × <em>'+xx+'</em> + 1 = <b>'+(sample*sample+1)+'</b>')+
-    '<div class="tryrow">'+[-2,-1,0,1,2].map(x=>'<button type="button" data-angle="num'+(x+2)+'" aria-pressed="'+(sample===x)+'">'+fmt(x)+'</button>').join('')+'</div>','숫자를 눌러서 x를 바꿔 봐. 제곱한 값은 0보다 작아질 수 없어.')
- }
- function touch(){
-    return svg(320,139,'각도 60도에서 가장 작은 값은 0이다.',
-       '<rect x="12" y="94" width="296" height="39" rx="8" fill="#fb9774" opacity=".12"/>'+
-       line(15,94,306,94,yellow,2)+label(295,83,'0',yellow,16)+
-       path('M60 9 Q160 179 260 9',lime,4)+dot(160,94,12,'#fff3ac33')+dot(160,94,6,yellow)+label(160,125,'제일 작은 값 = 0',yellow,15)+
-       label(160,28,'각도 60°',light,15))
- }
- function cosine(){
-   const X=101+66*co(deg),Y=81-66*si(deg);
-   return svg(320,174,deg+'도에서 가로 위치 '+fmt(co(deg)),
-      line(18,81,184,81)+line(101,6,101,155,'#7a799d',1.3)+
-      '<circle cx="101" cy="81" r="66" stroke="#b6adeb" stroke-width="2.8" fill="none"/>'+
-      line(101,81,X,Y,light,2)+line(X,Y,X,81,yellow,1.7,dash)+line(101,81,X,81,yellow,4)+dot(X,Y,6,yellow)+dot(X,81,4,yellow)+
-      label(30,103,'−1',muted)+label(97,103,'0',muted)+label(171,103,'1',muted)+
-      label(249,47,'각도 '+deg+'°',light,16)+label(249,87,'점의 가로 위치',muted,14)+label(249,118,fmt(co(deg)),yellow,23));
- }
- function cosButtons(){
-   return box(cosine()+'<div class="tryrow">'+[60,90,180,300].map(d=>'<button type="button" data-angle="cos'+d+'" aria-pressed="'+(d===deg)+'">'+d+'°</button>').join('')+'</div>','각도를 바꿔도 가로 위치는 −1에서 1 사이야.')
- }
- function endsV(){
-    return svg(320,186,'오른쪽에서 출발해 반시계 방향으로 돈다. 위쪽 60도에서 아래쪽 각도까지 왼쪽을 지난다.',
-      circle(125,94,72,60,true)+line(125,94,161,156.35,light)+
-      path('M150 94 A25 25 0 0 0 137.5 72.35',yellow,2)+path('M150 94 A25 25 0 0 1 137.5 115.65',yellow,2)+
-      label(181,131,'60°',yellow,14)+label(175,29,'처음 60°',light,16,'start')+label(177,166,ok?'끝 300°':'끝은 몇 도?',light,16,'start')+label(211,89,'출발 0°',muted,13,'start')+
-      label(25,99,'180°',lime,13)+path('M46 91 l7 10 7 -10',lime,3))
- }
- function shortHelp(label,body,question,a,b,id,reply){
-   return {label,body,question,opts:[a,b],right:id,reply}
- }
- function unit(title,sub,visual,opts,right,yes,why,help,more='',next='계속하기'){
-   return {title,sub,visual,opts,right,yes,why,help,more,next}
- }
- const basic=shortHelp;
- function lesson(){
-   switch(n){
-   case 0:return unit('몇 도 차이인지 묻는 문제야.','예를 들어 20°부터 80°까지라면, 처음과 끝은 몇 도 차이일까?',
-     box(cap('연습용 예시')+arcBar(20,80,100,ok),'문제의 α는 처음 각도, β는 끝 각도야.'),
-     ['60°','100°'],0,'80에서 20을 빼면 60이야. 문제의 <b>β − α</b>도 끝에서 처음을 빼라는 뜻이야. 이제 실제로 어느 각도부터 어디까지 되는지 찾아보자.',
-     '100은 두 수를 더한 값이야. 20부터 80까지 얼마나 더 가야 하는지 생각해 봐.',
-     basic('α, β가 뭐야?','α는 알파, β는 베타라고 읽어. 여기서는 처음과 끝에 붙인 이름이야.','10분부터 40분까지 기다렸다면?','30분 기다렸어','50분 기다렸어',0,'40 − 10 = 30이야. 각도도 똑같이 끝에서 처음을 빼면 돼.'),
-     '', '실제 문제에서 45°를 넣어 보기');
-   case 1:return unit(flipped?'45°는 써도 될까?':'45°를 넣어 보자.',
-     '각도 하나를 정한 뒤 x에 어떤 수를 넣어도 결과가 0 이상이어야 해. 한 번이라도 음수가 나오면 그 각도는 빼.',
-     results45(),['45°는 빼야 해','45°도 돼'],0,'x에 −1을 넣으니 <b>−0.71</b>이 나왔어. 다른 두 번은 괜찮아도 이 한 번 때문에 45°는 안 돼.',
-     '문제에 “모든 실수 x”라고 했지? −0.71은 0보다 작아. 딱 한 번이라도 이런 값이 나오면 안 돼.',
-     basic('x랑 각도가 헷갈려','θ는 각도 이름이야. 지금 θ는 45°로 정해 뒀어. x는 그 식에 우리가 바꿔 넣는 수야.','지금 고정해 둔 건 어느 쪽이야?','각도 45°','x에 넣는 수',0,'각도를 45°로 정해 놓고 x만 0, 1, −1로 바꿨어. “모든”은 셋 중 한 번이라도 안 되면 그 각도를 뺀다는 뜻이야.'),
-     detail('45°일 때 저 숫자들은 어떻게 나와?','cos 45° = √2/2라서 원래 식은 x² + 2x + 1 − √2/2가 돼. x가 −1이면 1 − 2 + 1이 0이니까 −√2/2만 남아. 약 −0.71이야. 코사인은 조금 뒤에 그림으로 볼 거야.'),'그럼 90°는?');
-   case 2:return unit('90°는 달라.','90°를 넣으면 식이 x² + 1로 줄어들어. x²은 같은 수를 두 번 곱하는 거야. 계산 결과가 가장 작을 때는 얼마일까?',
-     tab90(),['0','1'],1,'x에 0을 넣으면 0 × 0 + 1 = 1이야. 다른 어떤 수를 넣어도 이것보다 작아지지 않아. 그래서 <b>90°는 돼.</b>',
-     'x에 0을 넣을 때 제곱만 0이 돼. 마지막에 1을 더하는 것까지 계산해 봐.',
-     basic('제곱이 처음이야','3²은 3 × 3 = 9야. 음수 두 개를 곱해도 양수가 돼. 예를 들어 (−3)²도 9야.','0² + 1은 얼마야?','1','2',0,'0 × 0은 0이니까 1만 남아. 제곱은 0보다 작아지지 않아.'),
-     detail('왜 x² + 1만 남아?','cos는 코사인이라고 읽어. 90°에서는 cos 90°가 0이야. 원래 식의 cos θ 두 곳에 0을 넣어 보자.'+eq('x² + (2√2 × 0)x − 0 + 1')+eq('= x² + 1')),'딱 0이 나오면 어떨까?');
-   case 3:return unit('가장 작은 값이 딱 0이야.','각도를 60°로 정했어. x를 바꿔 가며 계산한 값들을 그리면 아래처럼 돼. 60°도 괜찮을까?',
-     box(touch(),'곡선에서 가장 낮은 점이 계산 결과 중 가장 작은 값이야.'),
-     ['60°도 돼','60°는 빼야 해'],0,'“0 이상”은 0도 포함해. 제일 작은 값이 0이면 나머지는 전부 0 이상이야. 이 제일 작은 값을 <b>최솟값</b>이라고 불러.',
-     '0보다 커야 한다면 0은 안 돼. 그런데 여기서는 0과 같아도 괜찮다고 했어.',
-     basic('0 이상이 무슨 뜻이야?','10살 이상이면 10살도 들어갈 수 있지? 0 이상도 0을 넣어 줘. 기호로는 ≥ 0이야.','0, 2, 5는 전부 0 이상일까?','아니','응',1,'셋 중 제일 작은 0도 조건에 맞으니까 전부 괜찮아.'),
-     detail('60°일 때 가장 작은 값이 왜 0이야?','cos 60°는 1/2이야. 대입하면 식을 (x + √2/2)²으로 묶을 수 있어. x에 −√2/2를 넣으면 괄호 안이 0이야. 제곱은 0보다 작아질 수 없으니까 이때가 가장 작아.'),'내가 판단해 보기');
-   case 4:return unit('이번엔 네가 골라 봐.','어떤 각도에서 계산한 결과 중 가장 작은 값이 아래와 같아. 어떤 각도를 남길까?',
-     box('<div class="numrow"><span>첫 번째 각도</span><b>−0.1</b></div><div class="numrow"><span>두 번째 각도</span><b>0</b></div>','원리를 확인하는 연습이야.'),
-     ['첫 번째 각도','두 번째 각도'],1,'여기까지가 첫 번째 목표야. <b>“모든 x에서 0 이상”은 “가장 작은 값이 0 이상”</b>이라는 뜻이야. 오늘은 여기까지만 해도 돼.',
-     '−0.1은 아주 조금이지만 0보다 작아. 0보다 작은 결과가 하나라도 나오면 그 각도는 뺄 거야.',
-     basic('예시 하나만 더','세 번 계산한 값이 2, 3, −1이라면 −1이 제일 작아.','이 세 값이 전부 0 이상이야?','아니','응',0,'−1 하나 때문에 안 돼. 그러니까 가장 작은 값만 확인해도 돼.'),
-     '','각도를 움직여 보기');
-
-   case 5:return unit('각도를 바꾸면 왜 값이 달라질까?','문제에 나온 cos θ는 ‘코사인 세타’라고 읽어. 반지름이 1인 원에서 점이 가로로 어디에 있는지 나타내는 수야. 90°일 때는 얼마일까?',
-     cosButtons(),['90°일 때 0','90°일 때 1'],0,'90°를 누르면 점이 정중앙 바로 위에 있어. 가로로는 0이라 <b>cos 90° = 0</b>이야. 아까 90°에서 식이 x² + 1로 줄어든 이유야.',
-     '90°에서는 점이 위로 1만큼 올라가 있어. 지금 보는 건 위아래가 아니라 왼쪽과 오른쪽 위치야.',
-     basic('그림 읽는 법부터','가운데는 0, 오른쪽 끝은 1, 왼쪽 끝은 −1이야. 180°를 누르면 왼쪽 끝에 가.','cos 180°는 얼마야?','−1','1',0,'왼쪽 끝의 가로 위치는 −1이야. 점 아래에 적힌 가로 눈금을 읽으면 돼.'),'','숫자로 먼저 연습하기');
-   case 6:return unit('가장 작은 값을 어떻게 찾을까?','쉬운 숫자로 먼저 해 보자. (x + 3)²은 x + 3을 자기 자신과 곱한 거야. 괄호 안을 0으로 만들려면 x에 뭘 넣어야 할까?',
-     box(pair('(x + 3)²','(<em>?</em> + 3)² = 0','제곱이 가장 작을 때')),['3','−3'],1,
-     '−3 + 3이 0이니까 제곱도 0이야. 식을 이렇게 묶는 이유는 가장 작은 값을 찾기 쉬워서야.',
-     '3 + 3은 6이라 0이 안 돼. 3을 더했을 때 0이 되는 수를 넣어 봐.',
-     basic('괄호로 묶는 게 어려워','(x + 3)²을 풀면 x² + 6x + 9야. x² + 6x만 원한다면 더 생긴 9를 다시 빼면 돼.','x² + 6x = (x + 3)² − □에서 □는?','9','3',0,'(x + 3)을 두 번 곱하면 3 × 3이 생겨. 그래서 9를 빼는 거야.'),
-     detail('문제의 긴 식과 무슨 관계야?','식 전체를 “제곱 + 나머지”로 만들어 보자. 제곱이 0이 될 수 있다면 나머지가 가장 작은 값이야. 원래 식에서도 똑같이 할 거야.'),'이제 문제의 식으로 해 보기');
-    case 7:return {title:'괄호 안에 뭘 넣을까?',sub:'아까 본 cos θ를 c로 줄여 쓸게. x 앞에 곱해진 2√2c를 반으로 나눠 봐.',
-     visual:stage(cap('x² + 2√2cx + 1 − c 중 앞의 두 항')+pair('x² + <em>2√2c</em> x','(x + <b>?</b>)²','가운데 항을 똑같이 만들려면')+cap('(x + a)² = x² + 2ax + a²'),'늘어난 a²은 다음에 다시 뺄 거야.'),
-     opts:['2√2c','√2c'],math:true,right:1,hint:'예를 들어 (x + 3)²에는 6x가 생겨. 6을 반으로 나눠 3을 넣은 거야. 여기서도 맨 앞의 2를 떼어 봐. √2c는 √2 × c야.',
-     why:'2√2c를 넣으면 가운데 항이 그 두 배인 4√2c · x가 돼. 원래는 2√2c · x였어.',
-     yes:'(x + √2c)²을 펼치면 가운데 항이 정확히 2√2cx야. 대신 (√2c)² = 2c²이 더 생겨.',next:'늘어난 만큼 빼기',
-     more:detail('왜 cos θ를 숫자처럼 봐?','각도 θ를 하나 고정하면 cos θ도 한 숫자로 정해져. 예를 들어 θ가 60°면 c는 1/2이야. 그 상태에서 x만 움직여 보는 거야.')};
-    case 8:return {title:ok?'제곱이 0이 됐어.':'제곱을 0으로 만들어 봐.',sub:ok?'뒤에 남은 값이 가장 낮은 높이야.':'앞에서 더 생긴 2c²을 다시 뺐어.',
-     visual:stage(cap('x² + 2√2cx + 1 − c')+pair('(x + √2c)² + 1 − c <em>− 2c²</em>',ok?'<b>0</b> + 1 − c − 2c²':'(<b>?</b> + √2c)² + 1 − c − 2c²',ok?'−√2c와 +√2c가 만나면 0':'괄호 안 두 수를 합쳐서 0으로')+(ok?eq('<b>최솟값 = 1 − c − 2c²</b>'):'')),
-     move:'x에 −√2c 넣기',yes:'어떤 실수를 제곱해도 0보다 작아질 수 없어. 괄호가 0이 되는 순간이 바로 바닥이야.',next:'0선과 비교하기',
-     more:detail('−2c²은 어디서 나왔어?','(√2c)² = √2 × √2 × c × c = 2c²이야. 괄호를 만들면서 2c²만큼 값이 커졌으니, 같은 만큼 빼야 원래 식과 같아.')};
-    case 9:return {title:'바닥은 어디에 있어야 할까?',sub:'원래 조건은 모든 x에서 식의 값이 0 이상이었어.',visual:stage(cap('가장 낮은 높이')+eq('<b>1 − c − 2c²</b>')+
-     svg(320,112,'0선보다 높은 바닥과 낮은 바닥의 비교',line(10,62,310,62,yellow,2)+label(160,56,'0선',yellow,13)+path('M34 4 Q81 78 128 4',lime,3.5)+dot(81,41,5,lime)+path('M192 45 Q239 119 286 45',coral,3.5)+dot(239,82,5,coral)+label(81,102,'통과',lime)+label(239,106,'제외',coral))),
-     opts:['0 이상 (≥ 0)','0 이하 (≤ 0)'],right:0,hint:'맨 아래 점이 −1이라면, 그 한 곳에서 이미 조건을 어겨. 0에 닿거나 0보다 위여야 해.',
-     why:'0 이하면 −1도 괜찮다는 말이 돼. 그러면 그래프 일부가 0선 아래로 내려가.',yes:'그래. 이제 x는 사라졌어. <b>1 − c − 2c² ≥ 0</b>만 풀면 돼.'};
-    case 10:return {title:'½을 기준으로 어느 쪽일까?',sub:'c는 코사인이라 −1부터 1까지만 움직여.',
-     visual:stage(pair('1 − c − 2c² ≥ 0','<span class="softink">(1 + c)</span><em>(1 − 2c)</em> ≥ 0','두 괄호로 묶으면')+numberLine(),'c = −1이면 곱이 0이야. 그 외에는 첫 괄호가 양수니까 노란 괄호가 0 이상이면 돼.'),
-     opts:['½ 이상','½ 이하'],right:1,hint:'c = 0을 넣으면 1 − 2×0 = 1이라 통과야. 0이 포함된 쪽을 골라 봐.',
-     why:'예를 들어 c = 1이면 1 − 2×1 = −1이 돼. 곱도 음수라서 오른쪽은 안 돼.',
-     yes:'1 − 2c ≥ 0에서 양쪽에 2c를 더하면 1 ≥ 2c. 그래서 <b>−1 ≤ c ≤ ½</b>이야. −1과 ½도 포함해.',next:'원 위에서 확인하기',
-     more:detail('두 괄호는 어떻게 만들었어?','−c를 +c − 2c로 나눠 써 보자.'+eq('1 + c − 2c − 2c²')+eq('= (1 + c) − 2c(1 + c)')+eq('= (1 + c)(1 − 2c)')+'똑같이 생긴 (1 + c)를 한 번만 쓴 거야.')};
-    case 11:return {title:'점이 어느 쪽에 있으면 될까?',sub:'원 위 점의 가로 위치가 cos θ야. ½ 이하인 부분을 골라 봐.',
-     visual:stage(slider(),'노란 점선이 ½이야. 아래 막대를 밀면 오른쪽 그래프도 변해.'),
-     opts:['왼쪽 긴 부분','오른쪽 짧은 부분'],right:0,hint:'막대를 가운데 180°로 옮겨 봐. 점이 맨 왼쪽에 있을 때도 그래프의 바닥이 0이야.',
-     why:'오른쪽 끝에 가까운 30°에서는 cos θ가 약 0.87이야. ½보다 커서 그래프가 0선 밑으로 내려가.',
-     yes:'연두색으로 표시한 긴 부분이야. 경계 두 점에서도 최솟값은 0이니까 두 점 모두 포함해.',next:'경계에 있는 두 각 찾기',
-     more:detail('왜 원이 갑자기 나와?','반지름이 1인 원의 오른쪽 끝에서 반시계 방향으로 θ만큼 돌면, 그 점의 가로 위치가 cos θ야. 왼쪽 끝은 −1이고 위아래 꼭대기는 0, 오른쪽 끝은 1이야.')};
-    case 12:return {title:'첫 번째 경계는 몇 π일까?',sub:'가로 위치가 ½이 되는 첫 각은 60°야. 180°가 π라면?',
-     visual:stage(triangle(),'한 변이 1인 정삼각형을 반으로 잘랐어. 밑변이 ½이 되는 게 보여?'),
-     opts:['π/6','π/3'],math:true,right:1,hint:'60°를 세 번 더하면 180°야. π를 몇 조각으로 나눌까?',
-     why:'π/6은 180°를 6으로 나눈 30°야. 60°는 180°의 몇 분의 일일까?',yes:'60°는 180°의 1/3이야. 시작각 <b>α = π/3</b>을 찾았어.'};
-    case 13:return {title:'아래 점까지는 얼마나 돌까?',sub:'오른쪽 끝에서 반시계로 돌아. 한 바퀴에서 60°만 남겨 둬.',
-     visual:stage(endsV(), '한 바퀴는 2π야. 2π = 6π/3으로 쓰면 빼기 쉬워.'),
-     opts:['5π/3','4π/3'],math:true,right:0,hint:'6조각에서 1조각을 빼 봐. 지금 묻는 건 끝각 β야.',
-     why:'4π/3은 240°라서 아직 원의 왼쪽에 있어. 한 바퀴 360°에서 60°만 빼 봐.',
-     yes:'끝각 <b>β = 5π/3</b>이야. 이제 문제에서 묻는 건 끝각에서 시작각을 뺀 값이야.',next:'원래 문제 혼자 풀기'};
-    default:{
-      const i=n-14;
-      return {title:['처음 문제를 풀어 볼래?','숫자가 바뀌어도 될까?','기억나는 만큼만 풀어 봐.'][i],
-       sub:['막히면 필요한 부분만 다시 볼 수 있어.','이번에는 √2와 마지막 +1이 사라졌어.','이번에는 뒤의 두 항이 달라졌어.'][i],
-       visual:paper(i),opts:[choices,['π/2','2π/3','π','4π/3','3π/2'],['π/3','2π/3','π','4π/3','5π/3']][i],right:[3,2,1][i],
-       hint:['cos θ를 c로 놓고 제곱으로 묶어 봐. 가장 작은 값은 1 − c − 2c²이야. 이 값이 0 이상이어야 해.','(x + c)² − c² − c로 묶으면 최솟값은 −c(1 + c)야. c = −1도 포함해.','최솟값은 −2c² − 3c − 1 = (1 + c)(−1 − 2c)야. c = −1을 빼먹지 마.'][i],
-       second:['−1 ≤ cos θ ≤ ½이므로 시작은 π/3, 끝은 5π/3이야. 끝에서 시작을 빼 봐.','−1 ≤ cos θ ≤ 0이야. 원의 왼쪽 절반은 π/2부터 3π/2까지야.','−1 ≤ cos θ ≤ −½이야. 2π/3부터 4π/3까지의 차이를 구해 봐.'][i],
-       why:i===0?['5π/6은 반 바퀴보다 짧아. 가로 위치가 ½ 이하인 부분은 왼쪽 반원보다 조금 더 길어.','π는 정확히 반 바퀴야. 가로 위치가 0부터 ½인 부분도 포함해야 해.','위아래 경계는 60°와 300°야. 두 각의 차이를 구한 뒤 180°를 π로 바꿔 봐.','','3π/2는 270°야. 한 바퀴에서 위아래 60°씩을 빼 봐.'][wrong]:'방금 고른 값은 두 경계각의 차이와 달라. '+(i===1?'cos θ가 0 이하인 부분이 원의 얼마인지 떠올려 봐.':'cos θ가 −½ 이하인 곳은 원의 왼쪽 일부야.'),
-       yes:['<b>④ 4π/3</b>이야. 5π/3에서 π/3을 빼면 4π/3이 남아.','<b>③ π</b>야. cos θ ≤ 0인 왼쪽 반 바퀴만 남아.','<b>② 2π/3</b>야. 4π/3 − 2π/3 = 2π/3이야.'][i],
-       next:['비슷한 문제도 해 보기','한 문제 더 응용하기','오늘은 여기까지'][i]};
-    }
-  }
- }
-
- function head(){
-   return '<div class="bar">'+brand+'<div class="recordbar">'+low('내 기록','log')+(paused?'':act('잠깐 쉬기','rest','rest'))+'</div></div>';
- }
- function view(focus=false,animate=false){
-   panel.classList.add('angles');
-   const c=lesson(animate);
-   let body='';
-   if(remedy&&c.help){const h=c.help;body='<div class="titlebox"><h1 tabindex="-1">'+h.label+'</h1><p class="sub">'+h.body+'</p></div>'+box(eq(h.question))+(mini?'<div class="msg">'+(mini===2?'같이 확인해 보자. ':'')+h.reply+'</div>':'<div class="axactions">'+h.opts.map((v,i)=>act(v,'mini'+i,'choice')).join('')+'</div>')+act('원래 질문으로 돌아가기','miniBack','soft full')}else if(paused){
-     body='<div class="pausecard"><div class="pause"><div>'+moon+'<h1 tabindex="-1">여기서 쉬어 가자.</h1><p class="sub">'+titles[n]+' · '+(stored?'여기까지 저장했어.':'닫기 전에 기록을 백업해 줘.')+'</p></div></div>'+
-      act('여기부터 이어서','resume')+act('처음부터 보기','restart','soft full')+'</div><div class="little">'+low('다른 단원 보기','home')+low('내 기록과 백업','log')+'</div>';
-   }else{
-     let title=c.title,sub=c.sub;
-     let status=ok?c.yes:words;
-     if(ok&&n<14&&demonstrated&&c.opts)status='<b>'+c.opts[c.right]+'</b> 쪽이야. '+c.yes.replace(/^(맞아|그래)\. /,'');
-     if(n>=14&&ok){
-       title=demonstrated?'풀이를 같이 확인했어.':'답을 찾았어.';
-       sub=demonstrated?'아래 풀이를 펼쳐 보고 다시 풀어 봐.':(aid>0?'한 번 더 풀 때는 도움 없이 해 봐도 좋아.':'가장 낮은 점에서 시작해 두 각의 차이까지 왔어.');
-     }
-     const stripe='<div class="axhead">'+phase[n]+'<span class="dash" aria-hidden="true">'+[0,1,2,3,4].map(i=>'<i class="'+(i<=order[n]?'on':'')+'"></i>').join('')+'</span></div>';
-     body=stripe+'<div class="titlebox"><h1 tabindex="-1">'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div>'+c.visual;
-     body+='<div role="status" aria-live="polite">'+(status?'<div class="msg axpop '+(ok?'':'assist')+'">'+status+'</div>':'')+'</div>';
-     if(ok){
-       if(n>=14)body+=demonstrated?solution(n-14).replace('<details>','<details open>'):solution(n-14);
-       body+=act(n>=14&&demonstrated?'다시 혼자 풀기':(c.next||'다음으로'),n>=14&&demonstrated?'repeat':'next');
-       if(n>=14)body+='<div class="little">'+(demonstrated&&n<16?low(c.next,'next'):'')+(!demonstrated?low('다시 풀기','repeat'):'')+(n<16?low('여기까지','rest'):'')+'</div>';
-     }else if(n===1&&!flipped){body+=act('x에 −1도 넣어 보기','flip')}else if(c.move)body+=act(c.move,'move');
-     else{
-       body+='<div class="axactions '+(n>=14?'axexam':'')+'">'+c.opts.map((t,i)=>act((n>=14?'<small>'+'①②③④⑤'[i]+'</small>':'')+t,'option'+i,'choice '+((c.math||n>=14)?'axmath ':'')+(i===wrong?'retrying':''))).join('')+'</div>';
-     }
-     let help='';
-     if(!ok&&c.help)help+=low(c.help.label,'simple');if(!ok&&c.help&&(aid||wrong>=0)&&(n!==1||flipped))help+=low('풀이 보기','demo');if(!ok&&c.hint){
-       if(!aid)help+=low('조금 더 쉽게','hint');
-       else if(c.second&&aid<2)help+=low('힌트 한 줄 더','hint');
-       else help+=low(n>=14?'풀이 확인하기':'먼저 보여 줘','demo');
-     }
-     if(n>0)help=low('이전으로','prev')+help;
-     if(n===0&&oldStep>0&&!ok)body+=act('예전에 보던 단계 열기','jump'+oldStep,'soft full');
-     if(voiceAvail()&&n<14)help+=low('읽어 줘','listen');
-     if(help)body+='<div class="little">'+help+'</div>';
-     if(c.more)body+=c.more;
-     if(n===14&&!ok)body+='<div class="little">'+low('그래프부터 같이 풀기','begin')+low('원에서 각도 찾기','arcs')+'</div>';
-     if(n>=10&&!ok)body+='<div class="little">'+low('처음 문제로 돌아가기','original')+'</div>';
-     body+='<div class="axnav">'+low('다른 단원 보기','home')+(n<14?low(fromQuiz===9?'문제로 돌아가기':'원래 문제 바로 풀기','original'):low('복습할 장면 고르기','menu'))+'</div>';
-     if(n<14&&n>0)body+='<div class="little">'+low('장면 고르기','menu')+'</div>';
-     if(!stored)body+=act('닫기 전에 기록 백업하기','log','backupnote');
-   }
-   panel.innerHTML=head()+hmUnit(2)+body;
-   if(focus){
-     window.scrollTo(0,0);
-     const h=panel.querySelector('h1');if(h)h.focus({preventScroll:true})
-   }else if(!paused&&(ok||words)){
-     const message=panel.querySelector('.msg');
-     if(message)message.scrollIntoView({block:'nearest'});
-   }
- }
- function list(){
-    panel.innerHTML=head()+hmUnit(2)+'<div class="titlebox"><h1 tabindex="-1">필요한 장면만 골라 봐.</h1></div><div class="axactions">'+titles.map((v,i)=>act(v,'jump'+i,'choice')).join('')+'</div>'+act('돌아가기','resume','soft full');
-    window.scrollTo(0,0);panel.querySelector('h1').focus({preventScroll:true})
- }
- function go(index,animate=false){
-    n=index;paused=false;ok=false;aid=0;words='';wrong=-1;demonstrated=false;seen=true;
-    if(n===11)deg=120;if(n===5)deg=90;flipped=false;sample=0;mini=0;remedy=false;oldStep=-1;
-    if(n>=14)fromQuiz=-1;
-    saveAngle();view(true,animate);
- }
- function enter(enabled,index=null,push=true){
-    clearTemp();active=enabled;panel.hidden=false;old.hidden=true;document.body.classList.add('play');
-    document.title=enabled?'포물선과 각도 · 한 문제씩':'한 문제씩 · 주사위 두 번 던지기';
-    if(push){
-      try{
-        const u=new URL(location.href);
-        if(enabled)u.searchParams.set('lesson','angle');else u.searchParams.delete('lesson');
-        if(u.href!==location.href)history.pushState(null,'',u.href)
-      }catch(e){}
-    }
-    if(active){
-      if(index!==null)go(index);
-      else view(true)
-    }else{panel.classList.remove('angles');render(true)}
- }
- function actOn(a){
-   if(a==='flip'){flipped=true;record('scene');seen=true;saveAngle();view();return}if(a.startsWith('cos')){deg=Number(a.slice(3));saveAngle();view();return}if(a.startsWith('num')){sample=Number(a.slice(3))-2;saveAngle();view();return}if(a==='simple'){remedy=true;aid=1;mini=0;record('guide');saveAngle();view(true);return}if(a==='miniBack'){remedy=false;mini=0;view(true);return}if(a==='mini0'||a==='mini1'){mini=+a.slice(4)===lesson().help.right?1:2;view();return}if(a==='open'){panel.classList.remove('rolls');enter(true);return}
-   if(a==='log'){HLog.open();return}
-   if(a==='listen'){
-      const c=lesson();current={title:c.title,sub:c.sub+' '+(ok?c.yes:words||'')};stageHint='';success='';readHere();return
-   }
-   try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
-   if(a==='home'){st.t=A;enter(false);return}
-   if(a==='rest'||a==='resume'){remedy=false;paused=a==='rest';saveAngle();view(true);return}
-   if(a==='menu'){list();return}
-   if(a==='repeat'){go(n);return}
-   if(/^jump([0-9]|1[0-6])$/.test(a)){go(Number(a.slice(4)));return}
-   if(a==='restart'||a==='begin'||a==='arcs'){fromQuiz=a==='restart'?-1:9;go(a==='arcs'?11:0);return}
-   if(a==='original'){go(14);return}
-   if(a==='prev'){go(Math.max(0,n-1));return}
-   if(a==='next'&&ok){if(n<16)go(n+1);else{paused=true;saveAngle();view(true)}return}
-   if(ok)return;
-   if(a==='move'){
-      record('scene');
-      if(n===0)go(1,true);else{ok=true;saveAngle();view()}
-      return
-   }
-   const c=lesson();
-   if(a==='hint'){
-     record(n>=14?'hint':'guide');aid++;words=aid===1?c.hint:c.second;saveAngle();view();return
-   }
-   if(a==='demo'||/^option[0-4]$/.test(a)){
-      const demo=a==='demo',i=demo?c.right:Number(a.slice(-1));
-      seen=true;const correct=i===c.right;
-      if(n>=14){
-        record(demo?'show':correct?'answer':'miss',demo?'':String(i+1));
-        if(n===14&&correct&&!demo)done=true
-      }else record(demo?'guide':correct?'yes':'try');
-      if(correct){
-        ok=true;demonstrated=demo;wrong=-1;words='';
-        if(n===11)deg=180;
-      }else{
-        wrong=i;words=lesson().why;
-        if(aid>0&&c.hint)words+=' '+(aid>1&&c.second?c.second:c.hint);
-      }
-      saveAngle();view();return
-   }
- }
- panel.addEventListener('click',e=>{
-   const b=e.target.closest('[data-angle]');if(b&&panel.contains(b)&&!b.disabled)actOn(b.dataset.angle)
- });
- panel.addEventListener('input',e=>{
-   if(!active||n!==11||e.target.id!=='axslider')return;
-   deg=Number(e.target.value);
-   e.target.setAttribute('aria-valuetext',deg+'도');
-   document.getElementById('axorbit').innerHTML=orbit();
-   saveAngle()
- });
- window.addEventListener('popstate',()=>enter(new URLSearchParams(location.search).get('lesson')==='angle',null,false));
- function link(){
-    return act('<svg aria-hidden="true" viewBox="0 0 34 28">'+line(2,16,32,16,'#a094d3')+path('M3 3 Q17 29 31 3','#5745a6',2.6)+dot(17,16,4,'#cf801f')+'</svg><span class="hm-cardtext"><small>'+hmUnitShort(2)+'</small>포물선과 각도</span><b>'+(seen?'이어서':'시작하기')+'　›</b>','open','axlink')
- }
- return {isOn:()=>active,enter,view,link,get,apply,save:saveAngle,again:m=>enter(true,14+qs.indexOf(m))}
-})();
-
-panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-action]');if(b&&panel.contains(b)&&!b.disabled)react(b.dataset.action)});
-back.addEventListener('click',()=>{old.hidden=true;panel.hidden=false;document.body.classList.add('play');st.pause=false;render(true)});
-HLog.install({
- get:()=>({...st,roll:Roll.get(),angle:Angle.get(),angleOn:Angle.isOn()}),
- set:s=>{const {angle,angleOn,roll,...base}=s;if(roll)Roll.set(roll);st={...base,pause:true};save();if(angle){Angle.apply(angle);Angle.save()}Angle.enter(!!angleOn)},
- retry:(t,m)=>{if(t===2){Angle.again(m);return}if(Angle.isOn())Angle.enter(false);clearTemp();st.t=t;st.pause=false;openExercise(m==='day');if(m!=='start'&&m!=='day')quiz(m)}
+ save();paint()
+}
+async function backup(){
+ const f=new File([JSON.stringify(vault)],'one-math-steps-'+day(Date.now())+'.json',{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'한 문제씩 공부 기록'});if($('info'))$('info').textContent='파일 앱에서 저장한 파일을 확인해 줘.';return}}catch(err){if(err.name==='AbortError')return}
+ const a=document.createElement('a'),url=URL.createObjectURL(f);a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ if($('info'))$('info').textContent='다운로드에서 백업 파일을 확인해 줘.'
+}
+root.addEventListener('change',async e=>{
+ if(e.target.id!=='file')return;const file=e.target.files[0];if(!file)return;
+ try{if(file.size>10000000)throw Error();const data=parse(await file.text());if(page!=='book')return;pending=data;info='마친 시험 '+data.log.length+'회와 풀던 단계 '+Object.keys(data.runs).length+'개가 있어. 같은 단계에서 풀던 문제가 겹치면 최근 답을 남겨.'}
+ catch{pending=null;info='새 단원에서 받은 공부 기록 파일인지 확인해 줘.'}
+ if(page==='book')paint(false)
 });
-restore();Roll.init();document.body.classList.add('play');if(Angle.isOn())document.title='포물선과 각도 · 한 문제씩';render()
-})();
+root.addEventListener('input',e=>{if(e.target.id==='answer')draft=e.target.value});
+root.addEventListener('submit',e=>{
+ e.preventDefault();if(e.target.id!=='answerForm')return;
+ const val=$('answer').value.trim().replace('−','-');
+ if(!/^-?[0-9]{1,6}$/.test(val)){$('formMsg').textContent='빈칸에 정수로 답을 써 줘. 예를 들면 2 또는 −3이야.';$('answer').focus();return}
+ submit(Number(val))
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-go]');if(!b||b.disabled||!document.body.contains(b))return;
+ const [a,arg]=b.dataset.go.split(':'),n=Number(arg);
+ if(a==='sign'||a==='del'){const el=$('answer');if(!el)return;draft=el.value;draft=a==='del'?draft.slice(0,-1):/^[-−]/.test(draft)?draft.slice(1):'-'+draft;el.value=draft;el.focus();return}
+ if(a==='map'||a==='book'){
+ if(page!=='map'&&page!=='book')backPage=page;
+ if(a==='map')section=course(u);else{info='';pending=null;allRows=10}page=a
+ }else if(a==='back'){page=backPage}
+ else if(a==='tab'){section=n;page='map'}
+ else if(a==='home'){page='lesson'}
+ else if(a==='unit'){pick(n);return}
+ else if(a==='level'){pick(u,n);return}
+ else if(a==='resume'||a==='review'){pick(Math.floor(n/3),n%3,a==='resume');return}
+ else if(a==='start'){start();return}
+ else if(a==='skip'){submit(null);return}
+ else if(a==='continue'){if(page!=='quiz'||!current()||!current().read)return;current().read=false;save()}
+ else if(a==='export'){backup().catch(()=>{if($('info'))$('info').textContent='파일 저장을 지원하는 브라우저에서 다시 시도해 줘.'});return}
+ else if(a==='import'){$('file').click();return}
+ else if(a==='cancel'){pending=null;info='취소했어.';paint(false);return}
+ else if(a==='more'){allRows+=10;paint(false);return}
+ else if(a==='merge'&&pending){vault=combine(vault,pending);marks=passes(vault.log);pending=null;save();info=mem||corrupt?'합쳤어. 창을 닫기 전에 백업해 줘.':'진도와 점수를 합쳐서 저장했어.';paint(false);return}
+ else return;
+ paint()
+});
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue)try{vault=combine(vault,parse(e.newValue));marks=passes(vault.log);if(page!=='quiz'||!draft)paint(false)}catch{}});
+warn();paint();
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol==='https:'){
