@@ -3,7 +3,7 @@ const home=self.registration.scope
 const assets=['','manifest.webmanifest','icon-192.png','icon-512.png'].map(file=>home+file)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.addAll(assets)
+ await cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{
  e.respondWith((async()=>{
    const cache=await caches.open(cacheName)
    try{
-     const res=await fetch(e.request)
+     const res=await fetch(e.request,key===home?{cache:'no-cache'}:{})
      if(!res.ok) return (await cache.match(key)) || res
      if(res.type==='basic'&&!res.redirected){
        try{await cache.put(key,res.clone())}catch{}
