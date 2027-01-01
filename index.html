@@ -427,9 +427,21 @@ const archive={
 26:[10,'A가 9명, B가 7명인 16명에서 임의로 3명을 택한다. B가 포함될 확률이 p일 때 20p를 구하시오.',17,'A에서만 3명을 고를 확률은 84/560 = 3/20이다. 여사건의 확률은 17/20이다.'],
 27:[11,'1, 3, 5, 7, 9 중 같은 확률로 독립적으로 3번 뽑은 수의 평균을 M이라 하자. V(aM + 6) = 24인 양수 a를 구하시오.',3,'한 번 뽑은 수의 평균은 5, 분산은 (16 + 4 + 0 + 4 + 16)/5 = 8이다. V(M) = 8/3이므로 a² = 9이다.']
 };
-const pastIDs=[3,1,26,19,4,1,16,20,10,6,10,3,12,18,10,2,4,2,5,19,11,17,7,9,26,26,23,26,24,27,27,25,25];
+const pastIDs=[3,1,26,19,4,1,16,20,10,6,14,3,12,22,10,21,4,2,5,19,11,17,7,13,28,26,23,26,24,27,30,29,25];
 
 const pastNames={1:'거듭제곱근',2:'미분계수의 정의',3:'등비수열의 공비',4:'연속 조건',5:'곱의 미분법',6:'삼각함수의 관계',7:'정적분과 미분',8:'로그의 밑 변환',9:'정적분의 성질',10:'삼각함수의 최댓값',11:'운동 방향과 가속도',12:'부분합과 일반항',16:'로그방정식',17:'부정적분',18:'항의 짝짓기',19:'삼차함수의 극값',20:'지수함수와 합성함수',23:'이항정리',24:'독립과 조건부확률',25:'신뢰구간',26:'여사건',27:'표본평균의 분산'};
+
+Object.assign(archive,{
+13:[5,'최고차항의 계수가 1인 삼차함수 f가 f(1) = f(2) = 0, f′(0) = −7을 만족시킨다. (0, 0)과 (3, f(3))을 지나는 직선을 y = g(x)라 하자. 0에서 3까지 g(x) − f(x)를 적분한 값의 4배를 구하시오.',45,'① f(x) = (x − 1)(x − 2)(x + a)로 놓으면 f′(0) = 2 − 3a = −7이다. 따라서 a = 3, f(x) = x³ − 7x + 6이다.\n② f(3) = 12이므로 g(x) = 4x이다.\n③ 차를 적분하면 [11x²/2 − x⁴/4 − 6x]의 0부터 3까지의 값은 45/4이다. 넓이의 합과 달리 여기서는 부호를 그대로 유지한다.'],
+14:[5,'삼각형 ABC에서 AB = 5, AC = 7, BC = 8이다. A를 중심으로 하는 반지름이 3인 원 위를 P가 움직인다. 삼각형 PBC의 넓이의 최댓값이 p + q√3일 때 두 자연수 p, q의 합을 구하시오.',22,'① 코사인법칙으로 cos A = (25 + 49 − 64)/70 = 1/7이다. 따라서 sin A = 4√3/7이고 삼각형 ABC의 넓이는 10√3이다.\n② 밑변 BC가 고정되어 있으므로 P와 직선 BC 사이의 거리를 최대로 한다. A에서 밑변과 멀어지는 수직 방향으로 3만큼 이동하면 넓이가 8 × 3/2 = 12만큼 증가한다.\n③ 최댓값은 12 + 10√3이다.'],
+15:[6,'실수 전체에서 미분가능한 함수 g는 x ≤ 0일 때 x³ + 9x² + 15x이고 x > 0일 때 최고차항의 계수가 음수인 이차식이다. g′(x)g′(x − 4) = 0의 서로 다른 실근이 4개일 때 2g(2)의 값을 구하시오.',40,'① 연속성과 미분가능성에 따라 오른쪽 식은 ax² + 15x이다. 왼쪽 도함수는 3(x + 5)(x + 1)이므로 g′의 영점은 −5, −1, t = −15/(2a) > 0이다.\n② 곱의 영점은 이 세 수와 각각 4를 더한 −1, 3, t + 4의 합집합이다. 네 개만 남으려면 t = 3이어야 한다.\n③ a = −5/2이고 g(2) = −10 + 30 = 20이다.'],
+21:[8,'정수 a, b에 대하여 f(x) = x³ + ax² + bx + 9이다. 임의의 실수 r에서 x → r일 때 f(3x + 2)/f(x)의 극한이 유한하다. f(1)의 최댓값을 구하시오.',30,'① f(r) = 0이면 f(3r + 2) = 0이다. r에 1을 더한 값은 이 변환을 거칠 때마다 3배가 된다. r ≠ −1이면 서로 다른 근이 무한히 생긴다.\n② 삼차함수에 실근이 있으므로 유일한 실근은 −1이다. f(x) = (x + 1)(x² + cx + 9)이고 c는 정수이다. 두 번째 인수는 근이 없어야 한다. 두 근이 모두 −1이라면 상수항이 1이 되어 불가능하다.\n③ c² < 36에서 최대 c는 5이다. 이때 비의 공통 인수 x + 1이 약분되어 극한 조건도 성립한다. f(1) = 2(10 + 5) = 30이다.'],
+22:[8,'정수 x가 짝수이면 T(x) = x/2, 홀수이면 T(x) = x − 3이다. aₙ₊₁ = T(aₙ)인 정수 수열에서 |aₙ| = |aₙ₊₂|가 처음 성립하는 것은 n = 3이다. 가능한 첫째항 중 양수인 것의 합을 구하시오.',31,'① |T(T(x))| = |x|를 푼다. x가 홀수이면 |(x − 3)/2| = |x|이므로 −3, 1이다. 4의 배수이면 |x/4| = |x|에서 0이다. 나머지 짝수이면 |x/2 − 3| = |x|에서 −6, 2이다.\n② 따라서 a₃는 −6, −3, 0, 1, 2 중 하나이다. 앞 항의 후보는 2a₃과, a₃가 짝수일 경우 a₃ + 3이다. 첫 두 항에서 이미 조건이 성립하는 후보는 지운다.\n③ 가능한 a₂는 −12, 3, 4, 5이다. 한 번 더 거슬러 올라가면 a₁은 −24, −9, 6, 8, 7, 10이다. 양수만 더하면 31이다.'],
+28:[11,'1부터 6까지의 수를 중복하여 만든 여섯 자리 수의 각 자리 숫자를 차례로 a, b, c, d, e, f라 하자. af가 6의 약수이고 2a ≤ b ≤ c ≤ d ≤ e ≤ 2f이다. 이 중 a = f인 경우를 제외한 자연수의 개수를 구하시오.',170,'① a < f이므로 양 끝은 (1, 2), (1, 3), (1, 6), (2, 3)이다.\n② 가운데 네 자리는 작은 순서로 나열되어 있으므로 가능한 숫자 중에서 네 개를 중복조합으로 택한다. 2f가 6을 넘더라도 숫자는 6까지만 쓴다.\n③ 숫자의 종류는 각각 3, 5, 5, 3개이다. 따라서 2 × ₆C₄ + 2 × ₈C₄ = 170이다.'],
+29:[12,'정규분포를 따르는 X, Y에 대하여 모든 실수 t에서 P(X ≤ t) = P(X ≥ 60 − t), P(Y ≤ t) = P(X ≤ t + 10)이다. P(25 ≤ X ≤ 30) + P(25 ≤ Y ≤ 30) = 0.4772이다. X의 평균과 Y의 표준편차의 합을 구하시오. (표준정규분포에서 0과 2 사이의 확률은 0.4772로 계산한다.)',35,'① 대칭의 중심이 30이므로 X의 평균은 30이다. Y는 X − 10과 같은 분포이므로 두 표준편차는 같다.\n② Y의 구간은 X에서 35 이상 40 이하이다. X의 첫 구간을 평균에 대해 대칭이동하면 30 이상 35 이하이다.\n③ 합은 P(30 ≤ X ≤ 40)이다. 10/σ = 2에서 σ = 5이므로 30 + 5 = 35이다.'],
+30:[12,'전구 5개 중 1, 2번만 켜져 있다. 주사위를 던져 1~5가 나오면 그 번호의 전구만, 6이면 다섯 전구 모두의 상태를 반대로 바꾼다. 이 시행을 세 번 독립적으로 반복한다. 마지막에 모든 전구가 켜질 확률을 p라 할 때 216p의 값을 구하시오.',12,'① 6이 나오지 않으면 3, 4, 5가 한 번씩 나와야 한다. 순서가 3! = 6가지이다.\n② 6이 한 번 나오면 전체를 뒤집은 뒤 1, 2번을 뒤집는 것과 같다. 6, 1, 2를 나열하는 방법도 6가지이다.\n③ 6이 두 번이면 한 전구만 달라지고, 세 번이면 모든 전구가 뒤집히므로 불가능하다. 전체 216가지 중 12가지이다.']
+});
+Object.assign(pastNames,{13:'삼차함수와 정적분',14:'코사인법칙과 넓이의 최댓값',15:'미분가능성과 실근의 개수',21:'다항함수의 극한과 실근',22:'수열의 역추적',28:'부등식과 중복조합',29:'정규분포의 대칭성',30:'독립시행과 상태 변화'});
 
 
 // Exclusive final questions. Each paper ends with a problem from each subject.
@@ -761,7 +773,7 @@ function worked(){
  const [q,a,why]=problem(u,l,(k-1)%3,(s+23*k)%600);
  if(!asked.includes(q))return '<div class="tip"><small>예제</small><p class="em">'+math(q)+'</p><p><b>풀이　</b>'+math(why)+'</p><b>정답　'+number(a)+'</b></div>';
  }
- return '<div class="tip">'+math(units[u][l>2?6:5])+'</div>';
+ return '<div class="tip"><small>예제</small><p class="em">0° &lt; θ &lt; 360°에서 cos θ ≤ √2/2인 구간의 양 끝 각의 차를 구하시오.</p><p>cos θ = √2/2인 각은 45°와 315°이다. 단위원에서 두 점을 지나는 수직선의 왼쪽을 택하면 45° ≤ θ ≤ 315°이다.</p><b>정답　315° − 45° = 270°</b></div>';
 }
 function lessonView(){
  const x=units[u],r=current(),h=historyFor();
@@ -770,7 +782,7 @@ function lessonView(){
  const rule=marks[u]>l?'통과한 단계입니다. 복습 후에도 통과 기록은 유지됩니다.':'3문항을 모두 맞히면 '+(l===8?'실전 모의고사에 응시할 수 있습니다.':(l+2)+'단계로 넘어갑니다.');
  const extra=needs[u]!==-1?btn('앞에서 배운 개념 · '+units[needs[u]][0],'unit:'+needs[u],'quiet'):'';
  const strategy=l<=2?x[5]:l===3?x[6]:checks[u][4];
- const lesson=!l?basic:l===1?'<p>'+math(x[4])+'</p><div class="panel">'+math(x[3])+'</div>'+fold('개념과 예제 다시 보기',basic):'<p>'+math(strategy)+'</p>'+(l===8?btn('2025학년도 수능 '+pastIDs[u]+'번 풀어 보기','past:'+pastIDs[u],'secondary')+fold('기출 연습 더 보기 · '+Object.keys(archive).length+'문항',Object.keys(archive).map(k=>btn('<span class="n">'+k+'</span><span class="name">'+pastNames[k]+'</span>›','past:'+k,'line')).join('')):l<5?worked():fold('예제와 풀이 보기',worked()))+fold('기초 개념 확인',basic)+(l>=4?fold('기본에서 응용까지','<p>'+math(x[5])+'</p><p>'+math(x[6])+'</p>'):'');
+ const lesson=!l?basic:l===1?'<p>'+math(x[4])+'</p><div class="panel">'+math(x[3])+'</div>'+fold('개념과 예제 다시 보기',basic):'<p>'+math(strategy)+'</p>'+(l===8?btn('수능 '+pastIDs[u]+'번 변형 풀기','past:'+pastIDs[u],'secondary')+fold('2025학년도 기출 연습 · '+Object.keys(archive).filter(k=>vault.fixes['25-'+k]).length+' / 30 정답',Object.keys(archive).map(k=>btn('<span class="n">'+k+'</span><span class="name">'+pastNames[k]+'</span>'+(vault.fixes['25-'+k]?'✓ 정답':'›'),'past:'+k,'line')).join('')):l<5?worked():fold('예제와 풀이 보기',worked()))+fold('기초 개념 확인',basic)+(l>=4?fold('기본에서 응용까지','<p>'+math(x[5])+'</p><p>'+math(x[6])+'</p>'):'');
  return banner()+pathLabel()+road()+'<article class="tile"><div class="tag">'+names[l]+'</div><h1 tabindex="-1">'+(l===0?x[1]:x[0])+'</h1>'+lesson +explorer()+(u===14?original():'')+'</article>'+btn(action,'start')+'<p class="note">'+rule+'</p>'+(l===8?'<p class="note">기출 연습은 별도 채점하며 통과 여부는 변형 문항으로 정합니다.</p>':'')+(marks[u]===9?btn('10단계 · 실전 모의고사','exam','secondary')+btn('공부 순서','map','quiet'):'')+extra+(u===14?btn('관련 개념 · 단위원 위의 점과 삼각함수','unit:9','quiet'):'')+reviewList(false);
 }
 function feedback(r,i){
@@ -880,7 +892,7 @@ function extraView(){
  const q=work.item,v=workValue,done=answerShown,hit=v===q.a;
  const why='<div class="'+(hit?'good':'redo')+'"><b>'+(hit?'정답입니다. ':'정답　')+q.a+'</b><p>'+math(q.why)+'</p></div>';
  return '<div class="spread"><b class="tag">'+work.label+'</b>'+btn('돌아가기','leaveWork','textbtn')+'</div><article class="tile"><h1 tabindex="-1" class="formula">'+math(q.q)+'</h1>'+
- (done?why+(!hit?btn('다시 풀기','redoWork','secondary'):'')+btn(work.exam?'모의고사 결과 보기':'9단계 학습 계속하기','leaveWork'):answerForm()+btn('풀이 먼저 보기','skip','quiet'))+(work.source?'<p class="muted">한국교육과정평가원 수능 홀수형의 조건을 바탕으로 재구성한 단답형 연습입니다. <a href="'+pastURL+'#page='+work.source+'" target="_blank" rel="noopener noreferrer">원문 시험지 보기 ↗</a></p>':'')+'</article>'
+ (done?why+(!hit?btn('다시 풀기','redoWork','secondary'):'')+btn(work.exam?'모의고사 결과 보기':'9단계 학습 계속하기','leaveWork'):answerForm()+btn('풀이 먼저 보기','skip','quiet'))+(work.source?'<p class="muted">한국교육과정평가원 수능 홀수형을 바탕으로 만든 단답형 연습입니다. 원문과 수치 또는 물음이 다를 수 있습니다. <a href="'+pastURL+'#page='+work.source+'" target="_blank" rel="noopener noreferrer">원문 시험지 보기 ↗</a></p>':'')+'</article>'
 }
 function resetWork(){draft='';answerShown=false;workValue=null;page='extra'}
 function finishExam(){
@@ -908,7 +920,7 @@ function examAction(a,n){
  else if(a==='fix'&&page==='report'&&chosenPaper&&int(n,29)){
  work={label:'모의고사 오답 · '+(n+1)+'번',exam:true,item:paper(chosenPaper.s)[n],id:fixID(chosenPaper,n)};resetWork()
  }else if(a==='past'&&archive[n]&&l===8){
- const [source,q,v,why]=archive[n];work={label:'2025학년도 수능 · '+n+'번',source,item:{q,a:v,why}};resetWork()
+ const [source,q,v,why]=archive[n];work={label:'2025학년도 수능 · '+n+'번 재구성',source,id:'25-'+n,item:{q,a:v,why}};resetWork()
  }else if(a==='leaveWork'){page=work.exam?'report':'lesson';draft=''}
  else if(a==='redoWork'){resetWork()}
  else if(e){
@@ -929,7 +941,7 @@ function examAction(a,n){
 }
 function assessWork(v){
  workValue=v;answerShown=true;
- if(v===work.item.a&&work.exam){vault.fixes[work.id]=Date.now();save()}
+ if(v===work.item.a&&work.id){vault.fixes[work.id]=Date.now();save()}
  paint()
 }
 
